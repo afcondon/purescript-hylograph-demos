@@ -25,13 +25,8 @@ workspace:
     # parity; simulation 1.0.0 the Rust kernel's forces (force-attractors);
     # simulation-halogen 0.6.0 drops hylograph-d3-kernel; forces 0.1.0 is the
     # simulation's default kernel; selection 0.6.0 has the keyed-join fix.
-    # LOCAL FOR NOW (2026-11-28): the gallery's abacus demo needs
-    # `DataViz.Layout.Abacus`, which is in the sibling checkout and not yet
-    # published. Once a hylograph-layout with it is in the registry, turn
-    # these two lines back into a pin: `hylograph-layout: "<that version>"`
-    # (it was `hylograph-layout: "0.5.0"`).
-    hylograph-layout:
-      path: ../purescript-hylograph-layout
+    # layout 0.7.0 has the abacus diagram (`DataViz.Layout.Abacus`) the gallery draws.
+    hylograph-layout: "0.7.0"
     hylograph-simulation: "1.0.0"
     hylograph-simulation-halogen: "0.6.0"
     hylograph-forces: "0.1.0"
