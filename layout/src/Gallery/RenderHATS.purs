@@ -17,6 +17,8 @@ module Gallery.RenderHATS
   , renderSankey
   , renderSankeyWide
   , renderSankeyWithStrategy
+  , renderAbacus
+  , abacusLinks
   , renderChord
   , renderEdgeBundle
   , renderAdjacency
@@ -28,10 +30,14 @@ import Prelude
 import Control.Comonad.Cofree (head, tail)
 import Data.Array as Array
 import Data.Foldable (foldl)
+import Data.Map as Map
 import Data.Maybe (Maybe(..), fromMaybe)
 import Data.Number (cos, sin, pi, min)
 import Data.Number.Format (toStringWith, fixed)
+import Data.Int as Int
 import Data.String (contains)
+import Data.String as String
+import Data.Tuple (Tuple(..))
 import Data.String.Pattern (Pattern(..))
 import Data.Tree (Tree) as DataTree
 import DataViz.Layout.Hierarchy.Cluster as Cluster
@@ -41,13 +47,14 @@ import DataViz.Layout.Hierarchy.Partition as Partition
 import DataViz.Layout.Hierarchy.Tree as TreeLayout
 import DataViz.Layout.Hierarchy.Treemap as Treemap
 import DataViz.Layout.Hierarchy.Types (ValuedNode(..))
+import DataViz.Layout.Abacus as Abacus
 import DataViz.Layout.Sankey.Compute as Sankey
 import DataViz.Layout.Sankey.Path as SankeyPath
 import DataViz.Layout.Chord as Chord
 import DataViz.Layout.Adjacency as Adjacency
 import DataViz.Layout.Hierarchy.EdgeBundle as EdgeBundle
 import Effect (Effect)
-import Hylograph.HATS (Tree, elem, forEach, withBehaviors, onCoordinatedHighlight, HighlightClass(..)) as HATS
+import Hylograph.HATS (Tree, elem, forEach, staticStr, withBehaviors, onCoordinatedHighlight, HighlightClass(..)) as HATS
 import Hylograph.HATS.Friendly as F
 import Hylograph.HATS.InterpreterTick as HATSInterp
 import Hylograph.Internal.Element.Types (ElementType(..))
@@ -1020,6 +1027,179 @@ buildSankey nodes links =
            , F.class_ "sankey-node"
            , F.style "cursor: pointer"
            ] []
+
+-- =============================================================================
+-- Abacus Diagram
+-- =============================================================================
+
+-- | The page's flow data has no kinds of its own, so a flow's kind is the
+-- | node it comes from: the same choice the Sankey makes when it colours a
+-- | ribbon by its source.
+abacusLinks :: Array LinkCSVRow -> Array (Abacus.AbacusLink String)
+abacusLinks = Abacus.kindedBy _.s
+
+type AbacusUnitFlat =
+  { key :: String
+  , nodeName :: String
+  , cameFrom :: Maybe String
+  , x :: Number
+  , y :: Number
+  , size :: Number
+  , fill :: String
+  , stroke :: String
+  }
+
+type AbacusWireFlat = { pathD :: String, sourceName :: String, targetName :: String, color :: String, turnsBack :: Boolean }
+type AbacusLabelFlat = { name :: String, words :: String, x :: Number, y :: Number }
+type AbacusReturnFlat = { name :: String, pathD :: String }
+
+-- | A label's words, cut to what its column keeps room for.
+abacusLabel :: String -> String
+abacusLabel name = if String.length name > 26 then String.take 25 name <> "\x2026" else name
+
+-- | The gallery's abacus: units 6 px square and 1.5 apart, a name under
+-- | each node, and room in each column for the name. Its columns and order
+-- | come from the Sankey as `renderSankeyWide` lays it out on the flow page
+-- | (900 by 350), so the two pictures of one flow agree.
+abacusConfig :: { worth :: Abacus.UnitWorth, tally :: Abacus.Tally } -> Abacus.AbacusConfig
+abacusConfig { worth, tally } = (Abacus.defaultAbacusConfig worth)
+  { unitSize = 6.0
+  , unitGap = 1.5
+  , tally = tally
+  , nodeGap = 10.0
+  , layerGap = 26.0
+  , labelRoom = { above: 0.0, below: 14.0 }
+  , nodeMinWidth = \name -> Int.toNumber (String.length (abacusLabel name)) * 5.3
+  , sankey = defaultSankeyConfig 900.0 350.0
+  }
+
+-- | Render an abacus diagram of raw link data: the same rows a Sankey on
+-- | this page takes, at the worth the reader chose. It is drawn at its own
+-- | size (a unit is always 6 px) and only made smaller if the card is
+-- | narrower than it.
+renderAbacus :: String -> { worth :: Abacus.UnitWorth, tally :: Abacus.Tally } -> Array LinkCSVRow -> Effect Unit
+renderAbacus selector choice rows = do
+  let
+    laid = Abacus.computeLayout (abacusLinks rows) (abacusConfig choice)
+    -- a node has the colour it has in the Sankey: by its place among the nodes
+    colours = Map.fromFoldable (Array.mapWithIndex (\i node -> Tuple node.name (manuscriptColor i)) laid.nodes)
+    colourOf name = fromMaybe "#999" (Map.lookup name colours)
+    units = laid.nodes >>= \node -> Array.mapWithIndex (abacusUnitFlat colourOf node.name) node.units
+    wires = laid.wires <#> \wire ->
+      { pathD: Abacus.wirePath wire
+      , sourceName: wire.source
+      , targetName: wire.target
+      , color: colourOf wire.kind
+      , turnsBack: Abacus.turnsBack wire
+      }
+    labels = laid.nodes <#> \node -> { name: node.name, words: abacusLabel node.name, x: node.x0, y: node.y1 + 10.5 }
+    returns = Array.filter _.returnsToItself laid.nodes <#> \node ->
+      { name: node.name, pathD: abacusReturnPath node.x1 ((node.y0 + node.y1) / 2.0) }
+    tree = buildAbacusTree laid.extent units wires labels returns
+  _ <- HATSInterp.rerender selector tree
+  pure unit
+
+-- | A unit as it is drawn: whole, a bead; a part, a smaller bead; empty,
+-- | an open ring.
+abacusUnitFlat :: (String -> String) -> String -> Int -> Abacus.AbacusUnit String -> AbacusUnitFlat
+abacusUnitFlat colourOf nodeName place unit = case unit.mark of
+  Abacus.Whole kind ->
+    { key, nodeName, cameFrom: Just kind, x: unit.x, y: unit.y, size: unit.size, fill: colourOf kind, stroke: "none" }
+  Abacus.Part kind ->
+    { key, nodeName, cameFrom: Just kind, x: unit.x + unit.size / 4.0, y: unit.y + unit.size / 4.0, size: unit.size / 2.0, fill: colourOf kind, stroke: "none" }
+  Abacus.Empty ->
+    { key, nodeName, cameFrom: Nothing, x: unit.x + 0.5, y: unit.y + 0.5, size: unit.size - 1.0, fill: "none", stroke: colorInkSepia }
+  where
+  key = nodeName <> "#" <> show place
+
+-- | The mark of a node with a link to itself: a small loop at its right
+-- | side, with an arrowhead, in place of a wire.
+abacusReturnPath :: Number -> Number -> String
+abacusReturnPath right middle =
+  "M" <> fmt (right + 4.0) <> "," <> fmt (middle - 4.5) <> " a7,7 0 1 1 0,9"
+    <> " M" <> fmt (right + 1.0) <> "," <> fmt (middle + 3.0) <> " l4,4 l1.5,-5.5"
+
+buildAbacusTree :: Abacus.Extent -> Array AbacusUnitFlat -> Array AbacusWireFlat -> Array AbacusLabelFlat -> Array AbacusReturnFlat -> HATS.Tree
+buildAbacusTree extent units wires labels returns =
+  HATS.elem SVG
+    [ F.viewBox (extent.x0 - margin) (extent.y0 - margin) w h
+    , F.preserveAspectRatio "xMinYMin meet"
+    , F.style ("width: " <> fmt w <> "px; max-width: 100%; height: auto")
+    ]
+    [ wiresLayer <> unitsLayer <> returnsLayer <> labelsLayer ]
+  where
+  margin = 18.0
+  w = extent.x1 - extent.x0 + 2.0 * margin
+  h = extent.y1 - extent.y0 + 2.0 * margin
+
+  -- a wire says only that two nodes are joined; one that turns back is dashed
+  wiresLayer = HATS.forEach "abacus-wires" Path wires (\wire -> wire.sourceName <> "-" <> wire.targetName) \wire ->
+    let wireIdentity = wire.sourceName <> "-" <> wire.targetName
+    in HATS.withBehaviors
+         [ HATS.onCoordinatedHighlight
+             { identify: wireIdentity
+             , classify: \hoveredId ->
+                 if hoveredId == wireIdentity then HATS.Primary
+                 else if hoveredId == wire.sourceName || hoveredId == wire.targetName then HATS.Related
+                 else HATS.Dimmed
+             , group: Nothing
+             }
+         ] $
+         HATS.elem Path
+           [ F.d wire.pathD
+           , F.fill "none"
+           , F.stroke wire.color
+           , F.strokeWidth 1.0
+           , F.attr "stroke-dasharray" (if wire.turnsBack then "4 3" else "none")
+           , F.class_ "abacus-wire"
+           ] []
+
+  -- hovering a node lights its own units and, wherever they went, the units that came from it
+  unitsLayer = HATS.forEach "abacus-units" Rect units _.key \unit ->
+    HATS.withBehaviors
+      [ HATS.onCoordinatedHighlight
+          { identify: unit.nodeName
+          , classify: \hoveredId ->
+              if hoveredId == unit.nodeName then HATS.Primary
+              else if Just hoveredId == unit.cameFrom then HATS.Related
+              else HATS.Dimmed
+          , group: Nothing
+          }
+      ] $
+      HATS.elem Rect
+        [ F.x unit.x, F.y unit.y
+        , F.width unit.size, F.height unit.size
+        , F.attrNum "rx" (unit.size / 2.0)
+        , F.fill unit.fill
+        , F.stroke unit.stroke
+        , F.strokeWidth 0.9
+        , F.class_ "abacus-unit"
+        ] []
+
+  returnsLayer = HATS.forEach "abacus-returns" Path returns _.name \mark ->
+    HATS.elem Path
+      [ F.d mark.pathD
+      , F.fill "none"
+      , F.stroke colorInkSepia
+      , F.strokeWidth 1.1
+      , F.class_ "abacus-return"
+      ] []
+
+  labelsLayer = HATS.forEach "abacus-labels" Text labels _.name \label ->
+    HATS.withBehaviors
+      [ HATS.onCoordinatedHighlight
+          { identify: label.name
+          , classify: classifySimple label.name
+          , group: Nothing
+          }
+      ] $
+      HATS.elem Text
+        [ F.x label.x, F.y label.y
+        , F.fontSize "10"
+        , F.fill colorInkSepia
+        , F.class_ "abacus-label"
+        , HATS.staticStr "textContent" label.words
+        ] []
 
 -- =============================================================================
 -- Chord Diagram

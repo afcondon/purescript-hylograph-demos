@@ -607,6 +607,61 @@ body {
   opacity: 0.1 !important;
 }
 
+/* Abacus: counted units, wires, names */
+.abacus-unit {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.abacus-unit.highlight-dimmed {
+  opacity: 0.15 !important;
+}
+
+.abacus-wire {
+  stroke-opacity: 0.55;
+  transition: opacity 0.15s ease, stroke-opacity 0.15s ease;
+}
+
+.abacus-wire.highlight-primary,
+.abacus-wire.highlight-related {
+  stroke-opacity: 1 !important;
+  stroke-width: 1.6px !important;
+}
+
+.abacus-wire.highlight-dimmed {
+  opacity: 0.12 !important;
+}
+
+.abacus-label {
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.abacus-label.highlight-primary {
+  font-weight: 700;
+}
+
+.abacus-label.highlight-dimmed {
+  opacity: 0.3 !important;
+}
+
+.abacus-worth {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-brown);
+  margin: 0 0 10px 0;
+}
+
+.abacus-controls {
+  margin-bottom: 12px;
+}
+
+.abacus-viewport {
+  overflow-x: auto;
+}
+
 /* Chord arcs */
 .chord-arc {
   cursor: pointer;
