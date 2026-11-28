@@ -131,8 +131,8 @@ render state =
             { title: "Abacus Diagram"
             , badge: "Acyclic"
             , description:
-                [ "The same energy flows, counted instead of measured: each node is a grid of equal units, ten to a line, and a unit has the colour of the node its energy came from (the colour of its ribbon above). A node that sends out more than it receives is counted by what it sends, in its own colour. Hover a node to see where what it sends ends up."
-                , "What the Sankey still does better: that what goes in comes out, seen at a glance in the widths, and how much went along each path. A wire here says only that two nodes are joined."
+                [ "The same energy flows, counted instead of measured: each node is a grid of equal units, ten to a line, and a unit has the colour of the node its energy came from (the colour of its ribbon above). A source, which nothing comes into, has its own colour. Hover a node to see where what it sends ends up."
+                , "What the Sankey still does better: that what goes in comes out, seen at a glance in the widths, and how much went along each path. A wire here says only that two nodes are joined; one that passes over a column runs in a lane between the nodes there."
                 ]
             , measure: "TWh"
             , viewportId: "flow-acyclic-abacus"
