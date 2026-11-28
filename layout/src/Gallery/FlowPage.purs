@@ -131,7 +131,7 @@ render state =
             { title: "Abacus Diagram"
             , badge: "Acyclic"
             , description:
-                [ "The same energy flows, counted instead of measured: each node is a grid of equal units, ten to a line, and a unit has the colour of the node its energy came from (the colour of its ribbon above). A source, which nothing comes into, has its own colour. Hover a node to see where what it sends ends up."
+                [ "The same energy flows, counted instead of measured: each node is a grid of equal units, ten to a line, and a round unit has the colour of the node its energy came from (the colour of its ribbon above). Square units, in a node's own colour, arose there: all of a source, and whatever a node sends out beyond what it received. Hover a node to see where what it sends ends up."
                 , "What the Sankey still does better: that what goes in comes out, seen at a glance in the widths, and how much went along each path. A wire here says only that two nodes are joined; one that passes over a column runs in a lane between the nodes there."
                 ]
             , measure: "TWh"
@@ -145,7 +145,7 @@ render state =
             { title: "Looping Abacus"
             , badge: "EndCyclic"
             , description:
-                [ "The same circular economy, counted. The link that closes the cycle is the dashed wire that turns back underneath; nothing is drawn twice."
+                [ "The same circular economy, counted. The link that closes the cycle is the dashed wire that turns back underneath everything; nothing is drawn twice. Round units were carried in, in the colour of the node they came from; square units, in a node's own colour, arose there: Raw Material receives 18 recycled and sends out 50, so 32 arise in it."
                 ]
             , measure: "of material"
             , viewportId: "flow-end-cyclic-abacus"

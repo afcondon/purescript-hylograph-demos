@@ -1047,6 +1047,7 @@ type AbacusUnitFlat =
   , size :: Number
   , fill :: String
   , stroke :: String
+  , corner :: Number
   }
 
 type AbacusWireFlat = { pathD :: String, sourceName :: String, targetName :: String, color :: String, turnsBack :: Boolean }
@@ -1099,18 +1100,35 @@ renderAbacus selector choice rows = do
   _ <- HATSInterp.rerender selector tree
   pure unit
 
--- | A unit as it is drawn: whole, a bead; a part, a smaller bead; empty,
--- | an open ring.
+-- | A unit as it is drawn. Carried into its node: a bead, in the colour of
+-- | the node it came from. Arising in its node: a square, in the colour of
+-- | its kind (on this page, the node's own). A part of a unit: the same,
+-- | smaller. Empty: an open ring.
 abacusUnitFlat :: (String -> String) -> String -> Int -> Abacus.AbacusUnit String -> AbacusUnitFlat
 abacusUnitFlat colourOf nodeName place unit = case unit.mark of
-  Abacus.Whole kind ->
-    { key, nodeName, cameFrom: Just kind, x: unit.x, y: unit.y, size: unit.size, fill: colourOf kind, stroke: "none" }
-  Abacus.Part kind ->
-    { key, nodeName, cameFrom: Just kind, x: unit.x + unit.size / 4.0, y: unit.y + unit.size / 4.0, size: unit.size / 2.0, fill: colourOf kind, stroke: "none" }
+  Abacus.Whole origin kind -> whole origin kind
+  Abacus.Part origin kind ->
+    (whole origin kind) { x = unit.x + unit.size / 4.0, y = unit.y + unit.size / 4.0, size = unit.size / 2.0, corner = cornerOf origin / 2.0 }
   Abacus.Empty ->
-    { key, nodeName, cameFrom: Nothing, x: unit.x + 0.5, y: unit.y + 0.5, size: unit.size - 1.0, fill: "none", stroke: colorInkSepia }
+    { key, nodeName, cameFrom: Nothing, x: unit.x + 0.5, y: unit.y + 0.5, size: unit.size - 1.0, fill: "none", stroke: colorInkSepia, corner: unit.size / 2.0 }
   where
   key = nodeName <> "#" <> show place
+  whole origin kind =
+    { key
+    , nodeName
+    , cameFrom: case origin of
+        Abacus.Carried -> Just kind
+        Abacus.Arising -> Nothing
+    , x: unit.x
+    , y: unit.y
+    , size: unit.size
+    , fill: colourOf kind
+    , stroke: "none"
+    , corner: cornerOf origin
+    }
+  cornerOf = case _ of
+    Abacus.Carried -> unit.size / 2.0
+    Abacus.Arising -> 0.0
 
 -- | The mark of a node with a link to itself: a small loop at its right
 -- | side, with an arrowhead, in place of a wire.
@@ -1169,7 +1187,7 @@ buildAbacusTree extent units wires labels returns =
       HATS.elem Rect
         [ F.x unit.x, F.y unit.y
         , F.width unit.size, F.height unit.size
-        , F.attrNum "rx" (unit.size / 2.0)
+        , F.attrNum "rx" unit.corner
         , F.fill unit.fill
         , F.stroke unit.stroke
         , F.strokeWidth 0.9
