@@ -6,15 +6,15 @@ package:
     - console: ">=6.1.0 <7.0.0"
     - effect: ">=4.0.0 <5.0.0"
     - halogen: ">=7.0.0 <8.0.0"
-    - hylograph-selection: ">=0.6.0 <0.7.0"
-    - hylograph-simulation: ">=1.0.0 <2.0.0"
-    - hylograph-simulation-halogen: ">=0.6.0 <0.7.0"
+    - hylograph-selection: ">=0.7.0 <0.8.0"
+    - hylograph-simulation: ">=2.0.2 <3.0.0"
+    - hylograph-simulation-halogen: ">=0.6.1 <0.7.0"
     - maybe: ">=6.0.0 <7.0.0"
     - nullable: ">=6.0.0 <7.0.0"
     - ordered-collections: ">=3.2.0 <4.0.0"
     - prelude: ">=6.0.2 <7.0.0"
     - sigil: ">=0.3.0 <0.4.0"
-    - sigil-hats: ">=0.3.0 <0.4.0"
+    - sigil-hats: ">=0.3.1 <0.4.0"
 
   bundle:
     module: SigilHATS.Main
