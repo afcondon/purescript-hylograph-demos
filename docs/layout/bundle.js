@@ -1817,6 +1817,15 @@
       };
     };
   };
+  var foreachE = function(as) {
+    return function(f) {
+      return function() {
+        for (var i2 = 0, l = as.length; i2 < l; i2++) {
+          f(as[i2])();
+        }
+      };
+    };
+  };
 
   // output/Data.EuclideanRing/foreign.js
   var intDegree = function(x2) {
@@ -15295,6 +15304,13 @@
     Text3.value = new Text3();
     return Text3;
   })();
+  var TSpan = /* @__PURE__ */ (function() {
+    function TSpan2() {
+    }
+    ;
+    TSpan2.value = new TSpan2();
+    return TSpan2;
+  })();
   var Group = /* @__PURE__ */ (function() {
     function Group2() {
     }
@@ -15581,6 +15597,10 @@
           return true;
         }
         ;
+        if (x2 instanceof TSpan && y2 instanceof TSpan) {
+          return true;
+        }
+        ;
         if (x2 instanceof Group && y2 instanceof Group) {
           return true;
         }
@@ -15758,6 +15778,10 @@
       return SVGContext.value;
     }
     ;
+    if (v instanceof TSpan) {
+      return SVGContext.value;
+    }
+    ;
     if (v instanceof Group) {
       return SVGContext.value;
     }
@@ -15906,7 +15930,7 @@
       return HTMLContext.value;
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.Element.Types (line 93, column 1 - line 93, column 47): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Hylograph.Element.Types (line 94, column 1 - line 94, column 47): " + [v.constructor.name]);
   };
 
   // output/Hylograph.HATS/index.js
@@ -18094,6 +18118,10 @@
       return "text";
     }
     ;
+    if (v instanceof TSpan) {
+      return "tspan";
+    }
+    ;
     if (v instanceof Group) {
       return "g";
     }
@@ -18451,10 +18479,9 @@
   var toEventTarget = unsafeCoerce2;
 
   // output/Hylograph.HATS.InterpreterTick/index.js
+  var bind9 = /* @__PURE__ */ bind(bindEffect);
   var append10 = /* @__PURE__ */ append(semigroupArray);
   var map40 = /* @__PURE__ */ map(functorArray);
-  var bind9 = /* @__PURE__ */ bind(bindEffect);
-  var traverse_2 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableArray);
   var pure10 = /* @__PURE__ */ pure(applicativeEffect);
   var unwrap4 = /* @__PURE__ */ unwrap();
   var map117 = /* @__PURE__ */ map(functorMaybe);
@@ -18462,6 +18489,7 @@
   var traverse3 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
   var union5 = /* @__PURE__ */ union(ordString);
   var $$void6 = /* @__PURE__ */ $$void(functorEffect);
+  var traverse_2 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableArray);
   var traverseWithIndex2 = /* @__PURE__ */ traverseWithIndex(traversableWithIndexArray)(applicativeEffect);
   var insert9 = /* @__PURE__ */ insert(ordString);
   var foldM3 = /* @__PURE__ */ foldM(monadEffect);
@@ -18484,7 +18512,15 @@
       return 2;
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 762, column 23 - line 765, column 19): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 781, column 23 - line 784, column 19): " + [v.constructor.name]);
+  };
+  var removeChildrenFrom = function(el) {
+    return function(from3) {
+      return function __do4() {
+        var children2 = getChildElements(el)();
+        return foreachE(drop(from3)(children2))(removeElement)();
+      };
+    };
   };
   var interactionStateToInt = function(v) {
     if (v instanceof Primary2) {
@@ -18507,7 +18543,7 @@
       return 4;
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 769, column 25 - line 774, column 18): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 788, column 25 - line 793, column 18): " + [v.constructor.name]);
   };
   var highlightClassToInt = function(v) {
     if (v instanceof Primary) {
@@ -18534,7 +18570,7 @@
       return 5;
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 751, column 23 - line 757, column 21): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 770, column 23 - line 776, column 21): " + [v.constructor.name]);
   };
   var enumerateDFS = function(root) {
     return function(getChildren2) {
@@ -18543,8 +18579,8 @@
           var children2 = getChildren2(node);
           var isLeaf2 = $$null(children2);
           var childResults = concatMap(go2)(children2);
-          var $80 = isLeaf2 || includeInternal;
-          if ($80) {
+          var $83 = isLeaf2 || includeInternal;
+          if ($83) {
             return append10([node])(childResults);
           }
           ;
@@ -18577,7 +18613,7 @@
             return append10(thisNode)(go2(append10(v.value0.tail)(children2)));
           }
           ;
-          throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 594, column 14 - line 601, column 43): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 606, column 14 - line 613, column 43): " + [v.constructor.name]);
         };
         return go2([root]);
       };
@@ -18597,7 +18633,7 @@
         return enumerateBFS(v.value0.root)(v.value0.children)(v.value0.includeInternal);
       }
       ;
-      throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 575, column 5 - line 577, column 80): " + [v.value0.order.constructor.name]);
+      throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 587, column 5 - line 589, column 80): " + [v.value0.order.constructor.name]);
     }
     ;
     if (v instanceof WithContext) {
@@ -18606,7 +18642,7 @@
       })(v.value0);
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 572, column 18 - line 578, column 41): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 584, column 18 - line 590, column 41): " + [v.constructor.name]);
   };
   var elementTypeToTagName = function(v) {
     if (v instanceof Circle) {
@@ -18631,6 +18667,10 @@
     ;
     if (v instanceof Text) {
       return "text";
+    }
+    ;
+    if (v instanceof TSpan) {
+      return "tspan";
     }
     ;
     if (v instanceof Group) {
@@ -18781,13 +18821,10 @@
       return "label";
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 636, column 24 - line 679, column 19): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 654, column 24 - line 698, column 19): " + [v.constructor.name]);
   };
   var clearChildren = function(el) {
-    return function __do4() {
-      var children2 = getChildElements(el)();
-      return traverse_2(removeElement)(children2)();
-    };
+    return removeChildrenFrom(el)(0);
   };
   var attachClickWithModifierPurs = attachClickWithModifierThunked;
   var appendTo = function(p2) {
@@ -18809,15 +18846,15 @@
                   if (v instanceof StaticAttr) {
                     return function __do4() {
                       var fromStr = getAttribute(el)(v.value0)();
-                      var $93 = {
+                      var $96 = {
                         from: fromString(fromStr),
                         to: fromString(v.value1)
                       };
-                      if ($93.from instanceof Just && ($93.to instanceof Just && $93.from.value0 !== $93.to.value0)) {
+                      if ($96.from instanceof Just && ($96.to instanceof Just && $96.from.value0 !== $96.to.value0)) {
                         return new Just({
                           attrName: v.value0,
-                          from: $93.from.value0,
-                          to: $93.to.value0,
+                          from: $96.from.value0,
+                          to: $96.to.value0,
                           elapsed: 0,
                           duration: duration2,
                           delay,
@@ -18833,15 +18870,15 @@
                     return function __do4() {
                       var fromStr = getAttribute(el)(v.value0)();
                       var toNum = fromString(v.value1(unit));
-                      var $100 = {
+                      var $103 = {
                         from: fromString(fromStr),
                         to: toNum
                       };
-                      if ($100.from instanceof Just && ($100.to instanceof Just && $100.from.value0 !== $100.to.value0)) {
+                      if ($103.from instanceof Just && ($103.to instanceof Just && $103.from.value0 !== $103.to.value0)) {
                         return new Just({
                           attrName: v.value0,
-                          from: $100.from.value0,
-                          to: $100.to.value0,
+                          from: $103.from.value0,
+                          to: $103.to.value0,
                           elapsed: 0,
                           duration: duration2,
                           delay,
@@ -18853,7 +18890,7 @@
                     };
                   }
                   ;
-                  throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 502, column 49 - line 515, column 26): " + [v.constructor.name]);
+                  throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 514, column 49 - line 527, column 26): " + [v.constructor.name]);
                 };
               };
             };
@@ -18867,15 +18904,15 @@
                   if (v instanceof StaticAttr) {
                     return function __do4() {
                       var fromStr = getAttribute(el)(v.value0)();
-                      var $108 = {
+                      var $111 = {
                         from: fromString(fromStr),
                         to: fromString(v.value1)
                       };
-                      if ($108.from instanceof Just && $108.to instanceof Just) {
+                      if ($111.from instanceof Just && $111.to instanceof Just) {
                         return new Just({
                           attrName: v.value0,
-                          from: $108.from.value0,
-                          to: $108.to.value0,
+                          from: $111.from.value0,
+                          to: $111.to.value0,
                           elapsed: 0,
                           duration: duration2,
                           delay,
@@ -18891,15 +18928,15 @@
                     return function __do4() {
                       var fromStr = getAttribute(el)(v.value0)();
                       var toVal = v.value1(unit);
-                      var $115 = {
+                      var $118 = {
                         from: fromString(fromStr),
                         to: fromString(toVal)
                       };
-                      if ($115.from instanceof Just && $115.to instanceof Just) {
+                      if ($118.from instanceof Just && $118.to instanceof Just) {
                         return new Just({
                           attrName: v.value0,
-                          from: $115.from.value0,
-                          to: $115.to.value0,
+                          from: $118.from.value0,
+                          to: $118.to.value0,
                           elapsed: 0,
                           duration: duration2,
                           delay,
@@ -18911,7 +18948,7 @@
                     };
                   }
                   ;
-                  throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 535, column 47 - line 548, column 26): " + [v.constructor.name]);
+                  throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 547, column 47 - line 560, column 26): " + [v.constructor.name]);
                 };
               };
             };
@@ -18942,15 +18979,15 @@
                 return function(v) {
                   if (v instanceof StaticAttr) {
                     var toVal = findAttrValue(v.value0)(templateAttrs);
-                    var $128 = {
+                    var $131 = {
                       from: fromString(v.value1),
                       to: toVal
                     };
-                    if ($128.from instanceof Just && $128.to instanceof Just) {
+                    if ($131.from instanceof Just && $131.to instanceof Just) {
                       return pure10(new Just({
                         attrName: v.value0,
-                        from: $128.from.value0,
-                        to: $128.to.value0,
+                        from: $131.from.value0,
+                        to: $131.to.value0,
                         elapsed: 0,
                         duration: duration2,
                         delay,
@@ -18964,15 +19001,15 @@
                   if (v instanceof ThunkedAttr) {
                     var fromNum = fromString(v.value1(unit));
                     var toVal = findAttrValue(v.value0)(templateAttrs);
-                    var $135 = {
+                    var $138 = {
                       from: fromNum,
                       to: toVal
                     };
-                    if ($135.from instanceof Just && $135.to instanceof Just) {
+                    if ($138.from instanceof Just && $138.to instanceof Just) {
                       return pure10(new Just({
                         attrName: v.value0,
-                        from: $135.from.value0,
-                        to: $135.to.value0,
+                        from: $138.from.value0,
+                        to: $138.to.value0,
                         elapsed: 0,
                         duration: duration2,
                         delay,
@@ -18983,7 +19020,7 @@
                     return pure10(Nothing.value);
                   }
                   ;
-                  throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 468, column 59 - line 481, column 26): " + [v.constructor.name]);
+                  throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 480, column 59 - line 493, column 26): " + [v.constructor.name]);
                 };
               };
             };
@@ -19012,7 +19049,7 @@
                   return map210(catMaybes)(traverse3(mkUpdateTransition(el)(duration2)(delay)(easing))(templateAttrs));
                 }
                 ;
-                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 490, column 5 - line 498, column 97): " + [phaseSpec.transition.constructor.name]);
+                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 502, column 5 - line 510, column 97): " + [phaseSpec.transition.constructor.name]);
               };
             };
           };
@@ -19033,7 +19070,7 @@
                 return map210(catMaybes)(traverse3(mkExitTransition(el)(duration2)(delay)(easing))(phaseSpec.attrs));
               }
               ;
-              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 523, column 5 - line 531, column 97): " + [phaseSpec.transition.constructor.name]);
+              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 535, column 5 - line 543, column 97): " + [phaseSpec.transition.constructor.name]);
             };
           };
         };
@@ -19054,7 +19091,7 @@
                   return map210(catMaybes)(traverse3(mkEnterTransition(duration2)(delay)(easing)(templateAttrs))(phaseSpec.attrs));
                 }
                 ;
-                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 456, column 5 - line 464, column 109): " + [phaseSpec.transition.constructor.name]);
+                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 468, column 5 - line 476, column 109): " + [phaseSpec.transition.constructor.name]);
               };
             };
           };
@@ -19081,7 +19118,7 @@
                 return setAttribute(el)(v.value0)(v.value1);
               }
               ;
-              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 379, column 7 - line 381, column 46): " + [v1.constructor.name]);
+              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 391, column 7 - line 393, column 46): " + [v1.constructor.name]);
             }
             ;
             if (v instanceof ThunkedAttr) {
@@ -19095,10 +19132,10 @@
                 return setAttribute(el)(v.value0)(value13);
               }
               ;
-              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 384, column 10 - line 386, column 46): " + [v1.constructor.name]);
+              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 396, column 10 - line 398, column 46): " + [v1.constructor.name]);
             }
             ;
-            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 377, column 26 - line 386, column 46): " + [v.constructor.name]);
+            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 389, column 26 - line 398, column 46): " + [v.constructor.name]);
           };
         };
         var applyNonNumericAttrs = function(el) {
@@ -19176,7 +19213,7 @@
               return attachInputThunked(el)(v.value0);
             }
             ;
-            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 404, column 22 - line 443, column 58): " + [v.constructor.name]);
+            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 416, column 22 - line 455, column 58): " + [v.constructor.name]);
           };
         };
         var applyBehaviors = function(el) {
@@ -19198,7 +19235,7 @@
               return setAttribute(el)(v.value0)(v.value1(unit));
             }
             ;
-            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 367, column 18 - line 369, column 64): " + [v.constructor.name]);
+            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 379, column 18 - line 381, column 64): " + [v.constructor.name]);
           };
         };
         var applyAttrs = function(el) {
@@ -19241,14 +19278,14 @@
                                 return Nothing.value;
                               }
                               ;
-                              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 314, column 22 - line 319, column 36): " + [gupSpec.value0.enter.constructor.name]);
+                              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 321, column 22 - line 326, column 36): " + [gupSpec.value0.enter.constructor.name]);
                             }
                             ;
                             if (gupSpec instanceof Nothing) {
                               return Nothing.value;
                             }
                             ;
-                            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 313, column 24 - line 320, column 34): " + [gupSpec.constructor.name]);
+                            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 320, column 24 - line 327, column 34): " + [gupSpec.constructor.name]);
                           })();
                           applyBehaviors(el)(itemTree.value0.behaviors)();
                           var childMaps = traverse3(goWithDatum(el))(itemTree.value0.children)();
@@ -19257,7 +19294,10 @@
                             childSelections: foldl2(union5)(empty2)(map40(function(v) {
                               return v.selections;
                             })(childMaps)),
-                            transitions
+                            transitions,
+                            nested: concatMap(function(v) {
+                              return v.entering;
+                            })(childMaps)
                           };
                         };
                       }
@@ -19267,7 +19307,8 @@
                         return {
                           element: el,
                           childSelections: empty2,
-                          transitions: Nothing.value
+                          transitions: Nothing.value,
+                          nested: []
                         };
                       };
                     };
@@ -19307,9 +19348,11 @@
                   })(results));
                   return {
                     selections: insert9(foldSpec.name)(elements)(childMaps),
-                    entering: [catMaybes(map40(function(v1) {
+                    entering: append10([catMaybes(map40(function(v1) {
                       return v1.transitions;
-                    })(results))],
+                    })(results))])(concatMap(function(v1) {
+                      return v1.nested;
+                    })(results)),
                     updating: [],
                     exiting: []
                   };
@@ -19317,7 +19360,7 @@
               });
             }
             ;
-            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 336, column 19 - line 355, column 10): " + [v.constructor.name]);
+            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 348, column 19 - line 367, column 10): " + [v.constructor.name]);
           };
         };
         var processChildren = function(p2) {
@@ -19338,6 +19381,7 @@
                 result: emptyResult,
                 domIdx: 0
               })(children2)();
+              removeChildrenFrom(p2)(v.domIdx)();
               return v.result;
             };
           };
@@ -19371,7 +19415,7 @@
                       return el2;
                     }
                     ;
-                    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 137, column 13 - line 147, column 18): " + [v1.constructor.name]);
+                    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 144, column 13 - line 154, column 18): " + [v1.constructor.name]);
                   })();
                   var childResult = processChildren(el)(v.value0.children)();
                   return {
@@ -19406,8 +19450,8 @@
                     var exitKeys = difference4(existingKeys)(newKeys);
                     var exitTransitions = traverseWithIndex2(function(exitIdx) {
                       return function(v1) {
-                        var $205 = member5(v1.key)(exitKeys);
-                        if ($205) {
+                        var $209 = member5(v1.key)(exitKeys);
+                        if ($209) {
                           if (spec.gup instanceof Just) {
                             if (spec.gup.value0.exit instanceof Just) {
                               return function __do5() {
@@ -19427,7 +19471,7 @@
                               };
                             }
                             ;
-                            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 177, column 29 - line 186, column 29): " + [spec.gup.value0.exit.constructor.name]);
+                            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 184, column 29 - line 193, column 29): " + [spec.gup.value0.exit.constructor.name]);
                           }
                           ;
                           if (spec.gup instanceof Nothing) {
@@ -19437,7 +19481,7 @@
                             };
                           }
                           ;
-                          throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 176, column 16 - line 189, column 27): " + [spec.gup.constructor.name]);
+                          throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 183, column 16 - line 196, column 27): " + [spec.gup.constructor.name]);
                         }
                         ;
                         return pure10(Nothing.value);
@@ -19445,8 +19489,8 @@
                     })(existingKeysAndEls)();
                     var updateTransitions = traverseWithIndex2(function(updateIdx) {
                       return function(v1) {
-                        var $213 = member5(v1.key)(updateKeys);
-                        if ($213) {
+                        var $217 = member5(v1.key)(updateKeys);
+                        if ($217) {
                           var v2 = find2(function(d2) {
                             return spec.keyFn(d2) === v1.key;
                           })(items2);
@@ -19494,7 +19538,7 @@
                                   return Nothing.value;
                                 }
                                 ;
-                                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 214, column 33 - line 227, column 33): " + [spec.gup.value0.update.constructor.name]);
+                                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 221, column 33 - line 234, column 33): " + [spec.gup.value0.update.constructor.name]);
                               }
                               ;
                               if (spec.gup instanceof Nothing) {
@@ -19504,7 +19548,7 @@
                                 return Nothing.value;
                               }
                               ;
-                              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 213, column 15 - line 233, column 31): " + [spec.gup.constructor.name]);
+                              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 220, column 15 - line 240, column 31): " + [spec.gup.constructor.name]);
                             };
                           }
                           ;
@@ -19512,7 +19556,7 @@
                             return pure10(Nothing.value);
                           }
                           ;
-                          throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 196, column 16 - line 234, column 36): " + [v2.constructor.name]);
+                          throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 203, column 16 - line 241, column 36): " + [v2.constructor.name]);
                         }
                         ;
                         return pure10(Nothing.value);
@@ -19549,8 +19593,8 @@
                     var liveElements = length(updateElements) + length(enterElements) | 0;
                     var totalElements = liveElements + lingering | 0;
                     var selected2 = (function() {
-                      var $233 = length(inDataOrder) === liveElements;
-                      if ($233) {
+                      var $237 = length(inDataOrder) === liveElements;
+                      if ($237) {
                         return inDataOrder;
                       }
                       ;
@@ -19560,9 +19604,11 @@
                     return {
                       result: {
                         selections,
-                        entering: [catMaybes(map40(function(v1) {
+                        entering: append10([catMaybes(map40(function(v1) {
                           return v1.transitions;
-                        })(enterResults))],
+                        })(enterResults))])(concatMap(function(v1) {
+                          return v1.nested;
+                        })(enterResults)),
                         updating: [catMaybes(updateTransitions)],
                         exiting: [catMaybes(exitTransitions)]
                       },
@@ -19572,7 +19618,7 @@
                 });
               }
               ;
-              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 132, column 27 - line 280, column 10): " + [v.constructor.name]);
+              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 139, column 27 - line 287, column 10): " + [v.constructor.name]);
             };
           };
         };
@@ -19604,8 +19650,8 @@
     return function(tree2) {
       return function __do4() {
         var doc = (function __do5() {
-          var $242 = bind9(windowImpl)(document2)();
-          return toDocument($242);
+          var $246 = bind9(windowImpl)(document2)();
+          return toDocument($246);
         })();
         var container = selectElement(selector)(doc)();
         return rerenderTree(doc)(container)(tree2)();
