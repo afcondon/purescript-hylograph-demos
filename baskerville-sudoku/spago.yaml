@@ -11,6 +11,7 @@ package:
     - foldable-traversable: ">=6.0.0 <7.0.0"
     - halogen: ">=7.0.0 <8.0.0"
     - hylograph-graph: ">=0.3.1 <0.4.0"
+    - hylograph-isometric: ">=0.1.0 <0.2.0"
     - hylograph-selection: ">=0.7.0 <0.8.0"
     - integers: ">=6.0.0 <7.0.0"
     - baskerville-core: "*"

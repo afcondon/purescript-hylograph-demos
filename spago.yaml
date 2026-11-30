@@ -8,6 +8,9 @@ workspace:
     # Likewise unpublished: the layout-driven half of the chart library.
     hylograph-layout-components:
       path: ../purescript-hylograph-layout-components
+    # The orthographic camera (isometric views), used by the Sudoku
+    # derivation city and the isometric demo.
+    hylograph-isometric: "0.1.0"
     # Glassbox is being broken out into its own library; both packages resolve
     # to the sibling checkout until it is published.
     glassbox:

@@ -29,6 +29,8 @@ import Data.Number (sqrt) as Number
 import Data.Set (Set)
 import Data.Set as Set
 import Hylograph.HATS (Tree, elem, onClick, staticStr, withBehaviors)
+import Hylograph.Isometric (Facing(..), box, isometricUnit, paintersOrder, prismOutline, visibleFaces)
+import Hylograph.Isometric.HATS (pointsData)
 import Hylograph.HATS.Friendly as F
 import Hylograph.Internal.Element.Types (ElementType(..))
 import Data.Tuple.Nested (type (/\), (/\))
@@ -503,45 +505,46 @@ proofSizes = Map.fromFoldable
       placementFor c <#> \f -> c /\ Array.length (explainFact reginKB f).nodes
   )
 
--- | The derivation city: an isometric transform of the board, each cell
--- | a prism whose height is log-scaled proof size. Gratuitous, and
--- | wonderful. Painter's order: back-to-front along the anti-diagonals.
+-- | The derivation city: an isometric view of the board, each cell a
+-- | prism whose height is log-scaled proof size. Gratuitous, and
+-- | wonderful. The projection, the faces and the painter's order are
+-- | hylograph-isometric's.
 skylineTree :: (Cell -> Effect Unit) -> Maybe Cell -> Tree
 skylineTree notify selected =
   let
     u = 30.0
     ux = u * 0.866
     uy = u * 0.5
+    -- a unit of the board is drawn u long along either axis, and so is a
+    -- unit of height: a prism `h` screen units tall is h / u high
+    camera = isometricUnit u
     maxN = fromMaybe 1 (maximum (Array.fromFoldable (Map.values proofSizes)))
     heightFor n =
       4.0 + 62.0 * Number.sqrt (Int.toNumber n / Int.toNumber maxN)
 
-    projX r c = (Int.toNumber c - Int.toNumber r) * ux
-    projY r c = (Int.toNumber c + Int.toNumber r) * uy
-
-    pt x y = show x <> "," <> show y
+    prismOf c =
+      let
+        row = Int.toNumber (rowOf c)
+        column = Int.toNumber (colOf c)
+      in
+        box { x0: column, y0: row, x1: column + 1.0, y1: row + 1.0 }
+          { base: 0.0, height: heightFor (fromMaybe 1 (Map.lookup c proofSizes)) / u }
 
     prism c =
       let
-        r = rowOf c
-        k = colOf c
         n = fromMaybe 1 (Map.lookup c proofSizes)
-        h = heightFor n
         isSelected = selected == Just c
         shades = tierShades (tierOf c)
-        -- projected corners of the cell footprint
-        x00 = projX r k
-        y00 = projY r k
-        x01 = projX r (k + 1)
-        y01 = projY r (k + 1)
-        x11 = projX (r + 1) (k + 1)
-        y11 = projY (r + 1) (k + 1)
-        x10 = projX (r + 1) k
-        y10 = projY (r + 1) k
-        face points fill =
+        shadeFor = case _ of
+          Upward -> shades.top
+          Leftward -> shades.front
+          Rightward -> shades.side
+          Downward -> shades.side
+          Around -> shades.side
+        face drawn =
           elem Polygon
-            [ staticStr "points" points
-            , F.fill fill
+            [ staticStr "points" (pointsData drawn.outline)
+            , F.fill (shadeFor drawn.facing)
             , F.stroke (if isSelected then "#111111" else shades.line)
             , F.strokeWidth (if isSelected then 1.5 else 0.4)
             ]
@@ -551,29 +554,12 @@ skylineTree notify selected =
       in
         withBehaviors [ onClick (notify c) ] $ elem Group
           [ staticStr "cursor" "pointer" ]
-          [ elem Title [ staticStr "textContent" tooltip ] []
-          -- front face (row r+1 edge)
-          , face
-              ( pt x10 (y10 - h) <> " " <> pt x11 (y11 - h) <> " "
-                  <> pt x11 y11 <> " " <> pt x10 y10
-              )
-              shades.front
-          -- right face (column k+1 edge)
-          , face
-              ( pt x01 (y01 - h) <> " " <> pt x11 (y11 - h) <> " "
-                  <> pt x11 y11 <> " " <> pt x01 y01
-              )
-              shades.side
-          -- top face
-          , face
-              ( pt x00 (y00 - h) <> " " <> pt x01 (y01 - h) <> " "
-                  <> pt x11 (y11 - h) <> " " <> pt x10 (y10 - h)
-              )
-              shades.top
-          ]
+          ( [ elem Title [ staticStr "textContent" tooltip ] [] ]
+              <> map face (visibleFaces camera (prismOf c))
+          )
 
-    -- back-to-front: anti-diagonal order, so nearer prisms overpaint
-    ordered = allCells # Array.sortBy (comparing \c -> rowOf c + colOf c)
+    -- back to front, so nearer prisms overpaint
+    ordered = paintersOrder camera (prismOutline <<< prismOf) allCells
 
     minX = -8.0 * ux - 20.0
     width = 17.0 * ux + 40.0

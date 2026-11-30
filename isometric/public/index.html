@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isometric — Hylograph</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Hylograph · isometric</p>
+      <h1>A tree lying on the floor, and a camera you can walk round it</h1>
+      <p class="lede">Flare's 252 classes as a radial tidy tree, laid on the floor and seen through an orthographic
+        camera. Each node is a disc whose area is its size; the red spike on it is its share of its parent, and
+        deepens with it. Turning the camera is changing one angle: every frame is the same keyed SVG, drawn again
+        back to front.</p>
+    </header>
+    <div id="controls"></div>
+    <div id="stage"></div>
+    <p class="note">Disc area ∝ size (the sum of a node's leaves). Spike height and colour ∝ share of the parent's
+      size. The larger top-level packages are named. Hover a disc for its name.</p>
+  </main>
+  <script type="module" src="bundle.js"></script>
+</body>
+</html>

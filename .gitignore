@@ -16,6 +16,7 @@ sigil/public/bundle.js
 sigil-hats/public/bundle.js
 baskerville-make/public/bundle.js
 baskerville-sudoku/public/bundle.js
+isometric/public/bundle.js
 components/public/bundle.js
 layout-components/public/bundle.js
 state-machine/public/bundle.js

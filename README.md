@@ -19,7 +19,8 @@ Interactive demos for the [Hylograph](https://hylograph.net) visualization ecosy
 | [sigil-hats](sigil-hats/) | sigil-hats | HATS ClassGrid — type class hierarchy visualization |
 | [state-machine](state-machine/) | glassbox | Glassbox — a state machine as a data artifact, drawn with HATS |
 | [baskerville-make](baskerville-make/) | baskerville × hylograph | `make`, deconstructed — a real Makefile as a Sankey |
-| [baskerville-sudoku](baskerville-sudoku/) | baskerville × hylograph | Explainable Sudoku |
+| [baskerville-sudoku](baskerville-sudoku/) | baskerville × hylograph | Explainable Sudoku (its derivation city is drawn with hylograph-isometric) |
+| [isometric](isometric/) | hylograph-isometric | Flare as a tree lying on the floor: discs sized by value, spikes for each node's share of its parent, and a camera turned a quarter at a time (`node isometric/check.mjs` checks it headless) |
 
 ## Prerequisites
 

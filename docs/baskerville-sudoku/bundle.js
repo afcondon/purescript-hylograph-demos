@@ -45,6 +45,15 @@
   var otherwise = true;
 
   // output/Data.Function/index.js
+  var on = function(f) {
+    return function(g) {
+      return function(x3) {
+        return function(y3) {
+          return f(g(x3))(g(y3));
+        };
+      };
+    };
+  };
   var flip = function(f) {
     return function(b2) {
       return function(a2) {
@@ -78,10 +87,10 @@
     return dict.map;
   };
   var mapFlipped = function(dictFunctor) {
-    var map114 = map(dictFunctor);
+    var map115 = map(dictFunctor);
     return function(fa) {
       return function(f) {
-        return map114(f)(fa);
+        return map115(f)(fa);
       };
     };
   };
@@ -89,10 +98,10 @@
     return map(dictFunctor)($$const(unit));
   };
   var voidLeft = function(dictFunctor) {
-    var map114 = map(dictFunctor);
+    var map115 = map(dictFunctor);
     return function(f) {
       return function(x3) {
-        return map114($$const(x3))(f);
+        return map115($$const(x3))(f);
       };
     };
   };
@@ -113,10 +122,10 @@
   };
   var applySecond = function(dictApply) {
     var apply1 = apply(dictApply);
-    var map31 = map(dictApply.Functor0());
+    var map34 = map(dictApply.Functor0());
     return function(a2) {
       return function(b2) {
-        return apply1(map31($$const(identity2))(a2))(b2);
+        return apply1(map34($$const(identity2))(a2))(b2);
       };
     };
   };
@@ -464,6 +473,27 @@
       };
     };
   };
+  var min = function(dictOrd) {
+    var compare33 = compare(dictOrd);
+    return function(x3) {
+      return function(y3) {
+        var v = compare33(x3)(y3);
+        if (v instanceof LT) {
+          return x3;
+        }
+        ;
+        if (v instanceof EQ) {
+          return x3;
+        }
+        ;
+        if (v instanceof GT) {
+          return y3;
+        }
+        ;
+        throw new Error("Failed pattern match at Data.Ord (line 172, column 3 - line 175, column 12): " + [v.constructor.name]);
+      };
+    };
+  };
 
   // output/Data.Show/foreign.js
   var showIntImpl = function(n) {
@@ -692,7 +722,7 @@
     };
   };
   var ordTuple = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     var eqTuple1 = eqTuple(dictOrd.Eq0());
     return function(dictOrd1) {
       var compare14 = compare(dictOrd1);
@@ -700,7 +730,7 @@
       return {
         compare: function(x3) {
           return function(y3) {
-            var v = compare6(x3.value0)(y3.value0);
+            var v = compare7(x3.value0)(y3.value0);
             if (v instanceof LT) {
               return LT.value;
             }
@@ -1150,9 +1180,9 @@
     };
   };
   var maximum = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(dictFoldable) {
-      return maximumBy(dictFoldable)(compare6);
+      return maximumBy(dictFoldable)(compare7);
     };
   };
   var minimumBy = function(dictFoldable) {
@@ -1182,9 +1212,9 @@
     };
   };
   var minimum = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(dictFoldable) {
-      return minimumBy(dictFoldable)(compare6);
+      return minimumBy(dictFoldable)(compare7);
     };
   };
   var foldableMaybe = {
@@ -1283,7 +1313,7 @@
       };
     }
     return function(apply2) {
-      return function(map31) {
+      return function(map34) {
         return function(pure15) {
           return function(f) {
             return function(array) {
@@ -1292,14 +1322,14 @@
                   case 0:
                     return pure15([]);
                   case 1:
-                    return map31(array1)(f(array[bot]));
+                    return map34(array1)(f(array[bot]));
                   case 2:
-                    return apply2(map31(array2)(f(array[bot])))(f(array[bot + 1]));
+                    return apply2(map34(array2)(f(array[bot])))(f(array[bot + 1]));
                   case 3:
-                    return apply2(apply2(map31(array3)(f(array[bot])))(f(array[bot + 1])))(f(array[bot + 2]));
+                    return apply2(apply2(map34(array3)(f(array[bot])))(f(array[bot + 1])))(f(array[bot + 2]));
                   default:
                     var pivot = bot + Math.floor((top2 - bot) / 4) * 2;
-                    return apply2(map31(concat2)(go2(bot, pivot)))(go2(pivot, top2));
+                    return apply2(map34(concat2)(go2(bot, pivot)))(go2(pivot, top2));
                 }
               }
               return go2(0, array.length);
@@ -2168,11 +2198,11 @@
   });
   var unsafeUnionWith = /* @__PURE__ */ $lazy_unsafeUnionWith(803);
   var unionWith = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(app) {
       return function(m1) {
         return function(m2) {
-          return unsafeUnionWith(compare6, app, m1, m2);
+          return unsafeUnionWith(compare7, app, m1, m2);
         };
       };
     };
@@ -2181,7 +2211,7 @@
     return unionWith(dictOrd)($$const);
   };
   var member = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(k) {
       var go2 = function($copy_v) {
         var $tco_done = false;
@@ -2193,7 +2223,7 @@
           }
           ;
           if (v instanceof Node) {
-            var v1 = compare6(k)(v.value2);
+            var v1 = compare7(k)(v.value2);
             if (v1 instanceof LT) {
               $copy_v = v.value4;
               return;
@@ -2225,7 +2255,7 @@
     };
   };
   var lookup = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(k) {
       var go2 = function($copy_v) {
         var $tco_done = false;
@@ -2237,7 +2267,7 @@
           }
           ;
           if (v instanceof Node) {
-            var v1 = compare6(k)(v.value2);
+            var v1 = compare7(k)(v.value2);
             if (v1 instanceof LT) {
               $copy_v = v.value4;
               return;
@@ -2320,11 +2350,11 @@
     };
   };
   var intersectionWith = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(app) {
       return function(m1) {
         return function(m2) {
-          return unsafeIntersectionWith(compare6, app, m1, m2);
+          return unsafeIntersectionWith(compare7, app, m1, m2);
         };
       };
     };
@@ -2333,7 +2363,7 @@
     return intersectionWith(dictOrd)($$const);
   };
   var insertWith = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(app) {
       return function(k) {
         return function(v) {
@@ -2343,7 +2373,7 @@
             }
             ;
             if (v1 instanceof Node) {
-              var v2 = compare6(k)(v1.value2);
+              var v2 = compare7(k)(v1.value2);
               if (v2 instanceof LT) {
                 return unsafeBalancedNode(v1.value2, v1.value3, go2(v1.value4), v1.value5);
               }
@@ -2367,7 +2397,7 @@
     };
   };
   var insert = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(k) {
       return function(v) {
         var go2 = function(v1) {
@@ -2376,7 +2406,7 @@
           }
           ;
           if (v1 instanceof Node) {
-            var v2 = compare6(k)(v1.value2);
+            var v2 = compare7(k)(v1.value2);
             if (v2 instanceof LT) {
               return unsafeBalancedNode(v1.value2, v1.value3, go2(v1.value4), v1.value5);
             }
@@ -2459,7 +2489,7 @@
     },
     foldMap: function(dictMonoid) {
       var mempty2 = mempty(dictMonoid);
-      var append16 = append(dictMonoid.Semigroup0());
+      var append18 = append(dictMonoid.Semigroup0());
       return function(f) {
         var go2 = function(v) {
           if (v instanceof Leaf) {
@@ -2467,7 +2497,7 @@
           }
           ;
           if (v instanceof Node) {
-            return append16(go2(v.value4))(append16(f(v.value3))(go2(v.value5)));
+            return append18(go2(v.value4))(append18(f(v.value3))(go2(v.value5)));
           }
           ;
           throw new Error("Failed pattern match at Data.Map.Internal (line 181, column 10 - line 184, column 28): " + [v.constructor.name]);
@@ -2521,7 +2551,7 @@
     },
     foldMapWithIndex: function(dictMonoid) {
       var mempty2 = mempty(dictMonoid);
-      var append16 = append(dictMonoid.Semigroup0());
+      var append18 = append(dictMonoid.Semigroup0());
       return function(f) {
         var go2 = function(v) {
           if (v instanceof Leaf) {
@@ -2529,7 +2559,7 @@
           }
           ;
           if (v instanceof Node) {
-            return append16(go2(v.value4))(append16(f(v.value2)(v.value3))(go2(v.value5)));
+            return append18(go2(v.value4))(append18(f(v.value2)(v.value3))(go2(v.value5)));
           }
           ;
           throw new Error("Failed pattern match at Data.Map.Internal (line 201, column 10 - line 204, column 30): " + [v.constructor.name]);
@@ -2553,6 +2583,37 @@
   var values = /* @__PURE__ */ (function() {
     return foldr(foldableMap)(Cons.create)(Nil.value);
   })();
+  var findMin = function($copy_v) {
+    var $tco_done = false;
+    var $tco_result;
+    function $tco_loop(v) {
+      if (v instanceof Leaf) {
+        $tco_done = true;
+        return Nothing.value;
+      }
+      ;
+      if (v instanceof Node) {
+        if (v.value4 instanceof Leaf) {
+          $tco_done = true;
+          return new Just({
+            key: v.value2,
+            value: v.value3
+          });
+        }
+        ;
+        $copy_v = v.value4;
+        return;
+      }
+      ;
+      throw new Error("Failed pattern match at Data.Map.Internal (line 361, column 11 - line 366, column 21): " + [v.constructor.name]);
+    }
+    ;
+    while (!$tco_done) {
+      $tco_result = $tco_loop($copy_v);
+    }
+    ;
+    return $tco_result;
+  };
   var empty2 = /* @__PURE__ */ (function() {
     return Leaf.value;
   })();
@@ -2567,15 +2628,15 @@
     };
   };
   var difference = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(m1) {
       return function(m2) {
-        return unsafeDifference(compare6, m1, m2);
+        return unsafeDifference(compare7, m1, m2);
       };
     };
   };
   var $$delete = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(k) {
       var go2 = function(v) {
         if (v instanceof Leaf) {
@@ -2583,7 +2644,7 @@
         }
         ;
         if (v instanceof Node) {
-          var v1 = compare6(k)(v.value2);
+          var v1 = compare7(k)(v.value2);
           if (v1 instanceof LT) {
             return unsafeBalancedNode(v.value2, v.value3, go2(v.value4), v.value5);
           }
@@ -2605,11 +2666,11 @@
     };
   };
   var alter = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(f) {
       return function(k) {
         return function(m) {
-          var v = unsafeSplit(compare6, k, m);
+          var v = unsafeSplit(compare7, k, m);
           var v2 = f(v.value0);
           if (v2 instanceof Nothing) {
             return unsafeJoinNodes(v.value1, v.value2);
@@ -2777,7 +2838,7 @@
     return xs.filter(f);
   };
   var sortByImpl = /* @__PURE__ */ (function() {
-    function mergeFromTo(compare6, fromOrdering, xs1, xs2, from3, to) {
+    function mergeFromTo(compare7, fromOrdering, xs1, xs2, from3, to) {
       var mid;
       var i2;
       var j;
@@ -2786,15 +2847,15 @@
       var y3;
       var c;
       mid = from3 + (to - from3 >> 1);
-      if (mid - from3 > 1) mergeFromTo(compare6, fromOrdering, xs2, xs1, from3, mid);
-      if (to - mid > 1) mergeFromTo(compare6, fromOrdering, xs2, xs1, mid, to);
+      if (mid - from3 > 1) mergeFromTo(compare7, fromOrdering, xs2, xs1, from3, mid);
+      if (to - mid > 1) mergeFromTo(compare7, fromOrdering, xs2, xs1, mid, to);
       i2 = from3;
       j = mid;
       k = from3;
       while (i2 < mid && j < to) {
         x3 = xs2[i2];
         y3 = xs2[j];
-        c = fromOrdering(compare6(x3)(y3));
+        c = fromOrdering(compare7(x3)(y3));
         if (c > 0) {
           xs1[k++] = y3;
           ++j;
@@ -2810,11 +2871,11 @@
         xs1[k++] = xs2[j++];
       }
     }
-    return function(compare6, fromOrdering, xs) {
+    return function(compare7, fromOrdering, xs) {
       var out;
       if (xs.length < 2) return xs;
       out = xs.slice(0);
-      mergeFromTo(compare6, fromOrdering, out, xs.slice(0), 0, xs.length);
+      mergeFromTo(compare7, fromOrdering, out, xs.slice(0), 0, xs.length);
       return out;
     };
   })();
@@ -2980,12 +3041,39 @@
       };
     };
   };
+  function forST(lo) {
+    return function(hi) {
+      return function(f) {
+        return function() {
+          for (var i2 = lo; i2 < hi; i2++) {
+            f(i2)();
+          }
+        };
+      };
+    };
+  }
   var foreach = function(as) {
     return function(f) {
       return function() {
         for (var i2 = 0, l = as.length; i2 < l; i2++) {
           f(as[i2])();
         }
+      };
+    };
+  };
+  var modifyImpl2 = function(f) {
+    return function(ref2) {
+      return function() {
+        var t = f(ref2.value);
+        ref2.value = t.state;
+        return t.value;
+      };
+    };
+  };
+  var write2 = function(a2) {
+    return function(ref2) {
+      return function() {
+        return ref2.value = a2;
       };
     };
   };
@@ -3002,6 +3090,16 @@
       state3 = 2;
       return val;
     };
+  };
+  var modify$prime2 = modifyImpl2;
+  var modify2 = function(f) {
+    return modify$prime2(function(s) {
+      var s$prime = f(s);
+      return {
+        state: s$prime,
+        value: s$prime
+      };
+    });
   };
   var functorST = {
     map: map_
@@ -3039,6 +3137,14 @@
   function newSTArray() {
     return [];
   }
+  var peekImpl = function(just, nothing, i2, xs) {
+    return i2 >= 0 && i2 < xs.length ? just(xs[i2]) : nothing;
+  };
+  var pokeImpl = function(i2, a2, xs) {
+    var ret = i2 >= 0 && i2 < xs.length;
+    if (ret) xs[i2] = a2;
+    return ret;
+  };
   function unsafeFreezeThawImpl(xs) {
     return xs;
   }
@@ -3047,6 +3153,7 @@
   function copyImpl(xs) {
     return xs.slice();
   }
+  var freezeImpl = copyImpl;
   var thawImpl = copyImpl;
   var pushImpl = function(a2, xs) {
     return xs.push(a2);
@@ -3069,6 +3176,30 @@
       };
     };
   };
+  var runSTFn3 = function runSTFn32(fn) {
+    return function(a2) {
+      return function(b2) {
+        return function(c) {
+          return function() {
+            return fn(a2, b2, c);
+          };
+        };
+      };
+    };
+  };
+  var runSTFn4 = function runSTFn42(fn) {
+    return function(a2) {
+      return function(b2) {
+        return function(c) {
+          return function(d) {
+            return function() {
+              return fn(a2, b2, c, d);
+            };
+          };
+        };
+      };
+    };
+  };
 
   // output/Data.Array.ST/index.js
   var unsafeThaw = /* @__PURE__ */ runSTFn1(unsafeThawImpl);
@@ -3084,6 +3215,29 @@
     };
   };
   var push = /* @__PURE__ */ runSTFn2(pushImpl);
+  var poke = /* @__PURE__ */ runSTFn3(pokeImpl);
+  var peek = /* @__PURE__ */ (function() {
+    return runSTFn4(peekImpl)(Just.create)(Nothing.value);
+  })();
+  var modify3 = function(i2) {
+    return function(f) {
+      return function(xs) {
+        return function __do2() {
+          var entry = peek(i2)(xs)();
+          if (entry instanceof Just) {
+            return poke(i2)(f(entry.value0))(xs)();
+          }
+          ;
+          if (entry instanceof Nothing) {
+            return false;
+          }
+          ;
+          throw new Error("Failed pattern match at Data.Array.ST (line 234, column 3 - line 236, column 26): " + [entry.constructor.name]);
+        };
+      };
+    };
+  };
+  var freeze = /* @__PURE__ */ runSTFn1(freezeImpl);
 
   // output/Data.Function.Uncurried/foreign.js
   var runFn2 = function(fn) {
@@ -3173,16 +3327,16 @@
     });
   };
   var sortWith = function(dictOrd) {
-    var comparing3 = comparing(dictOrd);
+    var comparing2 = comparing(dictOrd);
     return function(f) {
-      return sortBy(comparing3(f));
+      return sortBy(comparing2(f));
     };
   };
   var sortWith1 = /* @__PURE__ */ sortWith(ordInt);
   var sort = function(dictOrd) {
-    var compare6 = compare(dictOrd);
+    var compare7 = compare(dictOrd);
     return function(xs) {
-      return sortBy(compare6)(xs);
+      return sortBy(compare7)(xs);
     };
   };
   var snoc = function(xs) {
@@ -3204,6 +3358,7 @@
   var singleton4 = function(a2) {
     return [a2];
   };
+  var replicate = /* @__PURE__ */ runFn2(replicateImpl);
   var range2 = /* @__PURE__ */ runFn2(rangeImpl);
   var $$null = function(xs) {
     return length(xs) === 0;
@@ -4076,10 +4231,10 @@
   var $$try = function(dictMonadError) {
     var catchError1 = catchError(dictMonadError);
     var Monad0 = dictMonadError.MonadThrow0().Monad0();
-    var map31 = map(Monad0.Bind1().Apply0().Functor0());
+    var map34 = map(Monad0.Bind1().Apply0().Functor0());
     var pure15 = pure(Monad0.Applicative0());
     return function(a2) {
-      return catchError1(map31(Right.create)(a2))(function($52) {
+      return catchError1(map34(Right.create)(a2))(function($52) {
         return pure15(Left.create($52));
       });
     };
@@ -4123,6 +4278,13 @@
       return nothing;
     }
   }
+  var abs2 = Math.abs;
+  var asin = Math.asin;
+  var atan2 = function(y3) {
+    return function(x3) {
+      return Math.atan2(y3, x3);
+    };
+  };
   var cos = Math.cos;
   var pow = function(n) {
     return function(p2) {
@@ -4935,7 +5097,7 @@
   var foldr3 = function(k) {
     return function(b2) {
       return function(q2) {
-        var foldl11 = function($copy_v) {
+        var foldl13 = function($copy_v) {
           return function($copy_v1) {
             return function($copy_v2) {
               var $tco_var_v = $copy_v;
@@ -4975,7 +5137,7 @@
               var v = uncons3(xs);
               if (v instanceof Nothing) {
                 $tco_done1 = true;
-                return foldl11(function(x3) {
+                return foldl13(function(x3) {
                   return function(i2) {
                     return i2(x3);
                   };
@@ -5183,18 +5345,18 @@
   };
   var foldFree = function(dictMonadRec) {
     var Monad0 = dictMonadRec.Monad0();
-    var map114 = map(Monad0.Bind1().Apply0().Functor0());
+    var map115 = map(Monad0.Bind1().Apply0().Functor0());
     var pure15 = pure(Monad0.Applicative0());
     var tailRecM4 = tailRecM(dictMonadRec);
     return function(k) {
       var go2 = function(f) {
         var v = toView(f);
         if (v instanceof Return) {
-          return map114(Done.create)(pure15(v.value0));
+          return map115(Done.create)(pure15(v.value0));
         }
         ;
         if (v instanceof Bind) {
-          return map114(function($199) {
+          return map115(function($199) {
             return Loop.create(v.value1($199));
           })(k(v.value0));
         }
@@ -7766,7 +7928,7 @@
       applyStateClass(entry.element, state3);
     });
   }
-  function applyBrushInteraction(groupName, box, sourceCell) {
+  function applyBrushInteraction(groupName, box2, sourceCell) {
     const group3 = getCoordInteractionGroup(groupName);
     const selectedIds = /* @__PURE__ */ new Set();
     group3.forEach((entry) => {
@@ -7774,7 +7936,7 @@
         const pos = entry.getPosition();
         const elementCell = entry.element.closest('g[id^="cell-"]');
         if (elementCell === sourceCell) {
-          if (pos.x >= box.x0 && pos.x <= box.x1 && pos.y >= box.y0 && pos.y <= box.y1) {
+          if (pos.x >= box2.x0 && pos.x <= box2.x1 && pos.y >= box2.y0 && pos.y <= box2.y1) {
             const id3 = entry.identifyThunk();
             selectedIds.add(id3);
           }
@@ -7903,7 +8065,7 @@
       selectionRect.setAttribute("y", y3);
       selectionRect.setAttribute("width", width9);
       selectionRect.setAttribute("height", height9);
-      const box = { x0: x3, y0: y3, x1: x3 + width9, y1: y3 + height9 };
+      const box2 = { x0: x3, y0: y3, x1: x3 + width9, y1: y3 + height9 };
       const sourceCell = element3.closest('g[id^="cell-"]');
       const now = performance.now();
       if (now - lastBrushTime >= BRUSH_THROTTLE_MS) {
@@ -7912,12 +8074,12 @@
           cancelAnimationFrame(pendingBrushFrame);
           pendingBrushFrame = null;
         }
-        applyBrushInteraction(group3, box, sourceCell);
+        applyBrushInteraction(group3, box2, sourceCell);
       } else if (!pendingBrushFrame) {
         pendingBrushFrame = requestAnimationFrame(() => {
           pendingBrushFrame = null;
           lastBrushTime = performance.now();
-          applyBrushInteraction(group3, box, sourceCell);
+          applyBrushInteraction(group3, box2, sourceCell);
         });
       }
     });
@@ -7944,6 +8106,7 @@
   var foldMap2 = /* @__PURE__ */ foldMap(foldableList);
   var foldl3 = /* @__PURE__ */ foldl(foldableList);
   var foldr4 = /* @__PURE__ */ foldr(foldableList);
+  var map14 = /* @__PURE__ */ map(functorMaybe);
   var $$Set = function(x3) {
     return x3;
   };
@@ -8005,6 +8168,11 @@
       };
     }
   };
+  var findMin2 = function(v) {
+    return map14(function(v1) {
+      return v1.key;
+    })(findMin(v));
+  };
   var empty7 = empty2;
   var fromFoldable4 = function(dictFoldable) {
     var foldl22 = foldl(dictFoldable);
@@ -8019,6 +8187,9 @@
   };
   var difference2 = function(dictOrd) {
     return coerce3(difference(dictOrd));
+  };
+  var $$delete2 = function(dictOrd) {
+    return coerce3($$delete(dictOrd));
   };
 
   // output/Hylograph.Behavior.Types/index.js
@@ -8129,11 +8300,11 @@
     return HTMLContext2;
   })();
   var Circle = /* @__PURE__ */ (function() {
-    function Circle3() {
+    function Circle4() {
     }
     ;
-    Circle3.value = new Circle3();
-    return Circle3;
+    Circle4.value = new Circle4();
+    return Circle4;
   })();
   var Rect = /* @__PURE__ */ (function() {
     function Rect2() {
@@ -8157,11 +8328,11 @@
     return Line2;
   })();
   var Polygon = /* @__PURE__ */ (function() {
-    function Polygon2() {
+    function Polygon3() {
     }
     ;
-    Polygon2.value = new Polygon2();
-    return Polygon2;
+    Polygon3.value = new Polygon3();
+    return Polygon3;
   })();
   var Text2 = /* @__PURE__ */ (function() {
     function Text3() {
@@ -9226,11 +9397,11 @@
     return ExpInOut2;
   })();
   var Circle2 = /* @__PURE__ */ (function() {
-    function Circle3() {
+    function Circle4() {
     }
     ;
-    Circle3.value = new Circle3();
-    return Circle3;
+    Circle4.value = new Circle4();
+    return Circle4;
   })();
   var CircleIn = /* @__PURE__ */ (function() {
     function CircleIn2() {
@@ -9929,10 +10100,10 @@
   // output/Hylograph.HATS.InterpreterTick/index.js
   var bind3 = /* @__PURE__ */ bind(bindEffect);
   var append7 = /* @__PURE__ */ append(semigroupArray);
-  var map14 = /* @__PURE__ */ map(functorArray);
+  var map15 = /* @__PURE__ */ map(functorArray);
   var pure5 = /* @__PURE__ */ pure(applicativeEffect);
   var unwrap3 = /* @__PURE__ */ unwrap();
-  var map15 = /* @__PURE__ */ map(functorMaybe);
+  var map16 = /* @__PURE__ */ map(functorMaybe);
   var map23 = /* @__PURE__ */ map(functorEffect);
   var traverse2 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
   var union4 = /* @__PURE__ */ union(ordString);
@@ -10085,7 +10256,7 @@
     }
     ;
     if (v instanceof WithContext) {
-      return map14(function(v1) {
+      return map15(function(v1) {
         return v1.datum;
       })(v.value0);
     }
@@ -10491,7 +10662,7 @@
                 ;
                 if (phaseSpec.transition instanceof Just) {
                   var duration2 = unwrap3(phaseSpec.transition.value0.duration);
-                  var baseDelay = fromMaybe(0)(map15(unwrap3)(phaseSpec.transition.value0.delay));
+                  var baseDelay = fromMaybe(0)(map16(unwrap3)(phaseSpec.transition.value0.delay));
                   var staggerDelay = fromMaybe(0)(phaseSpec.transition.value0.staggerDelay);
                   var delay = baseDelay + staggerDelay * toNumber(idx);
                   var easing = toTickEasing(phaseSpec.transition.value0.easing);
@@ -10512,7 +10683,7 @@
               ;
               if (phaseSpec.transition instanceof Just) {
                 var duration2 = unwrap3(phaseSpec.transition.value0.duration);
-                var baseDelay = fromMaybe(0)(map15(unwrap3)(phaseSpec.transition.value0.delay));
+                var baseDelay = fromMaybe(0)(map16(unwrap3)(phaseSpec.transition.value0.delay));
                 var staggerDelay = fromMaybe(0)(phaseSpec.transition.value0.staggerDelay);
                 var delay = baseDelay + staggerDelay * toNumber(idx);
                 var easing = toTickEasing(phaseSpec.transition.value0.easing);
@@ -10533,7 +10704,7 @@
                 ;
                 if (phaseSpec.transition instanceof Just) {
                   var duration2 = unwrap3(phaseSpec.transition.value0.duration);
-                  var baseDelay = fromMaybe(0)(map15(unwrap3)(phaseSpec.transition.value0.delay));
+                  var baseDelay = fromMaybe(0)(map16(unwrap3)(phaseSpec.transition.value0.delay));
                   var staggerDelay = fromMaybe(0)(phaseSpec.transition.value0.staggerDelay);
                   var delay = baseDelay + staggerDelay * toNumber(idx);
                   var easing = toTickEasing(phaseSpec.transition.value0.easing);
@@ -10644,8 +10815,8 @@
               var respondToClear = function(v1) {
                 return interactionStateToInt(v.value0.respond(ClearTrigger.value));
               };
-              var respondToBrush = function(box) {
-                return interactionStateToInt(v.value0.respond(new BrushTrigger(box)));
+              var respondToBrush = function(box2) {
+                return interactionStateToInt(v.value0.respond(new BrushTrigger(box2)));
               };
               return attachCoordinatedInteractionThunked(el)(v.value0.identify)(respondToHover)(respondToBrush)(respondToClear)(v.value0.position)(toNullable(v.value0.group));
             }
@@ -10740,7 +10911,7 @@
                           var childMaps = traverse2(goWithDatum(el))(itemTree.value0.children)();
                           return {
                             element: el,
-                            childSelections: foldl2(union4)(empty2)(map14(function(v) {
+                            childSelections: foldl2(union4)(empty2)(map15(function(v) {
                               return v.selections;
                             })(childMaps)),
                             transitions,
@@ -10789,15 +10960,15 @@
                 var items2 = runEnumeration(foldSpec.enumerate);
                 return function __do2() {
                   var results = traverseWithIndex2(renderEnteringItem(p2)(foldSpec.name)(foldSpec.keyFn)(foldSpec.template)(foldSpec.gup))(items2)();
-                  var elements = map14(function(v1) {
+                  var elements = map15(function(v1) {
                     return v1.element;
                   })(results);
-                  var childMaps = foldl2(union4)(empty2)(map14(function(v1) {
+                  var childMaps = foldl2(union4)(empty2)(map15(function(v1) {
                     return v1.childSelections;
                   })(results));
                   return {
                     selections: insert4(foldSpec.name)(elements)(childMaps),
-                    entering: append7([catMaybes(map14(function(v1) {
+                    entering: append7([catMaybes(map15(function(v1) {
                       return v1.transitions;
                     })(results))])(concatMap(function(v1) {
                       return v1.nested;
@@ -10877,7 +11048,7 @@
               if (v instanceof MkFold) {
                 return runSomeFold(v.value0)(function(spec) {
                   var items2 = runEnumeration(spec.enumerate);
-                  var newKeys = fromFoldable5(map14(spec.keyFn)(items2));
+                  var newKeys = fromFoldable5(map15(spec.keyFn)(items2));
                   var tagName2 = elementTypeToTagName(spec.elementType);
                   return function __do2() {
                     var existingEls = getChildElementsForFold(p2)(tagName2)(spec.name)();
@@ -10891,7 +11062,7 @@
                       };
                     })(existingEls)();
                     var anchor = foldAnchor(p2)(existingEls)(domIdx)();
-                    var existingKeys = fromFoldable5(map14(function(v1) {
+                    var existingKeys = fromFoldable5(map15(function(v1) {
                       return v1.key;
                     })(existingKeysAndEls));
                     var enterKeys = difference3(newKeys)(existingKeys);
@@ -11018,16 +11189,16 @@
                     var updateKeysAndEls = filter(function(v1) {
                       return member3(v1.key)(updateKeys);
                     })(existingKeysAndEls);
-                    var updateElements = map14(function(v1) {
+                    var updateElements = map15(function(v1) {
                       return v1.element;
                     })(updateKeysAndEls);
-                    var enterElements = map14(function(v1) {
+                    var enterElements = map15(function(v1) {
                       return v1.element;
                     })(enterResults);
-                    var childMaps = foldl2(union4)(empty2)(map14(function(v1) {
+                    var childMaps = foldl2(union4)(empty2)(map15(function(v1) {
                       return v1.childSelections;
                     })(enterResults));
-                    var elementByKey = fromFoldable1(append7(map14(function(v1) {
+                    var elementByKey = fromFoldable1(append7(map15(function(v1) {
                       return new Tuple(v1.key, v1.element);
                     })(updateKeysAndEls))(zipWith(function(d) {
                       return function(r) {
@@ -11053,7 +11224,7 @@
                     return {
                       result: {
                         selections,
-                        entering: append7([catMaybes(map14(function(v1) {
+                        entering: append7([catMaybes(map15(function(v1) {
                           return v1.transitions;
                         })(enterResults))])(concatMap(function(v1) {
                           return v1.nested;
@@ -11269,7 +11440,7 @@
   };
   var addFact = function(dictOrd) {
     var lookup10 = lookup(dictOrd);
-    var insert10 = insert(dictOrd);
+    var insert11 = insert(dictOrd);
     return function(dictEq) {
       var sameDerivation1 = sameDerivation(dictEq);
       return function(dictEq1) {
@@ -11325,7 +11496,7 @@
                   why: v.why,
                   alsoWhy: []
                 }),
-                index: insert10(v.claim)(id3)(v1.index)
+                index: insert11(v.claim)(id3)(v1.index)
               };
             }
             ;
@@ -11358,7 +11529,7 @@
   var foldl4 = /* @__PURE__ */ foldl(foldableArray);
   var insert5 = /* @__PURE__ */ insert3(ordFactId);
   var append8 = /* @__PURE__ */ append(semigroupArray);
-  var map16 = /* @__PURE__ */ map(functorArray);
+  var map17 = /* @__PURE__ */ map(functorArray);
   var max6 = /* @__PURE__ */ max(ordInt);
   var lookup5 = /* @__PURE__ */ lookup(ordFactId);
   var insert1 = /* @__PURE__ */ insert(ordFactId);
@@ -11382,7 +11553,7 @@
             return {
               needed: foldl4(flip(insert5))(acc.needed)(premisesOf(fact)),
               nodes: cons(fact)(acc.nodes),
-              edges: append8(map16(function(from3) {
+              edges: append8(map17(function(from3) {
                 return {
                   from: from3,
                   to: fact.id
@@ -11516,7 +11687,7 @@
   };
   var orderLayers = function(dictOrd) {
     var buildReverseEdges$prime1 = buildReverseEdges$prime(dictOrd);
-    var fromFoldable8 = fromFoldable(dictOrd)(foldableArray);
+    var fromFoldable9 = fromFoldable(dictOrd)(foldableArray);
     var lookup14 = lookup(dictOrd);
     return function(layerGroups) {
       return function(edges) {
@@ -11535,7 +11706,7 @@
               ;
               if (otherwise) {
                 var prevLayerNodes = fromMaybe([])(lookup6(layer - 1 | 0)(groups));
-                var prevPositions = fromFoldable8(mapWithIndex3(function(i2) {
+                var prevPositions = fromFoldable9(mapWithIndex3(function(i2) {
                   return function(n) {
                     return new Tuple(n, toNumber2(i2));
                   };
@@ -11583,7 +11754,7 @@
     var insert13 = insert(dictOrd);
     var union7 = union3(dictOrd);
     var member7 = member2(dictOrd);
-    var fromFoldable8 = fromFoldable(dictOrd)(foldableArray);
+    var fromFoldable9 = fromFoldable(dictOrd)(foldableArray);
     return function(nodes) {
       return function(edges) {
         var go2 = function($copy_v) {
@@ -11639,7 +11810,7 @@
         var sources = filter(function(n) {
           return !member7(n)(allTargets);
         })(nodes);
-        var initialLayers = fromFoldable8(mapFlipped2(sources)(function(n) {
+        var initialLayers = fromFoldable9(mapFlipped2(sources)(function(n) {
           return new Tuple(n, 0);
         }));
         return go2(sources)(0)(initialLayers);
@@ -11766,12 +11937,796 @@
   var fontFamily = /* @__PURE__ */ staticStr("font-family");
   var fill = /* @__PURE__ */ staticStr("fill");
 
-  // output/Sudoku.Board/index.js
-  var compare3 = /* @__PURE__ */ compare(ordInt);
-  var div3 = /* @__PURE__ */ div(euclideanRingInt);
-  var map17 = /* @__PURE__ */ map(functorArray);
-  var mod2 = /* @__PURE__ */ mod(euclideanRingInt);
+  // output/Hylograph.Isometric.Camera/index.js
+  var SouthEast = /* @__PURE__ */ (function() {
+    function SouthEast2() {
+    }
+    ;
+    SouthEast2.value = new SouthEast2();
+    return SouthEast2;
+  })();
+  var SouthWest = /* @__PURE__ */ (function() {
+    function SouthWest2() {
+    }
+    ;
+    SouthWest2.value = new SouthWest2();
+    return SouthWest2;
+  })();
+  var NorthWest = /* @__PURE__ */ (function() {
+    function NorthWest2() {
+    }
+    ;
+    NorthWest2.value = new NorthWest2();
+    return NorthWest2;
+  })();
+  var NorthEast = /* @__PURE__ */ (function() {
+    function NorthEast2() {
+    }
+    ;
+    NorthEast2.value = new NorthEast2();
+    return NorthEast2;
+  })();
+  var withScale = function(scale) {
+    return function(v) {
+      return {
+        azimuth: v.azimuth,
+        elevation: v.elevation,
+        scale
+      };
+    };
+  };
+  var viewpointAzimuth = function(v) {
+    if (v instanceof SouthEast) {
+      return 45;
+    }
+    ;
+    if (v instanceof SouthWest) {
+      return 135;
+    }
+    ;
+    if (v instanceof NorthWest) {
+      return 225;
+    }
+    ;
+    if (v instanceof NorthEast) {
+      return 315;
+    }
+    ;
+    throw new Error("Failed pattern match at Hylograph.Isometric.Camera (line 90, column 20 - line 94, column 29): " + [v.constructor.name]);
+  };
+  var radians = function(v) {
+    return v * pi / 180;
+  };
+  var screenRight = function(v) {
+    var azimuth = radians(v.azimuth);
+    return {
+      x: sin(azimuth),
+      y: -cos(azimuth)
+    };
+  };
+  var towardsCamera = function(v) {
+    var elevation = radians(v.elevation);
+    var azimuth = radians(v.azimuth);
+    return {
+      x: cos(elevation) * cos(azimuth),
+      y: cos(elevation) * sin(azimuth),
+      z: sin(elevation)
+    };
+  };
+  var project = function(v) {
+    return function(point) {
+      var elevation = radians(v.elevation);
+      var azimuth = radians(v.azimuth);
+      var towards = point.x * cos(azimuth) + point.y * sin(azimuth);
+      var across = point.x * sin(azimuth) - point.y * cos(azimuth);
+      return {
+        x: v.scale * across,
+        y: v.scale * (towards * sin(elevation) - point.z * cos(elevation))
+      };
+    };
+  };
+  var isometricElevation = /* @__PURE__ */ (function() {
+    return asin(1 / sqrt(3)) * 180 / pi;
+  })();
+  var isometricFrom = function(viewpoint) {
+    return {
+      azimuth: viewpointAzimuth(viewpoint),
+      elevation: isometricElevation,
+      scale: 1
+    };
+  };
+  var isometric = /* @__PURE__ */ (function() {
+    return isometricFrom(SouthEast.value);
+  })();
+  var isometricUnit = function(length8) {
+    return withScale(length8 / sqrt(2 / 3))(isometric);
+  };
+  var floorTowardsCamera = function(v) {
+    var azimuth = radians(v.azimuth);
+    return {
+      x: cos(azimuth),
+      y: sin(azimuth)
+    };
+  };
+
+  // output/Hylograph.Isometric.Outline/index.js
+  var foldl6 = /* @__PURE__ */ foldl(foldableArray);
+  var map18 = /* @__PURE__ */ map(functorArray);
+  var minimum2 = /* @__PURE__ */ minimum(ordNumber)(foldableArray);
+  var maximum3 = /* @__PURE__ */ maximum(ordNumber)(foldableArray);
+  var mapFlipped3 = /* @__PURE__ */ mapFlipped(functorArray);
+  var max8 = /* @__PURE__ */ max(ordInt);
   var append12 = /* @__PURE__ */ append(semigroupArray);
+  var Polygon2 = /* @__PURE__ */ (function() {
+    function Polygon3(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Polygon3.create = function(value0) {
+      return new Polygon3(value0);
+    };
+    return Polygon3;
+  })();
+  var Circle3 = /* @__PURE__ */ (function() {
+    function Circle4(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Circle4.create = function(value0) {
+      return new Circle4(value0);
+    };
+    return Circle4;
+  })();
+  var signedArea = function(points) {
+    var step3 = function(v2) {
+      return function(point) {
+        return {
+          previous: point,
+          total: v2.total + v2.previous.x * point.y - point.x * v2.previous.y
+        };
+      };
+    };
+    var v = last(points);
+    if (v instanceof Nothing) {
+      return 0;
+    }
+    ;
+    if (v instanceof Just) {
+      return 0.5 * foldl6(step3)({
+        previous: v.value0,
+        total: 0
+      })(points).total;
+    }
+    ;
+    throw new Error("Failed pattern match at Hylograph.Isometric.Outline (line 47, column 21 - line 49, column 84): " + [v.constructor.name]);
+  };
+  var rectangle = function(v) {
+    return new Polygon2([{
+      x: v.x0,
+      y: v.y0
+    }, {
+      x: v.x1,
+      y: v.y0
+    }, {
+      x: v.x1,
+      y: v.y1
+    }, {
+      x: v.x0,
+      y: v.y1
+    }]);
+  };
+  var dot = function(a2) {
+    return function(b2) {
+      return a2.x * b2.x + a2.y * b2.y;
+    };
+  };
+  var span4 = function(direction) {
+    var orZero = function(v) {
+      if (v instanceof Just) {
+        return v.value0;
+      }
+      ;
+      if (v instanceof Nothing) {
+        return 0;
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.Isometric.Outline (line 82, column 12 - line 84, column 19): " + [v.constructor.name]);
+    };
+    return function(v) {
+      if (v instanceof Circle3) {
+        var at = dot(direction)(v.value0.centre);
+        return {
+          low: at - v.value0.radius,
+          high: at + v.value0.radius
+        };
+      }
+      ;
+      if (v instanceof Polygon2) {
+        var values2 = map18(dot(direction))(v.value0);
+        return {
+          low: orZero(minimum2(values2)),
+          high: orZero(maximum3(values2))
+        };
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.Isometric.Outline (line 75, column 18 - line 80, column 71): " + [v.constructor.name]);
+    };
+  };
+  var counterClockwise = function(points) {
+    if (signedArea(points) < 0) {
+      return reverse(points);
+    }
+    ;
+    if (otherwise) {
+      return points;
+    }
+    ;
+    throw new Error("Failed pattern match at Hylograph.Isometric.Outline (line 55, column 1 - line 55, column 47): " + [points.constructor.name]);
+  };
+  var circlePoints = function(v) {
+    return function(v1) {
+      return mapFlipped3(range2(0)(v1.count - 1 | 0))(function(index4) {
+        var angle = v1.from + v1.sweep * toNumber(index4) / toNumber(max8(1)(v1.count - 1 | 0));
+        return {
+          x: v.centre.x + v.radius * cos(angle),
+          y: v.centre.y + v.radius * sin(angle)
+        };
+      });
+    };
+  };
+  var chordCentre = function(across) {
+    return function(along) {
+      return function(offset) {
+        var crossing = function(v) {
+          return function(point) {
+            var sideB = dot(across)(point) - offset;
+            var sideA = dot(across)(v.previous) - offset;
+            var here = (function() {
+              if (sideA === 0 && sideB === 0) {
+                return [dot(along)(v.previous), dot(along)(point)];
+              }
+              ;
+              if (sideA * sideB <= 0) {
+                var t = sideA / (sideA - sideB);
+                var crossed = {
+                  x: v.previous.x + t * (point.x - v.previous.x),
+                  y: v.previous.y + t * (point.y - v.previous.y)
+                };
+                return [dot(along)(crossed)];
+              }
+              ;
+              if (otherwise) {
+                return [];
+              }
+              ;
+              throw new Error("Failed pattern match at Hylograph.Isometric.Outline (line 107, column 7 - line 115, column 25): ");
+            })();
+            return {
+              previous: point,
+              found: append12(v.found)(here)
+            };
+          };
+        };
+        return function(v) {
+          if (v instanceof Circle3) {
+            var $114 = abs2(dot(across)(v.value0.centre) - offset) <= v.value0.radius;
+            if ($114) {
+              return new Just(dot(along)(v.value0.centre));
+            }
+            ;
+            return Nothing.value;
+          }
+          ;
+          if (v instanceof Polygon2) {
+            var v1 = last(v.value0);
+            if (v1 instanceof Nothing) {
+              return Nothing.value;
+            }
+            ;
+            if (v1 instanceof Just) {
+              var crossings = foldl6(crossing)({
+                previous: v1.value0,
+                found: []
+              })(v.value0).found;
+              var v2 = maximum3(crossings);
+              var v3 = minimum2(crossings);
+              if (v3 instanceof Just && v2 instanceof Just) {
+                return new Just((v3.value0 + v2.value0) / 2);
+              }
+              ;
+              return Nothing.value;
+            }
+            ;
+            throw new Error("Failed pattern match at Hylograph.Isometric.Outline (line 93, column 21 - line 101, column 26): " + [v1.constructor.name]);
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.Isometric.Outline (line 90, column 35 - line 101, column 26): " + [v.constructor.name]);
+        };
+      };
+    };
+  };
+  var centreOf = function(v) {
+    if (v instanceof Circle3) {
+      return v.value0.centre;
+    }
+    ;
+    if (v instanceof Polygon2) {
+      var total = foldl6(function(sum2) {
+        return function(point) {
+          return {
+            x: sum2.x + point.x,
+            y: sum2.y + point.y
+          };
+        };
+      })({
+        x: 0,
+        y: 0
+      })(v.value0);
+      var count = toNumber(max8(1)(length(v.value0)));
+      return {
+        x: total.x / count,
+        y: total.y / count
+      };
+    }
+    ;
+    throw new Error("Failed pattern match at Hylograph.Isometric.Outline (line 61, column 12 - line 68, column 49): " + [v.constructor.name]);
+  };
+
+  // output/Hylograph.Isometric.Painter/index.js
+  var minimumBy2 = /* @__PURE__ */ minimumBy(foldableArray);
+  var compare3 = /* @__PURE__ */ compare(ordNumber);
+  var max9 = /* @__PURE__ */ max(ordNumber);
+  var min5 = /* @__PURE__ */ min(ordNumber);
+  var map19 = /* @__PURE__ */ map(functorArray);
+  var for_2 = /* @__PURE__ */ for_(applicativeST)(foldableArray);
+  var $$void7 = /* @__PURE__ */ $$void(functorST);
+  var ordTuple2 = /* @__PURE__ */ ordTuple(ordNumber)(ordInt);
+  var fromFoldable6 = /* @__PURE__ */ fromFoldable4(foldableArray)(ordTuple2);
+  var $$delete3 = /* @__PURE__ */ $$delete2(ordTuple2);
+  var map110 = /* @__PURE__ */ map(functorST);
+  var when3 = /* @__PURE__ */ when(applicativeST);
+  var insert7 = /* @__PURE__ */ insert3(ordTuple2);
+  var overlapTolerance = 1e-9;
+  var farthestLeft = function(drawn) {
+    return function(key) {
+      return function(indices) {
+        return function __do2() {
+          var done = freeze(drawn)();
+          var left = filter(function(index4) {
+            return !fromMaybe(true)(index(done)(index4));
+          })(indices);
+          return fromMaybe(0)(minimumBy2(on(compare3)(key))(left));
+        };
+      };
+    };
+  };
+  var behindAlong = function(across) {
+    return function(towards) {
+      return function(a2) {
+        return function(b2) {
+          var spanB = span4(across)(b2);
+          var spanA = span4(across)(a2);
+          var low2 = max9(spanA.low)(spanB.low);
+          var high2 = min5(spanA.high)(spanB.high);
+          var offset = (low2 + high2) / 2;
+          return high2 - low2 > overlapTolerance && (function() {
+            var v = chordCentre(across)(towards)(offset)(b2);
+            var v1 = chordCentre(across)(towards)(offset)(a2);
+            if (v1 instanceof Just && v instanceof Just) {
+              return v1.value0 < v.value0;
+            }
+            ;
+            return false;
+          })();
+        };
+      };
+    };
+  };
+  var sortIndices = function(camera) {
+    return function(outlines) {
+      var towards = floorTowardsCamera(camera);
+      var keyOf = function(index4) {
+        var v = index(outlines)(index4);
+        if (v instanceof Just) {
+          var centre = centreOf(v.value0);
+          return centre.x * towards.x + centre.y * towards.y;
+        }
+        ;
+        if (v instanceof Nothing) {
+          return 0;
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.Isometric.Painter (line 69, column 19 - line 71, column 21): " + [v.constructor.name]);
+      };
+      var count = length(outlines);
+      var indices = range2(0)(count - 1 | 0);
+      var keys4 = map19(keyOf)(indices);
+      var key = function(index4) {
+        return fromMaybe(0)(index(keys4)(index4));
+      };
+      var across = screenRight(camera);
+      var successors = mapWithIndex3(function(index4) {
+        return function(outline) {
+          return catMaybes(mapWithIndex3(function(other) {
+            return function(otherOutline) {
+              var $44 = other !== index4 && behindAlong(across)(towards)(outline)(otherOutline);
+              if ($44) {
+                return new Just(other);
+              }
+              ;
+              return Nothing.value;
+            };
+          })(outlines));
+        };
+      })(outlines);
+      var successorsOf = function(index4) {
+        return fromMaybe([])(index(successors)(index4));
+      };
+      var $45 = count === 0;
+      if ($45) {
+        return [];
+      }
+      ;
+      return (function __do2() {
+        var waiting = unsafeThaw(replicate(count)(0))();
+        for_2(successors)(function(following) {
+          return for_2(following)(function(next) {
+            return $$void7(modify3(next)(function(v) {
+              return v + 1 | 0;
+            })(waiting));
+          });
+        })();
+        var drawn = unsafeThaw(replicate(count)(false))();
+        var initial = unsafeFreeze(waiting)();
+        var ready = {
+          value: fromFoldable6(catMaybes(mapWithIndex3(function(index4) {
+            return function(n) {
+              var $46 = n === 0;
+              if ($46) {
+                return new Just(new Tuple(key(index4), index4));
+              }
+              ;
+              return Nothing.value;
+            };
+          })(initial)))
+        };
+        var order = newSTArray();
+        forST(0)(count)(function(v) {
+          return function __do3() {
+            var next = (function() {
+              var v1 = findMin2(ready.value);
+              if (v1 instanceof Just) {
+                $$void7(write2($$delete3(v1.value0)(ready.value))(ready))();
+                return v1.value0.value1;
+              }
+              ;
+              if (v1 instanceof Nothing) {
+                return farthestLeft(drawn)(key)(indices)();
+              }
+              ;
+              throw new Error("Failed pattern match at Hylograph.Isometric.Painter (line 93, column 17 - line 97, column 52): " + [v1.constructor.name]);
+            })();
+            $$void7(poke(next)(true)(drawn))();
+            $$void7(push(next)(order))();
+            return for_2(successorsOf(next))(function(following) {
+              return function __do4() {
+                var done = map110(fromMaybe(true))(peek(following)(drawn))();
+                return when3(!done)(function __do5() {
+                  var remaining = map110(fromMaybe(0))(peek(following)(waiting))();
+                  $$void7(poke(following)(remaining - 1 | 0)(waiting))();
+                  return when3((remaining - 1 | 0) === 0)($$void7(modify2(insert7(new Tuple(key(following), following)))(ready)))();
+                })();
+              };
+            })();
+          };
+        })();
+        return unsafeFreeze(order)();
+      })();
+    };
+  };
+  var paintersOrder = function(camera) {
+    return function(footprintOf) {
+      return function(items2) {
+        return mapMaybe(index(items2))(sortIndices(camera)(map19(footprintOf)(items2)));
+      };
+    };
+  };
+
+  // output/Hylograph.Isometric.Prism/index.js
+  var max10 = /* @__PURE__ */ max(ordNumber);
+  var min6 = /* @__PURE__ */ min(ordNumber);
+  var append13 = /* @__PURE__ */ append(semigroupArray);
+  var map20 = /* @__PURE__ */ map(functorArray);
+  var mod2 = /* @__PURE__ */ mod(euclideanRingInt);
+  var Upward = /* @__PURE__ */ (function() {
+    function Upward2() {
+    }
+    ;
+    Upward2.value = new Upward2();
+    return Upward2;
+  })();
+  var Leftward = /* @__PURE__ */ (function() {
+    function Leftward2() {
+    }
+    ;
+    Leftward2.value = new Leftward2();
+    return Leftward2;
+  })();
+  var Rightward = /* @__PURE__ */ (function() {
+    function Rightward2() {
+    }
+    ;
+    Rightward2.value = new Rightward2();
+    return Rightward2;
+  })();
+  var Downward = /* @__PURE__ */ (function() {
+    function Downward2() {
+    }
+    ;
+    Downward2.value = new Downward2();
+    return Downward2;
+  })();
+  var Around = /* @__PURE__ */ (function() {
+    function Around2() {
+    }
+    ;
+    Around2.value = new Around2();
+    return Around2;
+  })();
+  var Top = /* @__PURE__ */ (function() {
+    function Top2() {
+    }
+    ;
+    Top2.value = new Top2();
+    return Top2;
+  })();
+  var Bottom = /* @__PURE__ */ (function() {
+    function Bottom2() {
+    }
+    ;
+    Bottom2.value = new Bottom2();
+    return Bottom2;
+  })();
+  var Side = /* @__PURE__ */ (function() {
+    function Side2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Side2.create = function(value0) {
+      return new Side2(value0);
+    };
+    return Side2;
+  })();
+  var Curved = /* @__PURE__ */ (function() {
+    function Curved2() {
+    }
+    ;
+    Curved2.value = new Curved2();
+    return Curved2;
+  })();
+  var prismOutline = function(v) {
+    return v.outline;
+  };
+  var lightness = function(camera) {
+    return function(normal) {
+      var towards = towardsCamera(camera);
+      var right = screenRight(camera);
+      var light0 = {
+        x: 0.45 * towards.x - 0.35 * right.x,
+        y: 0.45 * towards.y - 0.35 * right.y,
+        z: 0.45 * towards.z + 0.8
+      };
+      var size6 = sqrt(light0.x * light0.x + light0.y * light0.y + light0.z * light0.z);
+      var cosine = (normal.x * light0.x + normal.y * light0.y + normal.z * light0.z) / size6;
+      return max10(0)(min6(1)(cosine));
+    };
+  };
+  var facingOf = function(camera) {
+    return function(kind2) {
+      return function(normal) {
+        if (kind2 instanceof Top) {
+          return Upward.value;
+        }
+        ;
+        if (kind2 instanceof Bottom) {
+          return Downward.value;
+        }
+        ;
+        if (kind2 instanceof Curved) {
+          return Around.value;
+        }
+        ;
+        if (kind2 instanceof Side) {
+          var right = screenRight(camera);
+          var $92 = normal.x * right.x + normal.y * right.y < 0;
+          if ($92) {
+            return Leftward.value;
+          }
+          ;
+          return Rightward.value;
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.Isometric.Prism (line 183, column 31 - line 189, column 85): " + [kind2.constructor.name]);
+      };
+    };
+  };
+  var curvedSide = function(v) {
+    return function(circle) {
+      return function(base2) {
+        return function(height9) {
+          if (radians(v.elevation) >= pi / 2) {
+            return [];
+          }
+          ;
+          if (otherwise) {
+            var towards = floorTowardsCamera(v);
+            var normal = {
+              x: towards.x,
+              y: towards.y,
+              z: 0
+            };
+            var facingAngle = atan2(towards.y)(towards.x);
+            var at = function(z) {
+              return function(point) {
+                return project(v)({
+                  x: point.x,
+                  y: point.y,
+                  z
+                });
+              };
+            };
+            var arc = circlePoints(circle)({
+              from: facingAngle - pi / 2,
+              sweep: pi,
+              count: 33
+            });
+            return [{
+              kind: Curved.value,
+              outline: append13(map20(at(base2))(arc))(reverse(map20(at(base2 + height9))(arc))),
+              facing: Around.value,
+              lightness: lightness(v)(normal),
+              normal
+            }];
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.Isometric.Prism (line 163, column 1 - line 163, column 101): " + [v.constructor.name, circle.constructor.name, base2.constructor.name, height9.constructor.name]);
+        };
+      };
+    };
+  };
+  var circleRing = function(circle) {
+    return circlePoints(circle)({
+      from: 0,
+      sweep: 2 * pi * 63 / 64,
+      count: 64
+    });
+  };
+  var faces = function(v) {
+    var top2 = v.base + v.height;
+    var ring = (function() {
+      if (v.outline instanceof Polygon2) {
+        return counterClockwise(v.outline.value0);
+      }
+      ;
+      if (v.outline instanceof Circle3) {
+        return circleRing(v.outline.value0);
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.Isometric.Prism (line 104, column 12 - line 106, column 41): " + [v.outline.constructor.name]);
+    })();
+    var at = function(z) {
+      return function(point) {
+        return {
+          x: point.x,
+          y: point.y,
+          z
+        };
+      };
+    };
+    var sides = (function() {
+      if (v.outline instanceof Circle3) {
+        return [];
+      }
+      ;
+      if (v.outline instanceof Polygon2) {
+        return mapWithIndex3(function(edge) {
+          return function(corner) {
+            var next = fromMaybe(corner)(index(ring)(mod2(edge + 1 | 0)(length(ring))));
+            var along = {
+              x: next.x - corner.x,
+              y: next.y - corner.y
+            };
+            var length8 = sqrt(along.x * along.x + along.y * along.y);
+            return {
+              kind: new Side(edge),
+              corners: [at(v.base)(corner), at(v.base)(next), at(top2)(next), at(top2)(corner)],
+              normal: {
+                x: along.y / length8,
+                y: -along.x / length8,
+                z: 0
+              }
+            };
+          };
+        })(ring);
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.Isometric.Prism (line 108, column 13 - line 123, column 15): " + [v.outline.constructor.name]);
+    })();
+    return append13([{
+      kind: Bottom.value,
+      corners: reverse(map20(at(v.base))(ring)),
+      normal: {
+        x: 0,
+        y: 0,
+        z: -1
+      }
+    }])(append13(sides)([{
+      kind: Top.value,
+      corners: map20(at(top2))(ring),
+      normal: {
+        x: 0,
+        y: 0,
+        z: 1
+      }
+    }]));
+  };
+  var visibleFaces = function(camera) {
+    return function(v) {
+      var drawn = function(face) {
+        var projected = map20(project(camera))(face.corners);
+        var $117 = signedArea(projected) > 1e-9;
+        if ($117) {
+          return new Just({
+            kind: face.kind,
+            outline: projected,
+            facing: facingOf(camera)(face.kind)(face.normal),
+            lightness: lightness(camera)(face.normal),
+            normal: face.normal
+          });
+        }
+        ;
+        return Nothing.value;
+      };
+      var curved = (function() {
+        if (v.outline instanceof Polygon2) {
+          return [];
+        }
+        ;
+        if (v.outline instanceof Circle3) {
+          return curvedSide(camera)(v.outline.value0)(v.base)(v.height);
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.Isometric.Prism (line 159, column 12 - line 161, column 58): " + [v.outline.constructor.name]);
+      })();
+      return append13(curved)(mapMaybe(drawn)(faces(v)));
+    };
+  };
+  var box = function(footprint) {
+    return function(v) {
+      return {
+        outline: rectangle(footprint),
+        base: v.base,
+        height: v.height
+      };
+    };
+  };
+
+  // output/Hylograph.Isometric.HATS/index.js
+  var intercalate4 = /* @__PURE__ */ intercalate2(monoidString);
+  var mapFlipped4 = /* @__PURE__ */ mapFlipped(functorArray);
+  var show4 = /* @__PURE__ */ show(showNumber);
+  var pointsData = function(points) {
+    return intercalate4(" ")(mapFlipped4(points)(function(point) {
+      return show4(point.x) + ("," + show4(point.y));
+    }));
+  };
+
+  // output/Sudoku.Board/index.js
+  var compare4 = /* @__PURE__ */ compare(ordInt);
+  var div3 = /* @__PURE__ */ div(euclideanRingInt);
+  var map21 = /* @__PURE__ */ map(functorArray);
+  var mod3 = /* @__PURE__ */ mod(euclideanRingInt);
+  var append14 = /* @__PURE__ */ append(semigroupArray);
   var Digit = function(x3) {
     return x3;
   };
@@ -11788,7 +12743,7 @@
   var ordDigit = {
     compare: function(x3) {
       return function(y3) {
-        return compare3(x3)(y3);
+        return compare4(x3)(y3);
       };
     },
     Eq0: function() {
@@ -11806,7 +12761,7 @@
   var ordCell = {
     compare: function(x3) {
       return function(y3) {
-        return compare3(x3)(y3);
+        return compare4(x3)(y3);
       };
     },
     Eq0: function() {
@@ -11835,13 +12790,13 @@
     })(toCharArray(text6))));
   };
   var colOf = function(v) {
-    return mod2(v)(9);
+    return mod3(v)(9);
   };
   var boxOf = function(cell) {
     return (div3(rowOf(cell))(3) * 3 | 0) + div3(colOf(cell))(3) | 0;
   };
-  var allDigits = /* @__PURE__ */ map17(Digit)(/* @__PURE__ */ range2(1)(9));
-  var allCells = /* @__PURE__ */ map17(Cell)(/* @__PURE__ */ range2(0)(80));
+  var allDigits = /* @__PURE__ */ map21(Digit)(/* @__PURE__ */ range2(1)(9));
+  var allCells = /* @__PURE__ */ map21(Cell)(/* @__PURE__ */ range2(0)(80));
   var peersOf = function(cell) {
     var peer = function(other) {
       return notEq1(other)(cell) && (rowOf(other) === rowOf(cell) || (colOf(other) === colOf(cell) || boxOf(other) === boxOf(cell)));
@@ -11849,29 +12804,29 @@
     return filter(peer)(allCells);
   };
   var units = /* @__PURE__ */ (function() {
-    var rows4 = map17(function(r) {
+    var rows4 = map21(function(r) {
       return filter(function(c) {
         return rowOf(c) === r;
       })(allCells);
     })(range2(0)(8));
-    var cols2 = map17(function(k) {
+    var cols2 = map21(function(k) {
       return filter(function(c) {
         return colOf(c) === k;
       })(allCells);
     })(range2(0)(8));
-    var boxes = map17(function(b2) {
+    var boxes = map21(function(b2) {
       return filter(function(c) {
         return boxOf(c) === b2;
       })(allCells);
     })(range2(0)(8));
-    return append12(rows4)(append12(cols2)(boxes));
+    return append14(rows4)(append14(cols2)(boxes));
   })();
 
   // output/Sudoku.Fixtures/index.js
   var gapPuzzle = /* @__PURE__ */ parseGrid(/* @__PURE__ */ joinWith("\n")(["..5......", ".3..9.2..", ".4....7.3", ".1.8....6", "...2.9...", "...4.6...", ".....1.8.", "3......5.", "9.7.5.3.."]));
 
   // output/Baskerville.Rule/index.js
-  var mapFlipped3 = /* @__PURE__ */ mapFlipped(functorArray);
+  var mapFlipped5 = /* @__PURE__ */ mapFlipped(functorArray);
   var bind4 = /* @__PURE__ */ bind(bindArray);
   var pure6 = /* @__PURE__ */ pure(applicativeArray);
   var append9 = /* @__PURE__ */ append(semigroupArray);
@@ -11881,7 +12836,7 @@
     map: function(f) {
       return function(v) {
         return function(kb) {
-          return mapFlipped3(v(kb))(function(m) {
+          return mapFlipped5(v(kb))(function(m) {
             return {
               value: f(m.value),
               premises: m.premises,
@@ -11954,7 +12909,7 @@
     return function(name15) {
       return function(v) {
         return function(kb) {
-          return mapFlipped3(v(kb))(function(m) {
+          return mapFlipped5(v(kb))(function(m) {
             return {
               claim: m.value,
               rule: name15,
@@ -11987,10 +12942,10 @@
       };
     };
   };
-  var matches2 = function(project) {
+  var matches2 = function(project2) {
     return function(kb) {
       return mapMaybe(function(fact) {
-        return mapFlipped1(project(fact.claim))(function(a2) {
+        return mapFlipped1(project2(fact.claim))(function(a2) {
           return {
             value: a2,
             premises: [fact.id],
@@ -12002,7 +12957,7 @@
   };
   var each = function(xs) {
     return function(v) {
-      return mapFlipped3(xs)(function(x3) {
+      return mapFlipped5(xs)(function(x3) {
         return {
           value: x3,
           premises: [],
@@ -12030,21 +12985,21 @@
   };
 
   // output/Sudoku.Matching/index.js
-  var foldl6 = /* @__PURE__ */ foldl(foldableArray);
+  var foldl7 = /* @__PURE__ */ foldl(foldableArray);
   var append10 = /* @__PURE__ */ append(semigroupArray);
   var toUnfoldable6 = /* @__PURE__ */ toUnfoldable(unfoldableArray);
   var toUnfoldable12 = /* @__PURE__ */ toUnfoldable4(unfoldableArray);
-  var map18 = /* @__PURE__ */ map(functorMaybe);
+  var map24 = /* @__PURE__ */ map(functorMaybe);
   var sccIds = function(dictOrd) {
     var insertWith4 = insertWith(dictOrd);
     var lookup10 = lookup(dictOrd);
     var member7 = member2(dictOrd);
-    var insert10 = insert3(dictOrd);
+    var insert11 = insert3(dictOrd);
     var insert13 = insert(dictOrd);
     return function(graph) {
-      var transposed = foldl6(function(acc) {
+      var transposed = foldl7(function(acc) {
         return function(v) {
-          return foldl6(function(a2) {
+          return foldl7(function(a2) {
             return function(m) {
               return insertWith4(append10)(m)([v.value0])(a2);
             };
@@ -12064,13 +13019,13 @@
           }
           ;
           if (otherwise) {
-            var descended = foldl6(function(s) {
+            var descended = foldl7(function(s) {
               return function(m) {
                 return finishOrder(m)(s);
               };
             })({
               out: st.out,
-              seen: insert10(n)(st.seen)
+              seen: insert11(n)(st.seen)
             })(succsIn(graph)(n));
             return {
               seen: descended.seen,
@@ -12090,7 +13045,7 @@
           if (otherwise) {
             var fill2 = function(m) {
               return function(s) {
-                return foldl6(function(acc) {
+                return foldl7(function(acc) {
                   return function(m$prime) {
                     var $38 = member7(m$prime)(acc.seen);
                     if ($38) {
@@ -12100,7 +13055,7 @@
                     return fill2(m$prime)({
                       comp: acc.comp,
                       next: acc.next,
-                      seen: insert10(m$prime)(acc.seen)
+                      seen: insert11(m$prime)(acc.seen)
                     });
                   };
                 })({
@@ -12113,7 +13068,7 @@
             var filled = fill2(n)({
               comp: st.comp,
               next: st.next,
-              seen: insert10(n)(st.seen)
+              seen: insert11(n)(st.seen)
             });
             return {
               comp: filled.comp,
@@ -12125,7 +13080,7 @@
           throw new Error("Failed pattern match at Sudoku.Matching (line 94, column 3 - line 109, column 31): " + [st.constructor.name, n.constructor.name]);
         };
       };
-      var order = foldl6(function(st) {
+      var order = foldl7(function(st) {
         return function(n) {
           return finishOrder(n)(st);
         };
@@ -12133,7 +13088,7 @@
         seen: empty7,
         out: []
       })(nodes);
-      var grouped = foldl6(assign2)({
+      var grouped = foldl7(assign2)({
         seen: empty7,
         comp: empty2,
         next: 0
@@ -12145,12 +13100,12 @@
     var lookup10 = lookup(dictOrd);
     return function(dictOrd1) {
       var member7 = member2(dictOrd1);
-      var insert10 = insert3(dictOrd1);
+      var insert11 = insert3(dictOrd1);
       var lookup14 = lookup(dictOrd1);
       var insert13 = insert(dictOrd1);
       return function(adjacency) {
         var neighbours = function(a2) {
-          return fromMaybe([])(map18(toUnfoldable12)(lookup10(a2)(adjacency)));
+          return fromMaybe([])(map24(toUnfoldable12)(lookup10(a2)(adjacency)));
         };
         var augment = function(a2) {
           return function(visited) {
@@ -12167,7 +13122,7 @@
                     }
                     ;
                     if (otherwise) {
-                      var vis$prime = insert10(v1)(v.value0);
+                      var vis$prime = insert11(v1)(v.value0);
                       var v2 = lookup14(v1)(matching);
                       if (v2 instanceof Nothing) {
                         return new Right(insert13(v1)(a2)(matching));
@@ -12194,7 +13149,7 @@
                   throw new Error("Failed pattern match at Sudoku.Matching (line 43, column 5 - line 43, column 31): " + [v.constructor.name, v1.constructor.name]);
                 };
               };
-              return foldl6(step3)(new Left(visited))(neighbours(a2));
+              return foldl7(step3)(new Left(visited))(neighbours(a2));
             };
           };
         };
@@ -12212,7 +13167,7 @@
             throw new Error("Failed pattern match at Sudoku.Matching (line 34, column 27 - line 36, column 23): " + [v.constructor.name]);
           };
         };
-        return foldl6(tryAugment)(empty2)(toUnfoldable12(keys3(adjacency)));
+        return foldl7(tryAugment)(empty2)(toUnfoldable12(keys3(adjacency)));
       };
     };
   };
@@ -12220,12 +13175,12 @@
   // output/Sudoku.Rules/index.js
   var eq3 = /* @__PURE__ */ eq(eqCell);
   var eq14 = /* @__PURE__ */ eq(eqDigit);
-  var compare4 = /* @__PURE__ */ compare(ordCell);
+  var compare5 = /* @__PURE__ */ compare(ordCell);
   var compare12 = /* @__PURE__ */ compare(ordDigit);
-  var insert7 = /* @__PURE__ */ insert(ordCell);
+  var insert8 = /* @__PURE__ */ insert(ordCell);
   var insertWith2 = /* @__PURE__ */ insertWith(ordCell);
   var union5 = /* @__PURE__ */ union3(ordDigit);
-  var foldl7 = /* @__PURE__ */ foldl(foldableArray);
+  var foldl9 = /* @__PURE__ */ foldl(foldableArray);
   var lookup7 = /* @__PURE__ */ lookup(ordCell);
   var bind5 = /* @__PURE__ */ bind(bindRuleM);
   var notEq3 = /* @__PURE__ */ notEq(eqDigit);
@@ -12236,20 +13191,20 @@
   var notEq12 = /* @__PURE__ */ notEq(eqCell);
   var identity9 = /* @__PURE__ */ identity(categoryFn);
   var member5 = /* @__PURE__ */ member2(ordDigit);
-  var map19 = /* @__PURE__ */ map(functorArray);
-  var fromFoldable6 = /* @__PURE__ */ fromFoldable2(foldableMaybe);
+  var map25 = /* @__PURE__ */ map(functorArray);
+  var fromFoldable7 = /* @__PURE__ */ fromFoldable2(foldableMaybe);
   var difference4 = /* @__PURE__ */ difference2(ordDigit);
   var fromFoldable12 = /* @__PURE__ */ fromFoldable4(foldableArray)(ordDigit);
   var bind12 = /* @__PURE__ */ bind(bindArray);
   var fromFoldable22 = /* @__PURE__ */ fromFoldable(ordCell)(foldableArray);
-  var mapFlipped4 = /* @__PURE__ */ mapFlipped(functorArray);
+  var mapFlipped6 = /* @__PURE__ */ mapFlipped(functorArray);
   var maximumMatching2 = /* @__PURE__ */ maximumMatching(ordCell)(ordDigit);
   var discard22 = /* @__PURE__ */ discard2(bindArray);
   var guard2 = /* @__PURE__ */ guard(alternativeArray);
   var lookup1 = /* @__PURE__ */ lookup(ordDigit);
-  var append13 = /* @__PURE__ */ append(semigroupArray);
+  var append15 = /* @__PURE__ */ append(semigroupArray);
   var toUnfoldable7 = /* @__PURE__ */ toUnfoldable4(unfoldableArray);
-  var map110 = /* @__PURE__ */ map(functorMaybe);
+  var map111 = /* @__PURE__ */ map(functorMaybe);
   var notEq22 = /* @__PURE__ */ notEq(/* @__PURE__ */ eqMaybe(eqCell));
   var notEq32 = /* @__PURE__ */ notEq(/* @__PURE__ */ eqMaybe(eqInt));
   var pure1 = /* @__PURE__ */ pure(applicativeArray);
@@ -12387,7 +13342,7 @@
     compare: function(x3) {
       return function(y3) {
         if (x3 instanceof Is && y3 instanceof Is) {
-          var v = compare4(x3.value0)(y3.value0);
+          var v = compare5(x3.value0)(y3.value0);
           if (v instanceof LT) {
             return LT.value;
           }
@@ -12408,7 +13363,7 @@
         }
         ;
         if (x3 instanceof Not && y3 instanceof Not) {
-          var v = compare4(x3.value0)(y3.value0);
+          var v = compare5(x3.value0)(y3.value0);
           if (v instanceof LT) {
             return LT.value;
           }
@@ -12449,7 +13404,7 @@
     compare: function(x3) {
       return function(y3) {
         if (x3 instanceof CellN && y3 instanceof CellN) {
-          return compare4(x3.value0)(y3.value0);
+          return compare5(x3.value0)(y3.value0);
         }
         ;
         if (x3 instanceof CellN) {
@@ -12488,7 +13443,7 @@
         if (fact.claim instanceof Is) {
           return {
             excluded: acc.excluded,
-            placed: insert7(fact.claim.value0)(fact.claim.value1)(acc.placed)
+            placed: insert8(fact.claim.value0)(fact.claim.value1)(acc.placed)
           };
         }
         ;
@@ -12502,7 +13457,7 @@
         throw new Error("Failed pattern match at Sudoku.Rules (line 95, column 19 - line 97, column 92): " + [fact.claim.constructor.name]);
       };
     };
-    return foldl7(step3)({
+    return foldl9(step3)({
       placed: empty2,
       excluded: empty2
     })(facts(kb));
@@ -12581,7 +13536,7 @@
   })();
   var cite3 = function(kb) {
     return function(claim) {
-      return fromFoldable6(factIdFor2(claim)(kb));
+      return fromFoldable7(factIdFor2(claim)(kb));
     };
   };
   var candidatesFor = function(v) {
@@ -12601,7 +13556,7 @@
   var ruleAlldifferent = function(kb) {
     var v = view(kb);
     return bind12(units)(function(house) {
-      var adjacency = fromFoldable22(mapFlipped4(house)(function(c) {
+      var adjacency = fromFoldable22(mapFlipped6(house)(function(c) {
         return new Tuple(c, candidatesFor(v)(c));
       }));
       var matching = maximumMatching2(adjacency);
@@ -12616,10 +13571,10 @@
             return !member5(d)(candidatesFor(v)(c));
           })(allDigits));
         })(house);
-        var graph = fromFoldable32(append13(mapFlipped4(house)(function(c) {
-          return new Tuple(new CellN(c), map19(DigitN.create)(toUnfoldable7(candidatesFor(v)(c))));
-        }))(mapFlipped4(allDigits)(function(d) {
-          return new Tuple(new DigitN(d), fromFoldable6(map110(CellN.create)(matchedCell(d))));
+        var graph = fromFoldable32(append15(mapFlipped6(house)(function(c) {
+          return new Tuple(new CellN(c), map25(DigitN.create)(toUnfoldable7(candidatesFor(v)(c))));
+        }))(mapFlipped6(allDigits)(function(d) {
+          return new Tuple(new DigitN(d), fromFoldable7(map111(CellN.create)(matchedCell(d))));
         })));
         var comp = sccIds2(graph);
         return bind12(house)(function(c) {
@@ -12647,7 +13602,7 @@
   })();
 
   // output/Baskerville.Engine/index.js
-  var foldl9 = /* @__PURE__ */ foldl(foldableArray);
+  var foldl10 = /* @__PURE__ */ foldl(foldableArray);
   var saturateOnce = function(dictOrd) {
     var addFact2 = addFact(dictOrd);
     return function(dictEq) {
@@ -12661,7 +13616,7 @@
               var derived = concatMap(function(rule3) {
                 return rule3(refined);
               })(engine2.rules);
-              return foldl9(function(acc) {
+              return foldl10(function(acc) {
                 return function(v) {
                   return addFact22({
                     claim: v.claim,
@@ -12732,7 +13687,7 @@
           return function(engine2) {
             return function(kb) {
               return function(v) {
-                return saturate4(engine2)(v.source)(foldl9(flip(assertAxiom22(v.source)))(kb)(v.claims));
+                return saturate4(engine2)(v.source)(foldl10(flip(assertAxiom22(v.source)))(kb)(v.claims));
               };
             };
           };
@@ -12743,7 +13698,7 @@
 
   // output/Sudoku.Solve/index.js
   var learn2 = /* @__PURE__ */ learn(ordSudokuClaim)(eqSudokuRule)(eqGiven)(eqUnit);
-  var map20 = /* @__PURE__ */ map(functorArray);
+  var map26 = /* @__PURE__ */ map(functorArray);
   var valueAt = function(kb) {
     return placedAt(view(kb));
   };
@@ -12759,7 +13714,7 @@
     return function(givens) {
       return learn2(eng)(emptyKB(unit))({
         source: Given.value,
-        claims: map20(function(g) {
+        claims: map26(function(g) {
           return new Is(g.cell, g.digit);
         })(givens)
       });
@@ -12770,44 +13725,42 @@
   var eq4 = /* @__PURE__ */ eq(eqFactId);
   var eq15 = /* @__PURE__ */ eq(eqCell);
   var eq32 = /* @__PURE__ */ eq(eqDigit);
-  var compare5 = /* @__PURE__ */ compare(ordFactId);
+  var compare6 = /* @__PURE__ */ compare(ordFactId);
   var compare13 = /* @__PURE__ */ compare(ordCell);
   var compare22 = /* @__PURE__ */ compare(ordInt);
   var compare32 = /* @__PURE__ */ compare(ordDigit);
   var elem4 = /* @__PURE__ */ elem2(eqCell);
-  var mapFlipped5 = /* @__PURE__ */ mapFlipped(functorMaybe);
-  var show4 = /* @__PURE__ */ show(showInt);
-  var fromFoldable7 = /* @__PURE__ */ fromFoldable4(foldableArray);
-  var map21 = /* @__PURE__ */ map(functorArray);
+  var mapFlipped7 = /* @__PURE__ */ mapFlipped(functorMaybe);
+  var show5 = /* @__PURE__ */ show(showInt);
+  var fromFoldable8 = /* @__PURE__ */ fromFoldable4(foldableArray);
+  var map27 = /* @__PURE__ */ map(functorArray);
   var member6 = /* @__PURE__ */ member2(ordCell);
   var eq42 = /* @__PURE__ */ eq(/* @__PURE__ */ eqMaybe(eqCell));
-  var append14 = /* @__PURE__ */ append(semigroupArray);
-  var show1 = /* @__PURE__ */ show(showNumber);
-  var comparing2 = /* @__PURE__ */ comparing(ordInt);
-  var maximum3 = /* @__PURE__ */ maximum(ordInt)(foldableArray);
+  var append16 = /* @__PURE__ */ append(semigroupArray);
+  var maximum4 = /* @__PURE__ */ maximum(ordInt)(foldableArray);
   var fromFoldable13 = /* @__PURE__ */ fromFoldable2(foldableList);
   var lookup8 = /* @__PURE__ */ lookup(ordCell);
   var eq5 = /* @__PURE__ */ eq(/* @__PURE__ */ eqMaybe(eqSudokuRule));
   var eq6 = /* @__PURE__ */ eq(eqSudokuRule);
-  var fromFoldable23 = /* @__PURE__ */ fromFoldable7(ordFactId);
-  var intercalate4 = /* @__PURE__ */ intercalate2(monoidString);
+  var fromFoldable23 = /* @__PURE__ */ fromFoldable8(ordFactId);
+  var intercalate5 = /* @__PURE__ */ intercalate2(monoidString);
   var sort2 = /* @__PURE__ */ sort(ordInt);
   var member1 = /* @__PURE__ */ member2(ordFactId);
   var mapFlipped12 = /* @__PURE__ */ mapFlipped(functorArray);
   var eqMaybe2 = /* @__PURE__ */ eqMaybe(eqFactId);
   var eq7 = /* @__PURE__ */ eq(eqMaybe2);
-  var foldl10 = /* @__PURE__ */ foldl(foldableArray);
+  var foldl11 = /* @__PURE__ */ foldl(foldableArray);
   var insertWith3 = /* @__PURE__ */ insertWith(ordFactId);
   var lookup12 = /* @__PURE__ */ lookup(ordFactId);
   var fromFoldable33 = /* @__PURE__ */ fromFoldable(ordFactId)(foldableArray);
   var nub4 = /* @__PURE__ */ nub(ordFactId);
-  var insert8 = /* @__PURE__ */ insert3(ordFactId);
+  var insert9 = /* @__PURE__ */ insert3(ordFactId);
   var alter3 = /* @__PURE__ */ alter(ordFactId);
   var notEq4 = /* @__PURE__ */ notEq(eqMaybe2);
   var toUnfoldable8 = /* @__PURE__ */ toUnfoldable4(unfoldableArray);
-  var map111 = /* @__PURE__ */ map(functorMaybe);
+  var map112 = /* @__PURE__ */ map(functorMaybe);
   var maximum1 = /* @__PURE__ */ maximum(ordNumber)(foldableArray);
-  var minimum2 = /* @__PURE__ */ minimum(ordNumber)(foldableArray);
+  var minimum3 = /* @__PURE__ */ minimum(ordNumber)(foldableArray);
   var toUnfoldable13 = /* @__PURE__ */ toUnfoldable(unfoldableArray);
   var TGiven = /* @__PURE__ */ (function() {
     function TGiven2() {
@@ -12893,7 +13846,7 @@
     compare: function(x3) {
       return function(y3) {
         if (x3 instanceof GSingle && y3 instanceof GSingle) {
-          return compare5(x3.value0)(y3.value0);
+          return compare6(x3.value0)(y3.value0);
         }
         ;
         if (x3 instanceof GSingle) {
@@ -12957,7 +13910,7 @@
   var lookup23 = /* @__PURE__ */ lookup(ordGKey);
   var fromFoldable42 = /* @__PURE__ */ fromFoldable(ordGKey)(foldableArray);
   var insertWith1 = /* @__PURE__ */ insertWith(ordGKey);
-  var fromFoldable52 = /* @__PURE__ */ fromFoldable7(/* @__PURE__ */ ordTuple(ordGKey)(ordGKey));
+  var fromFoldable52 = /* @__PURE__ */ fromFoldable8(/* @__PURE__ */ ordTuple(ordGKey)(ordGKey));
   var union6 = /* @__PURE__ */ union3(ordGKey);
   var sugiyamaLayout2 = /* @__PURE__ */ sugiyamaLayout(ordGKey);
   var unitIndexContaining = function(cells2) {
@@ -12995,7 +13948,7 @@
       };
     }
     ;
-    throw new Error("Failed pattern match at Story (line 591, column 14 - line 594, column 83): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Story (line 577, column 14 - line 580, column 83): " + [v.constructor.name]);
   };
   var tierFill = function(v) {
     if (v instanceof TGiven) {
@@ -13010,7 +13963,7 @@
       return "#fff4e5";
     }
     ;
-    throw new Error("Failed pattern match at Story (line 70, column 12 - line 73, column 22): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Story (line 72, column 12 - line 75, column 22): " + [v.constructor.name]);
   };
   var strokeFor = function(f) {
     if (f.why instanceof Axiom) {
@@ -13038,10 +13991,10 @@
         return "#e08b2d";
       }
       ;
-      throw new Error("Failed pattern match at Story (line 491, column 15 - line 496, column 30): " + [f.why.value0.rule.constructor.name]);
+      throw new Error("Failed pattern match at Story (line 493, column 15 - line 498, column 30): " + [f.why.value0.rule.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Story (line 489, column 15 - line 496, column 30): " + [f.why.constructor.name]);
+    throw new Error("Failed pattern match at Story (line 491, column 15 - line 498, column 30): " + [f.why.constructor.name]);
   };
   var singlesKB = /* @__PURE__ */ solveWith(engine)(gapPuzzle);
   var reginKB = /* @__PURE__ */ solveWith(alldifferentEngine)(gapPuzzle);
@@ -13062,31 +14015,31 @@
         return false;
       }
       ;
-      throw new Error("Failed pattern match at Story (line 452, column 51 - line 454, column 19): " + [f.claim.constructor.name]);
+      throw new Error("Failed pattern match at Story (line 454, column 51 - line 456, column 19): " + [f.claim.constructor.name]);
     })(facts(reginKB));
   };
   var proofSizes = /* @__PURE__ */ fromFoldable(ordCell)(foldableArray)(/* @__PURE__ */ mapMaybe(function(c) {
-    return mapFlipped5(placementFor(c))(function(f) {
+    return mapFlipped7(placementFor(c))(function(f) {
       return new Tuple(c, length(explainFact(reginKB)(f).nodes));
     });
   })(allCells));
   var nodeW = 150;
   var houseName = function(i2) {
     if (i2 < 9) {
-      return "row " + show4(i2 + 1 | 0);
+      return "row " + show5(i2 + 1 | 0);
     }
     ;
     if (i2 < 18) {
-      return "column " + show4(i2 - 8 | 0);
+      return "column " + show5(i2 - 8 | 0);
     }
     ;
     if (otherwise) {
-      return "box " + show4(i2 - 17 | 0);
+      return "box " + show5(i2 - 17 | 0);
     }
     ;
-    throw new Error("Failed pattern match at Story (line 388, column 1 - line 388, column 27): " + [i2.constructor.name]);
+    throw new Error("Failed pattern match at Story (line 390, column 1 - line 390, column 27): " + [i2.constructor.name]);
   };
-  var givenCells = /* @__PURE__ */ fromFoldable7(ordCell)(/* @__PURE__ */ map21(function(v) {
+  var givenCells = /* @__PURE__ */ fromFoldable8(ordCell)(/* @__PURE__ */ map27(function(v) {
     return v.cell;
   })(gapPuzzle));
   var tierOf = function(c) {
@@ -13102,24 +14055,24 @@
       return TRegin.value;
     }
     ;
-    throw new Error("Failed pattern match at Story (line 63, column 1 - line 63, column 23): " + [c.constructor.name]);
+    throw new Error("Failed pattern match at Story (line 65, column 1 - line 65, column 23): " + [c.constructor.name]);
   };
   var gridTree = function(notify2) {
     return function(selected2) {
       var digitAt = function(c) {
         var v = valueAt(reginKB)(c);
         if (v instanceof Just) {
-          return show4(v.value0);
+          return show5(v.value0);
         }
         ;
         if (v instanceof Nothing) {
           return "";
         }
         ;
-        throw new Error("Failed pattern match at Story (line 128, column 15 - line 130, column 18): " + [v.constructor.name]);
+        throw new Error("Failed pattern match at Story (line 130, column 15 - line 132, column 18): " + [v.constructor.name]);
       };
       var size6 = 9 * 40 + 2;
-      var squares = map21(function(c) {
+      var squares = map27(function(c) {
         var y3 = toNumber(rowOf(c)) * 40 + 1;
         var x3 = toNumber(colOf(c)) * 40 + 1;
         var isSelected = eq42(selected2)(new Just(c));
@@ -13141,7 +14094,7 @@
         var p2 = toNumber(i2) * 40 + 1;
         return [elem3(Line.value)([x1(p2), y1(1), x2(p2), y2(size6 - 1), stroke("#999999"), strokeWidth(1.5)])([]), elem3(Line.value)([x1(1), y1(p2), x2(size6 - 1), y2(p2), stroke("#999999"), strokeWidth(1.5)])([])];
       })([0, 3, 6, 9]);
-      return elem3(SVG.value)([viewBox(0)(0)(size6)(size6), width8(size6), height8(size6)])(append14(squares)(boxLines));
+      return elem3(SVG.value)([viewBox(0)(0)(size6)(size6), width8(size6), height8(size6)])(append16(squares)(boxLines));
     };
   };
   var skylineTree = function(notify2) {
@@ -13149,67 +14102,76 @@
       var ux = 30 * 0.866;
       var width9 = 17 * ux + 40;
       var uy = 30 * 0.5;
-      var pt = function(x3) {
-        return function(y3) {
-          return show1(x3) + ("," + show1(y3));
-        };
-      };
-      var projY = function(r) {
-        return function(c) {
-          return (toNumber(c) + toNumber(r)) * uy;
-        };
-      };
-      var projX = function(r) {
-        return function(c) {
-          return (toNumber(c) - toNumber(r)) * ux;
-        };
-      };
-      var ordered = sortBy(comparing2(function(c) {
-        return rowOf(c) + colOf(c) | 0;
-      }))(allCells);
       var minX = -8 * ux - 20;
-      var maxN = fromMaybe(1)(maximum3(fromFoldable13(values(proofSizes))));
+      var maxN = fromMaybe(1)(maximum4(fromFoldable13(values(proofSizes))));
       var maxH = 4 + 44;
       var heightFor = function(n) {
         return 4 + 62 * sqrt(toNumber(n) / toNumber(maxN));
       };
-      var prism = function(c) {
-        var shades = tierShades(tierOf(c));
-        var r = rowOf(c);
-        var n = fromMaybe(1)(lookup8(c)(proofSizes));
-        var tooltip = "r" + (show4(rowOf(c) + 1 | 0) + ("c" + (show4(colOf(c) + 1 | 0) + (" \u2014 proof of " + (show4(n) + " facts")))));
-        var k = colOf(c);
-        var x00 = projX(r)(k);
-        var x01 = projX(r)(k + 1 | 0);
-        var x10 = projX(r + 1 | 0)(k);
-        var x11 = projX(r + 1 | 0)(k + 1 | 0);
-        var y00 = projY(r)(k);
-        var y01 = projY(r)(k + 1 | 0);
-        var y10 = projY(r + 1 | 0)(k);
-        var y11 = projY(r + 1 | 0)(k + 1 | 0);
-        var isSelected = eq42(selected2)(new Just(c));
-        var h = heightFor(n);
-        var face = function(points) {
-          return function(fill2) {
-            return elem3(Polygon.value)([staticStr("points")(points), fill(fill2), stroke((function() {
-              if (isSelected) {
-                return "#111111";
-              }
-              ;
-              return shades.line;
-            })()), strokeWidth((function() {
-              if (isSelected) {
-                return 1.5;
-              }
-              ;
-              return 0.4;
-            })())])([]);
-          };
-        };
-        return withBehaviors([onClick2(notify2(c))])(elem3(Group.value)([staticStr("cursor")("pointer")])([elem3(Title.value)([staticStr("textContent")(tooltip)])([]), face(pt(x10)(y10 - h) + (" " + (pt(x11)(y11 - h) + (" " + (pt(x11)(y11) + (" " + pt(x10)(y10)))))))(shades.front), face(pt(x01)(y01 - h) + (" " + (pt(x11)(y11 - h) + (" " + (pt(x11)(y11) + (" " + pt(x01)(y01)))))))(shades.side), face(pt(x00)(y00 - h) + (" " + (pt(x01)(y01 - h) + (" " + (pt(x11)(y11 - h) + (" " + pt(x10)(y10 - h)))))))(shades.top)]));
+      var prismOf = function(c) {
+        var row = toNumber(rowOf(c));
+        var column = toNumber(colOf(c));
+        return box({
+          x0: column,
+          y0: row,
+          x1: column + 1,
+          y1: row + 1
+        })({
+          base: 0,
+          height: heightFor(fromMaybe(1)(lookup8(c)(proofSizes))) / 30
+        });
       };
       var height9 = 16 * uy + uy * 2 + maxH + 40;
-      return elem3(SVG.value)([viewBox(minX)(-maxH - 20)(width9)(height9), width8(width9), height8(height9)])(map21(prism)(ordered));
+      var camera = isometricUnit(30);
+      var ordered = paintersOrder(camera)(function($301) {
+        return prismOutline(prismOf($301));
+      })(allCells);
+      var prism = function(c) {
+        var shades = tierShades(tierOf(c));
+        var shadeFor = function(v) {
+          if (v instanceof Upward) {
+            return shades.top;
+          }
+          ;
+          if (v instanceof Leftward) {
+            return shades.front;
+          }
+          ;
+          if (v instanceof Rightward) {
+            return shades.side;
+          }
+          ;
+          if (v instanceof Downward) {
+            return shades.side;
+          }
+          ;
+          if (v instanceof Around) {
+            return shades.side;
+          }
+          ;
+          throw new Error("Failed pattern match at Story (line 538, column 20 - line 543, column 32): " + [v.constructor.name]);
+        };
+        var n = fromMaybe(1)(lookup8(c)(proofSizes));
+        var tooltip = "r" + (show5(rowOf(c) + 1 | 0) + ("c" + (show5(colOf(c) + 1 | 0) + (" \u2014 proof of " + (show5(n) + " facts")))));
+        var isSelected = eq42(selected2)(new Just(c));
+        var face = function(drawn) {
+          return elem3(Polygon.value)([staticStr("points")(pointsData(drawn.outline)), fill(shadeFor(drawn.facing)), stroke((function() {
+            if (isSelected) {
+              return "#111111";
+            }
+            ;
+            return shades.line;
+          })()), strokeWidth((function() {
+            if (isSelected) {
+              return 1.5;
+            }
+            ;
+            return 0.4;
+          })())])([]);
+        };
+        return withBehaviors([onClick2(notify2(c))])(elem3(Group.value)([staticStr("cursor")("pointer")])(append16([elem3(Title.value)([staticStr("textContent")(tooltip)])([])])(map27(face)(visibleFaces(camera)(prismOf(c))))));
+      };
+      return elem3(SVG.value)([viewBox(minX)(-maxH - 20)(width9)(height9), width8(width9), height8(height9)])(map27(prism)(ordered));
     };
   };
   var fillFor = function(f) {
@@ -13238,10 +14200,10 @@
         return "#fff4e5";
       }
       ;
-      throw new Error("Failed pattern match at Story (line 481, column 15 - line 486, column 30): " + [f.why.value0.rule.constructor.name]);
+      throw new Error("Failed pattern match at Story (line 483, column 15 - line 488, column 30): " + [f.why.value0.rule.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Story (line 479, column 13 - line 486, column 30): " + [f.why.constructor.name]);
+    throw new Error("Failed pattern match at Story (line 481, column 13 - line 488, column 30): " + [f.why.constructor.name]);
   };
   var groupStyle = function(members) {
     var ruleTag = function(f) {
@@ -13253,7 +14215,7 @@
         return new Just(f.why.value0.rule);
       }
       ;
-      throw new Error("Failed pattern match at Story (line 423, column 15 - line 425, column 28): " + [f.why.constructor.name]);
+      throw new Error("Failed pattern match at Story (line 425, column 15 - line 427, column 28): " + [f.why.constructor.name]);
     };
     var v = head(members);
     if (v instanceof Nothing) {
@@ -13264,10 +14226,10 @@
     }
     ;
     if (v instanceof Just) {
-      var $202 = all2(function(f) {
+      var $204 = all2(function(f) {
         return eq5(ruleTag(f))(ruleTag(v.value0));
       })(members);
-      if ($202) {
+      if ($204) {
         return {
           fill: fillFor(v.value0),
           stroke: strokeFor(v.value0)
@@ -13280,13 +14242,13 @@
       };
     }
     ;
-    throw new Error("Failed pattern match at Story (line 415, column 22 - line 421, column 45): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Story (line 417, column 22 - line 423, column 45): " + [v.constructor.name]);
   };
   var digitLabelOf = function(v) {
-    return show4(v);
+    return show5(v);
   };
   var coneOf = function(f) {
-    return fromFoldable23(map21(function(v) {
+    return fromFoldable23(map27(function(v) {
       return v.id;
     })(explainFact(reginKB)(f).nodes));
   };
@@ -13298,10 +14260,10 @@
   };
   var claimLabel = /* @__PURE__ */ (function() {
     var digitLabel = function(v) {
-      return show4(v);
+      return show5(v);
     };
     var cellName = function(c) {
-      return "r" + (show4(rowOf(c) + 1 | 0) + ("c" + show4(colOf(c) + 1 | 0)));
+      return "r" + (show5(rowOf(c) + 1 | 0) + ("c" + show5(colOf(c) + 1 | 0)));
     };
     return function(v) {
       if (v instanceof Is) {
@@ -13312,7 +14274,7 @@
         return cellName(v.value0) + (" \u2260 " + digitLabel(v.value1));
       }
       ;
-      throw new Error("Failed pattern match at Story (line 471, column 14 - line 473, column 54): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Story (line 473, column 14 - line 475, column 54): " + [v.constructor.name]);
     };
   })();
   var factTitle = function(f) {
@@ -13337,7 +14299,7 @@
         return "alldifferent (R\xE9gin)";
       }
       ;
-      throw new Error("Failed pattern match at Story (line 463, column 16 - line 468, column 46): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Story (line 465, column 16 - line 470, column 46): " + [v.constructor.name]);
     };
     var byline = (function() {
       if (f.why instanceof Axiom) {
@@ -13348,14 +14310,14 @@
         return ", by " + ruleNameOf(f.why.value0.rule);
       }
       ;
-      throw new Error("Failed pattern match at Story (line 460, column 12 - line 462, column 45): " + [f.why.constructor.name]);
+      throw new Error("Failed pattern match at Story (line 462, column 12 - line 464, column 45): " + [f.why.constructor.name]);
     })();
     return claimLabel(f.claim) + byline;
   };
   var groupLabel = function(k) {
     return function(members) {
       var joinDigits = function(ds) {
-        return intercalate4(",")(map21(show4)(sort2(ds)));
+        return intercalate5(",")(map27(show5)(sort2(ds)));
       };
       var digitOf = function(f) {
         if (f.claim instanceof Not) {
@@ -13366,10 +14328,10 @@
           return Nothing.value;
         }
         ;
-        throw new Error("Failed pattern match at Story (line 403, column 15 - line 405, column 22): " + [f.claim.constructor.name]);
+        throw new Error("Failed pattern match at Story (line 405, column 15 - line 407, column 22): " + [f.claim.constructor.name]);
       };
       var cellNameOf = function(c) {
-        return "r" + (show4(rowOf(c) + 1 | 0) + ("c" + show4(colOf(c) + 1 | 0)));
+        return "r" + (show5(rowOf(c) + 1 | 0) + ("c" + show5(colOf(c) + 1 | 0)));
       };
       if (k instanceof GHouse) {
         return "no other " + (digitLabelOf(k.value1) + (" in " + houseName(k.value0)));
@@ -13382,7 +14344,7 @@
       if (k instanceof GGroup) {
         var v = mapMaybe(digitOf)(members);
         if (v.length === 1) {
-          return cellNameOf(k.value0) + (" \u2260 " + show4(v[0]));
+          return cellNameOf(k.value0) + (" \u2260 " + show5(v[0]));
         }
         ;
         return cellNameOf(k.value0) + (" \u2260 {" + (joinDigits(v) + "}"));
@@ -13392,7 +14354,7 @@
         return "?";
       }
       ;
-      throw new Error("Failed pattern match at Story (line 395, column 24 - line 401, column 22): " + [k.constructor.name, members.constructor.name]);
+      throw new Error("Failed pattern match at Story (line 397, column 24 - line 403, column 22): " + [k.constructor.name, members.constructor.name]);
     };
   };
   var renderScene = function(opts) {
@@ -13414,7 +14376,7 @@
           })(members);
         }
         ;
-        throw new Error("Failed pattern match at Story (line 295, column 24 - line 297, column 66): " + [opts.emphasis.constructor.name]);
+        throw new Error("Failed pattern match at Story (line 297, column 24 - line 299, column 66): " + [opts.emphasis.constructor.name]);
       };
       var litByKey = fromFoldable42(mapFlipped12(scene.groups)(function(v) {
         return new Tuple(v.value0, litGroup(v.value1));
@@ -13438,11 +14400,11 @@
             return false;
           }
           ;
-          throw new Error("Failed pattern match at Story (line 323, column 18 - line 326, column 32): " + [v.value0.constructor.name]);
+          throw new Error("Failed pattern match at Story (line 325, column 18 - line 328, column 32): " + [v.value0.constructor.name]);
         })();
         return [elem3(Group.value)([staticStr("opacity")((function() {
-          var $257 = isLit(v.value0);
-          if ($257) {
+          var $259 = isLit(v.value0);
+          if ($259) {
             return "1";
           }
           ;
@@ -13467,15 +14429,15 @@
           return "0.22";
         })())])([]);
       });
-      return elem3(SVG.value)([viewBox(scene.minX - 40)(scene.minY - 50)(scene.spanW)(scene.spanH), staticStr("preserveAspectRatio")("xMidYMid meet")])(append14(edges)(nodes));
+      return elem3(SVG.value)([viewBox(scene.minX - 40)(scene.minY - 50)(scene.spanW)(scene.spanH), staticStr("preserveAspectRatio")("xMidYMid meet")])(append16(edges)(nodes));
     };
   };
   var buildScene = function(rootId) {
     return function(sceneFacts) {
       return function(sceneEdges) {
-        var localOut = foldl10(function(m) {
+        var localOut = foldl11(function(m) {
           return function(e) {
-            return insertWith3(append14)(e.from)([e.to])(m);
+            return insertWith3(append16)(e.from)([e.to])(m);
           };
         })(empty2)(sceneEdges);
         var depths = depthOf(reginKB);
@@ -13501,22 +14463,22 @@
                   })(concatMap(function(id3) {
                     return fromMaybe([])(lookup12(id3)(localOut));
                   })(frontierIds)));
-                  var $265 = $$null(nextIds);
-                  if ($265) {
+                  var $267 = $$null(nextIds);
+                  if ($267) {
                     $tco_done = true;
                     return false;
                   }
                   ;
-                  var $266 = any2(function(id3) {
+                  var $268 = any2(function(id3) {
                     return member1(id3)(memberIds);
                   })(nextIds);
-                  if ($266) {
+                  if ($268) {
                     $tco_done = true;
                     return true;
                   }
                   ;
                   $tco_var_frontierIds = nextIds;
-                  $copy_visited = foldl10(flip(insert8))(visited)(nextIds);
+                  $copy_visited = foldl11(flip(insert9))(visited)(nextIds);
                   return;
                 }
                 ;
@@ -13540,7 +14502,7 @@
               return v.value0;
             }
             ;
-            throw new Error("Failed pattern match at Story (line 214, column 21 - line 216, column 21): " + [v.constructor.name]);
+            throw new Error("Failed pattern match at Story (line 216, column 21 - line 218, column 21): " + [v.constructor.name]);
           };
           var claimFor = function(acc) {
             return function(f) {
@@ -13557,9 +14519,9 @@
                     return Nothing.value;
                   }
                   ;
-                  throw new Error("Failed pattern match at Story (line 186, column 49 - line 188, column 32): " + [pf.claim.constructor.name]);
+                  throw new Error("Failed pattern match at Story (line 188, column 49 - line 190, column 32): " + [pf.claim.constructor.name]);
                 })(ps);
-                var dep = fromMaybe(0)(maximum3(mapFlipped12(ps)(depthFor)));
+                var dep = fromMaybe(0)(maximum4(mapFlipped12(ps)(depthFor)));
                 var cells2 = mapFlipped12(ps)(function(pf) {
                   return cellOfClaim(pf.claim);
                 });
@@ -13569,7 +14531,7 @@
                 })(digits) && (length(ps) >= 3 && !interPath(ps))))) {
                   var v1 = unitIndexContaining(cons(cellOfClaim(f.claim))(cells2));
                   if (v1 instanceof Just) {
-                    return foldl10(function(a2) {
+                    return foldl11(function(a2) {
                       return function(pf) {
                         return alter3(function(v2) {
                           if (v2 instanceof Just) {
@@ -13580,7 +14542,7 @@
                             return new Just(new GHouse(v1.value0, v.value0, dep));
                           }
                           ;
-                          throw new Error("Failed pattern match at Story (line 201, column 31 - line 203, column 66): " + [v2.constructor.name]);
+                          throw new Error("Failed pattern match at Story (line 203, column 31 - line 205, column 66): " + [v2.constructor.name]);
                         })(pf.id)(a2);
                       };
                     })(acc)(ps);
@@ -13590,7 +14552,7 @@
                     return acc;
                   }
                   ;
-                  throw new Error("Failed pattern match at Story (line 198, column 21 - line 210, column 37): " + [v1.constructor.name]);
+                  throw new Error("Failed pattern match at Story (line 200, column 21 - line 212, column 37): " + [v1.constructor.name]);
                 }
                 ;
                 return acc;
@@ -13599,7 +14561,7 @@
               return acc;
             };
           };
-          return foldl10(claimFor)(empty2)(sceneFacts);
+          return foldl11(claimFor)(empty2)(sceneFacts);
         })();
         var key = function(f) {
           var v = lookup12(f.id)(semantic);
@@ -13613,21 +14575,21 @@
           ;
           return new GSingle(f.id);
         };
-        var groups = foldl10(function(m) {
+        var groups = foldl11(function(m) {
           return function(f) {
-            return insertWith1(flip(append14))(key(f))([f])(m);
+            return insertWith1(flip(append16))(key(f))([f])(m);
           };
         })(empty2)(sceneFacts);
         var gKeys = toUnfoldable8(keys3(groups));
         var keyOfId = function(id3) {
-          return fromMaybe(new GSingle(id3))(map111(key)(lookup12(id3)(byId)));
+          return fromMaybe(new GSingle(id3))(map112(key)(lookup12(id3)(byId)));
         };
         var gEdgeSet = fromFoldable52(filter(function(v) {
           return notEq13(v.value0)(v.value1);
-        })(map21(function(e) {
+        })(map27(function(e) {
           return new Tuple(keyOfId(e.from), keyOfId(e.to));
         })(sceneEdges)));
-        var adjacency = foldl10(function(m) {
+        var adjacency = foldl11(function(m) {
           return function(v) {
             return insertWith1(union6)(v.value0)(singleton7(v.value1))(m);
           };
@@ -13640,16 +14602,16 @@
           orientation: Horizontal.value,
           reversed: false
         })(gKeys)(adjacency);
-        var maxX = fromMaybe(0)(maximum1(map21(function(v) {
+        var maxX = fromMaybe(0)(maximum1(map27(function(v) {
           return v.x;
         })(layout)));
-        var maxY = fromMaybe(0)(maximum1(map21(function(v) {
+        var maxY = fromMaybe(0)(maximum1(map27(function(v) {
           return v.y;
         })(layout)));
-        var minX = fromMaybe(0)(minimum2(map21(function(v) {
+        var minX = fromMaybe(0)(minimum3(map27(function(v) {
           return v.x;
         })(layout)));
-        var minY = fromMaybe(0)(minimum2(map21(function(v) {
+        var minY = fromMaybe(0)(minimum3(map27(function(v) {
           return v.y;
         })(layout)));
         var pos = fromFoldable42(mapFlipped12(layout)(function(n) {
@@ -13691,31 +14653,31 @@
       });
     }
     ;
-    throw new Error("Failed pattern match at Story (line 135, column 50 - line 137, column 57): " + [f.why.constructor.name]);
+    throw new Error("Failed pattern match at Story (line 137, column 50 - line 139, column 57): " + [f.why.constructor.name]);
   })(/* @__PURE__ */ facts(reginKB));
   var globalScene = /* @__PURE__ */ (function() {
     return buildScene(Nothing.value)(facts(reginKB))(allEdges);
   })();
   var globalDagTree = function(sel) {
     return renderScene({
-      emphasis: map111(coneOf)(sel),
-      rootId: map111(function(v) {
+      emphasis: map112(coneOf)(sel),
+      rootId: map112(function(v) {
         return v.id;
       })(sel)
     })(globalScene);
   };
 
   // output/App/index.js
-  var show5 = /* @__PURE__ */ show(showInt);
+  var show6 = /* @__PURE__ */ show(showInt);
   var discard3 = /* @__PURE__ */ discard(discardUnit);
-  var map24 = /* @__PURE__ */ map(functorMaybe);
+  var map28 = /* @__PURE__ */ map(functorMaybe);
   var bind13 = /* @__PURE__ */ bind(bindHalogenM);
   var get2 = /* @__PURE__ */ get(monadStateHalogenM);
   var pure12 = /* @__PURE__ */ pure(applicativeHalogenM);
-  var append15 = /* @__PURE__ */ append(semigroupArray);
+  var append17 = /* @__PURE__ */ append(semigroupArray);
   var discard23 = /* @__PURE__ */ discard3(bindHalogenM);
-  var $$void7 = /* @__PURE__ */ $$void(functorHalogenM);
-  var map112 = /* @__PURE__ */ map(functorEmitter);
+  var $$void8 = /* @__PURE__ */ $$void(functorHalogenM);
+  var map113 = /* @__PURE__ */ map(functorEmitter);
   var modify_3 = /* @__PURE__ */ modify_(monadStateHalogenM);
   var Initialize2 = /* @__PURE__ */ (function() {
     function Initialize3() {
@@ -13749,11 +14711,11 @@
       ;
       if (v instanceof Just) {
         if (pruned) {
-          return "pruned to this proof: " + (show5(v.value0.cone) + " facts");
+          return "pruned to this proof: " + (show6(v.value0.cone) + " facts");
         }
         ;
         if (otherwise) {
-          return "this proof's " + (show5(v.value0.cone) + (" of " + (show5(v.value0.total) + " facts lit \u2014 scroll to zoom, drag to pan")));
+          return "this proof's " + (show6(v.value0.cone) + (" of " + (show6(v.value0.total) + " facts lit \u2014 scroll to zoom, drag to pan")));
         }
         ;
       }
@@ -13781,7 +14743,7 @@
             clearContainer("#grid-view")();
             clearContainer("#skyline-view")();
             clearContainer("#dag-view")();
-            var selectedCell = map24(cellOfFact)(chosen);
+            var selectedCell = map28(cellOfFact)(chosen);
             rerender("#grid-view")(gridTree(notify2)(selectedCell))();
             rerender("#skyline-view")(skylineTree(notify2)(selectedCell))();
             rerender("#dag-view")((function() {
@@ -13824,7 +14786,7 @@
       };
     };
     var render = function(state3) {
-      return div_([div2([id2("dag-view"), class_("canvas")])([]), div2([class_("overlay title-card")])([h1_([text("Explainable Sudoku")]), p([class_("sub")])([text("purescript-baskerville proofs rendered by hylograph. Behind these cards: the whole solution, one graph. " + (show5(stats.givens) + (" givens; the singles tier earns " + (show5(stats.singles) + (" cells and stalls; R\xE9gin's alldifferent earns the remaining " + (show5(stats.regin) + ". Click any cell to light its proof."))))))])]), div2([class_("overlay grid-card")])([h2_([text("The grid, by tier")]), div2([id2("grid-view")])([]), div2([class_("legend")])([legend2("#f2f2f2")("#999999")("given"), legend2("#e8f0f6")("#7aa6c2")("singles"), legend2("#fff4e5")("#e08b2d")("the gap")])]), div2([class_("overlay city-card")])([h2_([text("The derivation city")]), div2([id2("skyline-view")])([]), div2([class_("legend")])([text("height \u221D \u221A proof size")])]), div2([class_("overlay proof-card")])([h2_([text((function() {
+      return div_([div2([id2("dag-view"), class_("canvas")])([]), div2([class_("overlay title-card")])([h1_([text("Explainable Sudoku")]), p([class_("sub")])([text("purescript-baskerville proofs rendered by hylograph. Behind these cards: the whole solution, one graph. " + (show6(stats.givens) + (" givens; the singles tier earns " + (show6(stats.singles) + (" cells and stalls; R\xE9gin's alldifferent earns the remaining " + (show6(stats.regin) + ". Click any cell to light its proof."))))))])]), div2([class_("overlay grid-card")])([h2_([text("The grid, by tier")]), div2([id2("grid-view")])([]), div2([class_("legend")])([legend2("#f2f2f2")("#999999")("given"), legend2("#e8f0f6")("#7aa6c2")("singles"), legend2("#fff4e5")("#e08b2d")("the gap")])]), div2([class_("overlay city-card")])([h2_([text("The derivation city")]), div2([id2("skyline-view")])([]), div2([class_("legend")])([text("height \u221D \u221A proof size")])]), div2([class_("overlay proof-card")])([h2_([text((function() {
         if (state3.chosen instanceof Nothing) {
           return "The solution graph";
         }
@@ -13834,7 +14796,7 @@
         }
         ;
         throw new Error("Failed pattern match at App (line 71, column 25 - line 73, column 51): " + [state3.chosen.constructor.name]);
-      })())]), p([class_("legend")])(append15([text(proofLine(state3.pruned)(map24(proofSummary)(state3.chosen)))])((function() {
+      })())]), p([class_("legend")])(append17([text(proofLine(state3.pruned)(map28(proofSummary)(state3.chosen)))])((function() {
         var $45 = isJust(state3.chosen);
         if ($45) {
           return [button([onClick(function(v) {
@@ -13854,7 +14816,7 @@
     var handleAction = function(v) {
       if (v instanceof Initialize2) {
         return bind13(liftEffect7(create))(function(v12) {
-          return discard23($$void7(subscribe2(map112(CellClicked.create)(v12.emitter))))(function() {
+          return discard23($$void8(subscribe2(map113(CellClicked.create)(v12.emitter))))(function() {
             var notify2 = notify(v12.listener);
             return discard23(modify_3(function(v2) {
               var $49 = {};
@@ -13944,7 +14906,7 @@
   var pure8 = /* @__PURE__ */ pure(applicativeAff);
   var bindFlipped1 = /* @__PURE__ */ bindFlipped(bindMaybe);
   var pure13 = /* @__PURE__ */ pure(applicativeEffect);
-  var map25 = /* @__PURE__ */ map(functorEffect);
+  var map29 = /* @__PURE__ */ map(functorEffect);
   var discard4 = /* @__PURE__ */ discard(discardUnit);
   var throwError2 = /* @__PURE__ */ throwError(monadThrowAff);
   var selectElement2 = function(query2) {
@@ -13962,7 +14924,7 @@
     return function __do2() {
       var rs = bindFlipped4(readyState)(bindFlipped4(document2)(windowImpl))();
       if (rs instanceof Loading) {
-        var et = map25(toEventTarget)(windowImpl)();
+        var et = map29(toEventTarget)(windowImpl)();
         var listener = eventListener(function(v) {
           return callback(new Right(unit));
         })();
@@ -14082,14 +15044,14 @@
   var fork3 = /* @__PURE__ */ fork(monadForkAff);
   var parSequence_2 = /* @__PURE__ */ parSequence_(parallelAff)(applicativeParAff)(foldableList);
   var pure9 = /* @__PURE__ */ pure(applicativeAff);
-  var map27 = /* @__PURE__ */ map(functorCoyoneda);
+  var map31 = /* @__PURE__ */ map(functorCoyoneda);
   var parallel3 = /* @__PURE__ */ parallel(parallelAff);
-  var map113 = /* @__PURE__ */ map(functorAff);
+  var map114 = /* @__PURE__ */ map(functorAff);
   var sequential2 = /* @__PURE__ */ sequential(parallelAff);
-  var map28 = /* @__PURE__ */ map(functorMaybe);
-  var insert9 = /* @__PURE__ */ insert(ordSubscriptionId);
+  var map210 = /* @__PURE__ */ map(functorMaybe);
+  var insert10 = /* @__PURE__ */ insert(ordSubscriptionId);
   var retractFreeAp2 = /* @__PURE__ */ retractFreeAp(applicativeParAff);
-  var $$delete2 = /* @__PURE__ */ $$delete(ordForkId);
+  var $$delete4 = /* @__PURE__ */ $$delete(ordForkId);
   var unlessM2 = /* @__PURE__ */ unlessM(monadEffect);
   var insert12 = /* @__PURE__ */ insert(ordForkId);
   var traverse_32 = /* @__PURE__ */ traverse_12(foldableMaybe);
@@ -14156,7 +15118,7 @@
     return function(ref2) {
       return function(q2) {
         return bind14(liftEffect4(read(ref2)))(function(v) {
-          return evalM(render)(ref2)(v["component"]["eval"](new Query(map27(Just.create)(liftCoyoneda(q2)), $$const(Nothing.value))));
+          return evalM(render)(ref2)(v["component"]["eval"](new Query(map31(Just.create)(liftCoyoneda(q2)), $$const(Nothing.value))));
         });
       };
     };
@@ -14175,7 +15137,7 @@
                     })(dsx);
                   }));
                 };
-                return map113(v2.value2)(sequential2(v2.value0(applicativeParAff)(evalChild)(v1.children)));
+                return map114(v2.value2)(sequential2(v2.value0(applicativeParAff)(evalChild)(v1.children)));
               })(cqb);
             });
           };
@@ -14224,7 +15186,7 @@
                   return handleAff(evalF(render)(ref2)(new Action(act)));
                 })))(function(finalize) {
                   return bind14(liftEffect4(read(ref2)))(function(v2) {
-                    return discard12(liftEffect4(modify_2(map28(insert9(sid)(finalize)))(v2.subscriptions)))(function() {
+                    return discard12(liftEffect4(modify_2(map210(insert10(sid)(finalize)))(v2.subscriptions)))(function() {
                       return pure9(v1.value1(sid));
                     });
                   });
@@ -14270,7 +15232,7 @@
                 return bind14(liftEffect4(read(ref2)))(function(v2) {
                   return bind14(liftEffect4($$new(false)))(function(doneRef) {
                     return bind14(fork3($$finally(liftEffect4(function __do2() {
-                      modify_2($$delete2(fid))(v2.forks)();
+                      modify_2($$delete4(fid))(v2.forks)();
                       return write(true)(doneRef)();
                     }))(evalM(render)(ref2)(v1.value0))))(function(fiber) {
                       return discard12(liftEffect4(unlessM2(read(doneRef))(modify_2(insert12(fid)(fiber))(v2.forks))))(function() {
@@ -14355,7 +15317,7 @@
   // output/Halogen.Aff.Driver/index.js
   var bind7 = /* @__PURE__ */ bind(bindEffect);
   var discard6 = /* @__PURE__ */ discard(discardUnit);
-  var for_2 = /* @__PURE__ */ for_(applicativeEffect)(foldableMaybe);
+  var for_3 = /* @__PURE__ */ for_(applicativeEffect)(foldableMaybe);
   var traverse_7 = /* @__PURE__ */ traverse_(applicativeAff)(foldableList);
   var fork4 = /* @__PURE__ */ fork(monadForkAff);
   var bindFlipped6 = /* @__PURE__ */ bindFlipped(bindEffect);
@@ -14366,11 +15328,11 @@
   var parSequence_3 = /* @__PURE__ */ parSequence_(parallelAff)(applicativeParAff)(foldableList);
   var liftEffect5 = /* @__PURE__ */ liftEffect(monadEffectAff);
   var pure10 = /* @__PURE__ */ pure(applicativeEffect);
-  var map29 = /* @__PURE__ */ map(functorEffect);
+  var map32 = /* @__PURE__ */ map(functorEffect);
   var pure14 = /* @__PURE__ */ pure(applicativeAff);
-  var when3 = /* @__PURE__ */ when(applicativeEffect);
+  var when4 = /* @__PURE__ */ when(applicativeEffect);
   var renderStateX2 = /* @__PURE__ */ renderStateX(functorEffect);
-  var $$void8 = /* @__PURE__ */ $$void(functorAff);
+  var $$void9 = /* @__PURE__ */ $$void(functorAff);
   var foreachSlot2 = /* @__PURE__ */ foreachSlot(applicativeEffect);
   var renderStateX_2 = /* @__PURE__ */ renderStateX_(applicativeEffect);
   var tailRecM3 = /* @__PURE__ */ tailRecM(monadRecEffect);
@@ -14387,7 +15349,7 @@
     return function __do2() {
       var queue = read(ref2)();
       write(Nothing.value)(ref2)();
-      return for_2(queue)((function() {
+      return for_3(queue)((function() {
         var $59 = traverse_7(fork4);
         return function($60) {
           return handleAff($59(reverse2($60)));
@@ -14464,7 +15426,7 @@
               return function(childrenOutRef) {
                 return unComponentSlot(function(slot) {
                   return function __do2() {
-                    var childrenIn = map29(slot.pop)(read(childrenInRef))();
+                    var childrenIn = map32(slot.pop)(read(childrenInRef))();
                     var $$var2 = (function() {
                       if (childrenIn instanceof Just) {
                         write(childrenIn.value0.value1)(childrenInRef)();
@@ -14494,10 +15456,10 @@
                       ;
                       throw new Error("Failed pattern match at Halogen.Aff.Driver (line 213, column 14 - line 222, column 98): " + [childrenIn.constructor.name]);
                     })();
-                    var isDuplicate = map29(function($69) {
+                    var isDuplicate = map32(function($69) {
                       return isJust(slot.get($69));
                     })(read(childrenOutRef))();
-                    when3(isDuplicate)(warn("Halogen: Duplicate slot address was detected during rendering, unexpected results may occur"))();
+                    when4(isDuplicate)(warn("Halogen: Duplicate slot address was detected during rendering, unexpected results may occur"))();
                     modify_2(slot.set($$var2))(childrenOutRef)();
                     return bind7(read($$var2))(renderStateX2(function(v) {
                       if (v instanceof Nothing) {
@@ -14520,15 +15482,15 @@
           return function($$var2) {
             return function __do2() {
               var v = read($$var2)();
-              var shouldProcessHandlers = map29(isNothing)(read(v.pendingHandlers))();
-              when3(shouldProcessHandlers)(write(new Just(Nil.value))(v.pendingHandlers))();
+              var shouldProcessHandlers = map32(isNothing)(read(v.pendingHandlers))();
+              when4(shouldProcessHandlers)(write(new Just(Nil.value))(v.pendingHandlers))();
               write(empty3)(v.childrenOut)();
               write(v.children)(v.childrenIn)();
               var handler3 = (function() {
                 var $70 = queueOrRun(v.pendingHandlers);
                 var $71 = evalF(render)(v.selfRef);
                 return function($72) {
-                  return $70($$void8($71($72)));
+                  return $70($$void9($71($72)));
                 };
               })();
               var childHandler = (function() {
@@ -14569,7 +15531,7 @@
                   children: children2
                 };
               }))();
-              return when3(shouldProcessHandlers)(flip(tailRecM3)(unit)(function(v1) {
+              return when4(shouldProcessHandlers)(flip(tailRecM3)(unit)(function(v1) {
                 return function __do3() {
                   var handlers = read(v.pendingHandlers)();
                   write(new Just(Nil.value))(v.pendingHandlers)();
@@ -14638,7 +15600,7 @@
                 return unDriverStateX(function(v1) {
                   return function __do3() {
                     var v2 = liftEffect1(read(v1.selfRef))();
-                    return for_2(v2.rendering)(renderSpec2.dispose)();
+                    return for_3(v2.rendering)(renderSpec2.dispose)();
                   };
                 })(dsx)();
               });
@@ -14682,26 +15644,26 @@
       return val;
     };
   };
-  var $$void9 = /* @__PURE__ */ $$void(functorEffect);
+  var $$void10 = /* @__PURE__ */ $$void(functorEffect);
   var pure11 = /* @__PURE__ */ pure(applicativeEffect);
   var traverse_8 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableMaybe);
   var unwrap4 = /* @__PURE__ */ unwrap();
-  var when4 = /* @__PURE__ */ when(applicativeEffect);
+  var when5 = /* @__PURE__ */ when(applicativeEffect);
   var not2 = /* @__PURE__ */ not(/* @__PURE__ */ heytingAlgebraFunction(/* @__PURE__ */ heytingAlgebraFunction(heytingAlgebraBoolean)));
   var identity10 = /* @__PURE__ */ identity(categoryFn);
   var bind16 = /* @__PURE__ */ bind(bindAff);
   var liftEffect6 = /* @__PURE__ */ liftEffect(monadEffectAff);
-  var map30 = /* @__PURE__ */ map(functorEffect);
+  var map33 = /* @__PURE__ */ map(functorEffect);
   var bindFlipped7 = /* @__PURE__ */ bindFlipped(bindEffect);
   var substInParent = function(v) {
     return function(v1) {
       return function(v2) {
         if (v1 instanceof Just && v2 instanceof Just) {
-          return $$void9(insertBefore(v)(v1.value0)(v2.value0));
+          return $$void10(insertBefore(v)(v1.value0)(v2.value0));
         }
         ;
         if (v1 instanceof Nothing && v2 instanceof Just) {
-          return $$void9(appendChild(v)(v2.value0));
+          return $$void10(appendChild(v)(v2.value0));
         }
         ;
         return pure11(unit);
@@ -14798,7 +15760,7 @@
                   var spec = mkSpec(handler3)(renderChildRef)(document3);
                   var machine = buildVDom(spec)(v);
                   var node = extract2(machine);
-                  $$void9(appendChild(node)(toNode2(container)))();
+                  $$void10(appendChild(node)(toNode2(container)))();
                   return {
                     machine,
                     node,
@@ -14814,7 +15776,7 @@
                   var nextSib = nextSibling(v1.value0.node)();
                   var machine$prime = step(v1.value0.machine, v);
                   var newNode = extract2(machine$prime);
-                  when4(not2(unsafeRefEq)(v1.value0.node)(newNode))(substInParent(newNode)(nextSib)(parent2))();
+                  when5(not2(unsafeRefEq)(v1.value0.node)(newNode))(substInParent(newNode)(nextSib)(parent2))();
                   return {
                     machine: machine$prime,
                     node: newNode,
@@ -14839,7 +15801,7 @@
   var runUI2 = function(component3) {
     return function(i2) {
       return function(element3) {
-        return bind16(liftEffect6(map30(toDocument)(bindFlipped7(document2)(windowImpl))))(function(document3) {
+        return bind16(liftEffect6(map33(toDocument)(bindFlipped7(document2)(windowImpl))))(function(document3) {
           return runUI(renderSpec(document3)(element3))(component3)(i2);
         });
       };

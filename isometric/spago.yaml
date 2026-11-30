@@ -1,0 +1,29 @@
+package:
+  name: hylograph-demo-isometric
+  description: "Flare lying on the floor, seen through hylograph-isometric's orthographic camera, turned a quarter at a time"
+  dependencies:
+    - aff
+    - affjax
+    - affjax-web
+    - argonaut-core
+    - console
+    - arrays
+    - effect
+    - either
+    - foldable-traversable
+    - foreign-object
+    - hylograph-isometric
+    - hylograph-layout
+    - hylograph-selection
+    - hylograph-transitions
+    - integers
+    - maybe
+    - numbers
+    - ordered-collections
+    - prelude
+    - refs
+    - tuples
+  bundle:
+    module: Isometric.Main
+    outfile: public/bundle.js
+    platform: browser
