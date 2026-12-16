@@ -33,7 +33,7 @@ workspace:
     hylograph-simulation-halogen: "0.6.1"
     hylograph-forces: "0.2.0"
     hylograph-transitions: "0.1.1"
-    hylograph-components: "0.1.2"
+    hylograph-components: "0.1.3"
     hylograph-music: "0.4.1"
     sigil-hats: "0.3.1"
     baskerville-core: "0.1.4"
