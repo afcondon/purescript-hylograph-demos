@@ -19,7 +19,7 @@ state-machine: sync-machines
 .PHONY: sync-machines
 sync-machines:
 	rm -rf state-machine/public/machines
-	cp -r ../purescript-glassbox/core/machines state-machine/public/machines
+	cp -r ../purescript-glassbox/machines state-machine/public/machines
 
 # The force kernel is built (wasm-pack, --target web) in the showcases repo;
 # the demo serves a copy, so that public/ is everything a server needs.

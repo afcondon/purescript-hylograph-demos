@@ -49,7 +49,7 @@ import Hylograph.Simulation (SimulationEvent(..), PositionMap)
 import Hylograph.ForceEngine.Halogen (toHalogenEmitter)
 import Hylograph.ForceEngine.Setup (Setup)
 import Hylograph.ForceEngine.Simulation (SimulationNode)
-import Hylograph.Simulation.Core.Tick as Tick
+import Hylograph.Transition.Tick as Tick
 
 -- =============================================================================
 -- Force Presets

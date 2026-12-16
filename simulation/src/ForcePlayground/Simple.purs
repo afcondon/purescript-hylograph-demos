@@ -59,8 +59,8 @@ import Data.Set (Set)
 import Data.Set as Set
 import Effect (Effect)
 import ForcePlayground.Model (NetworkModel, NetworkNode)
-import Hylograph.Kernel.D3.Links (swizzleLinksByIndex, filterLinksToSubset)
-import Hylograph.Simulation.Core.Tick as Tick
+import Hylograph.ForceEngine.Links (swizzleLinksByIndex, filterLinksToSubset)
+import Hylograph.Transition.Tick as Tick
 import Hylograph.HATS (elem, forEach, withBehaviors, onDrag) as HATS
 import Hylograph.HATS (Tree) as HTree
 import Hylograph.HATS.Friendly as F

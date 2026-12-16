@@ -11,12 +11,12 @@ workspace:
     # The orthographic camera (isometric views), used by the Sudoku
     # derivation city and the isometric demo.
     hylograph-isometric: "0.1.0"
-    # Glassbox is being broken out into its own library; both packages resolve
-    # to the sibling checkout until it is published.
+    # Glassbox and glassbox-draw, two repositories; both resolve to the
+    # sibling checkouts until they are published.
     glassbox:
-      path: ../purescript-glassbox/core
+      path: ../purescript-glassbox
     glassbox-draw:
-      path: ../purescript-glassbox/draw
+      path: ../purescript-glassbox-draw
     # Published releases newer than package set 80.8.0, so pinned here.
     # The 2026-11-28 releases: selection 0.7.0, simulation 2.0.2 (its transition
     # consumers moved out to hylograph-transitions), forces 0.2.0 (the
