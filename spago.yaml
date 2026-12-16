@@ -3,8 +3,7 @@ workspace:
     registry: 80.8.0
   extraPackages:
     # Not in any package set — unpublished. Built from the sibling checkout.
-    hylograph-onion:
-      path: ../purescript-hylograph-onion
+    hylograph-onion: "0.1.0"
     # Likewise unpublished: the layout-driven half of the chart library.
     hylograph-layout-components:
       path: ../purescript-hylograph-layout-components
