@@ -36,7 +36,6 @@ workspace:
     hylograph-components: "0.1.2"
     hylograph-music: "0.4.1"
     sigil-hats: "0.3.1"
-    baskerville-core:
-      path: ../../purescript-baskerville
+    baskerville-core: "0.1.4"
     baskerville-sudoku:
       path: ../../purescript-baskerville/examples/sudoku
