@@ -27,9 +27,9 @@ workspace:
     # `Data.Graph.InducedTree`, which layout needs; transitions 0.1.1 is what
     # simulation 2.x requires.
     hylograph-layout: "0.7.0"
-    hylograph-graph: "0.3.1"
-    hylograph-selection: "0.7.0"
-    hylograph-simulation: "2.0.2"
+    hylograph-graph: "0.3.2"
+    hylograph-selection: "0.8.0"
+    hylograph-simulation: "2.0.3"
     hylograph-simulation-halogen: "0.6.1"
     hylograph-forces: "0.2.0"
     hylograph-transitions: "0.1.1"
