@@ -10,7 +10,7 @@ workspace:
       path: ../purescript-hylograph-layout-components
     # The orthographic camera (isometric views), used by the Sudoku
     # derivation city and the isometric demo.
-    hylograph-isometric: "0.1.0"
+    hylograph-isometric: "0.1.1"
     # Glassbox and glassbox-draw, two repositories; both resolve to the
     # sibling checkouts until they are published.
     glassbox:
