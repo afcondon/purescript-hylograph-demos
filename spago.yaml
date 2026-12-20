@@ -5,17 +5,14 @@ workspace:
     # Not in any package set — unpublished. Built from the sibling checkout.
     hylograph-onion: "0.1.0"
     # Likewise unpublished: the layout-driven half of the chart library.
-    hylograph-layout-components:
-      path: ../purescript-hylograph-layout-components
+    hylograph-layout-components: "0.1.0"
     # The orthographic camera (isometric views), used by the Sudoku
     # derivation city and the isometric demo.
     hylograph-isometric: "0.1.1"
     # Glassbox and glassbox-draw, two repositories; both resolve to the
     # sibling checkouts until they are published.
-    glassbox:
-      path: ../purescript-glassbox
-    glassbox-draw:
-      path: ../purescript-glassbox-draw
+    glassbox: "0.1.0"
+    glassbox-draw: "0.1.0"
     # Published releases newer than package set 80.8.0, so pinned here.
     # The 2026-11-28 releases: selection 0.7.0, simulation 2.0.2 (its transition
     # consumers moved out to hylograph-transitions), forces 0.2.0 (the
@@ -25,7 +22,7 @@ workspace:
     # (`DataViz.Layout.Abacus`) the gallery draws; graph 0.3.1 has
     # `Data.Graph.InducedTree`, which layout needs; transitions 0.1.1 is what
     # simulation 2.x requires.
-    hylograph-layout: "0.7.0"
+    hylograph-layout: "0.7.1"
     hylograph-graph: "0.3.2"
     hylograph-selection: "0.8.0"
     hylograph-simulation: "2.0.3"
@@ -33,8 +30,9 @@ workspace:
     hylograph-forces: "0.2.0"
     hylograph-transitions: "0.1.1"
     hylograph-components: "0.1.3"
-    hylograph-music: "0.4.1"
-    sigil-hats: "0.3.1"
+    hylograph-music: "0.4.2"
+    sigil-hats: "0.3.2"
     baskerville-core: "0.1.4"
     baskerville-sudoku:
       path: ../../purescript-baskerville/examples/sudoku
+    sigil: "0.4.0"
