@@ -1,426 +1,667 @@
 {
- "library": "purescript-hylograph-selection",
- "modules": [
-  "Data.DependencyGraph",
-  "Hylograph.Attribute",
-  "Hylograph.Behavior",
-  "Hylograph.Behavior.Types",
-  "Hylograph.Brush",
-  "Hylograph.Brush.FFI",
-  "Hylograph.Brush.Types",
-  "Hylograph.Classify",
-  "Hylograph.Data.Graph",
-  "Hylograph.Data.Graph.Algorithms",
-  "Hylograph.Data.Node",
-  "Hylograph.Data.Tree",
-  "Hylograph.Element.Types",
-  "Hylograph.Expr.Animation",
-  "Hylograph.Expr.Attr",
-  "Hylograph.Expr.Datum",
-  "Hylograph.Expr.Expr",
-  "Hylograph.Expr.Friendly",
-  "Hylograph.Expr.Integration",
-  "Hylograph.Expr.Interpreter.CodeGen",
-  "Hylograph.Expr.Interpreter.Eval",
-  "Hylograph.Expr.Interpreter.Meta",
-  "Hylograph.Expr.Interpreter.PureSVG",
-  "Hylograph.Expr.Interpreter.SVG",
-  "Hylograph.Expr.Path",
-  "Hylograph.Expr.Path.Generators",
-  "Hylograph.Expr.Sugar",
-  "Hylograph.Expr.Units",
-  "Hylograph.Foreign.Types",
-  "Hylograph.HATS",
-  "Hylograph.HATS.Friendly",
-  "Hylograph.HATS.InterpreterTick",
-  "Hylograph.HATS.Transitions",
-  "Hylograph.Interaction.Brush",
-  "Hylograph.Interaction.Coordinated",
-  "Hylograph.Interaction.Pointer",
-  "Hylograph.Interaction.Zoom",
-  "Hylograph.Internal.Attribute",
-  "Hylograph.Internal.Behavior.FFI",
-  "Hylograph.Internal.Behavior.Types",
-  "Hylograph.Internal.Element.Operations",
-  "Hylograph.Internal.Element.Types",
-  "Hylograph.Internal.FFI",
-  "Hylograph.Internal.Transition.FFI",
-  "Hylograph.Internal.Transition.Manager",
-  "Hylograph.Internal.Transition.Scene",
-  "Hylograph.Internal.Transition.Types",
-  "Hylograph.Internal.Types",
-  "Hylograph.Interpreter.English",
-  "Hylograph.Interpreter.Mermaid",
-  "Hylograph.Interpreter.MetaHATS",
-  "Hylograph.Interpreter.SemiQuine",
-  "Hylograph.Interpreter.SemiQuine.TreeToCode",
-  "Hylograph.Interpreter.SemiQuine.Types",
-  "Hylograph.Scale",
-  "Hylograph.Scale.ColorSchemes",
-  "Hylograph.Scale.FP",
-  "Hylograph.Scale.Interpolation",
-  "Hylograph.Scale.Pure",
-  "Hylograph.Scale.Sequential",
-  "Hylograph.Shape.Arc",
-  "Hylograph.Shape.Pie",
-  "Hylograph.Shape.Polygon",
-  "Hylograph.Tooltip",
-  "Hylograph.Transform",
-  "Hylograph.Transition.Types",
-  "Hylograph.Unified",
-  "Hylograph.Unified.Attribute",
-  "Hylograph.Unified.DataDSL",
-  "Hylograph.Unified.Display",
-  "Hylograph.Unified.Sugar"
+ "directed": true,
+ "metadata": {
+  "generator": "force-downhill/extract-imports.mjs",
+  "library": "purescript-hylograph-selection"
+ },
+ "nodes": [
+  {
+   "id": "Data.DependencyGraph"
+  },
+  {
+   "id": "Hylograph.Attribute"
+  },
+  {
+   "id": "Hylograph.Behavior"
+  },
+  {
+   "id": "Hylograph.Behavior.Types"
+  },
+  {
+   "id": "Hylograph.Brush"
+  },
+  {
+   "id": "Hylograph.Brush.FFI"
+  },
+  {
+   "id": "Hylograph.Brush.Types"
+  },
+  {
+   "id": "Hylograph.Classify"
+  },
+  {
+   "id": "Hylograph.Data.Graph"
+  },
+  {
+   "id": "Hylograph.Data.Graph.Algorithms"
+  },
+  {
+   "id": "Hylograph.Data.Node"
+  },
+  {
+   "id": "Hylograph.Data.Tree"
+  },
+  {
+   "id": "Hylograph.Element.Types"
+  },
+  {
+   "id": "Hylograph.Expr.Animation"
+  },
+  {
+   "id": "Hylograph.Expr.Attr"
+  },
+  {
+   "id": "Hylograph.Expr.Datum"
+  },
+  {
+   "id": "Hylograph.Expr.Expr"
+  },
+  {
+   "id": "Hylograph.Expr.Friendly"
+  },
+  {
+   "id": "Hylograph.Expr.Integration"
+  },
+  {
+   "id": "Hylograph.Expr.Interpreter.CodeGen"
+  },
+  {
+   "id": "Hylograph.Expr.Interpreter.Eval"
+  },
+  {
+   "id": "Hylograph.Expr.Interpreter.Meta"
+  },
+  {
+   "id": "Hylograph.Expr.Interpreter.PureSVG"
+  },
+  {
+   "id": "Hylograph.Expr.Interpreter.SVG"
+  },
+  {
+   "id": "Hylograph.Expr.Path"
+  },
+  {
+   "id": "Hylograph.Expr.Path.Generators"
+  },
+  {
+   "id": "Hylograph.Expr.Sugar"
+  },
+  {
+   "id": "Hylograph.Expr.Units"
+  },
+  {
+   "id": "Hylograph.Foreign.Types"
+  },
+  {
+   "id": "Hylograph.HATS"
+  },
+  {
+   "id": "Hylograph.HATS.Friendly"
+  },
+  {
+   "id": "Hylograph.HATS.InterpreterTick"
+  },
+  {
+   "id": "Hylograph.HATS.Measure"
+  },
+  {
+   "id": "Hylograph.HATS.Transitions"
+  },
+  {
+   "id": "Hylograph.Interaction.Brush"
+  },
+  {
+   "id": "Hylograph.Interaction.Coordinated"
+  },
+  {
+   "id": "Hylograph.Interaction.Pointer"
+  },
+  {
+   "id": "Hylograph.Interaction.Zoom"
+  },
+  {
+   "id": "Hylograph.Internal.Attribute"
+  },
+  {
+   "id": "Hylograph.Internal.Behavior.FFI"
+  },
+  {
+   "id": "Hylograph.Internal.Behavior.Types"
+  },
+  {
+   "id": "Hylograph.Internal.Element.Operations"
+  },
+  {
+   "id": "Hylograph.Internal.Element.Types"
+  },
+  {
+   "id": "Hylograph.Internal.FFI"
+  },
+  {
+   "id": "Hylograph.Internal.Transition.FFI"
+  },
+  {
+   "id": "Hylograph.Internal.Transition.Manager"
+  },
+  {
+   "id": "Hylograph.Internal.Transition.Scene"
+  },
+  {
+   "id": "Hylograph.Internal.Transition.Types"
+  },
+  {
+   "id": "Hylograph.Internal.Types"
+  },
+  {
+   "id": "Hylograph.Interpreter.English"
+  },
+  {
+   "id": "Hylograph.Interpreter.Mermaid"
+  },
+  {
+   "id": "Hylograph.Interpreter.MetaHATS"
+  },
+  {
+   "id": "Hylograph.Interpreter.SemiQuine"
+  },
+  {
+   "id": "Hylograph.Interpreter.SemiQuine.TreeToCode"
+  },
+  {
+   "id": "Hylograph.Interpreter.SemiQuine.Types"
+  },
+  {
+   "id": "Hylograph.Scale"
+  },
+  {
+   "id": "Hylograph.Scale.ColorSchemes"
+  },
+  {
+   "id": "Hylograph.Scale.FP"
+  },
+  {
+   "id": "Hylograph.Scale.Interpolation"
+  },
+  {
+   "id": "Hylograph.Scale.Pure"
+  },
+  {
+   "id": "Hylograph.Scale.Sequential"
+  },
+  {
+   "id": "Hylograph.Shape.Arc"
+  },
+  {
+   "id": "Hylograph.Shape.Pie"
+  },
+  {
+   "id": "Hylograph.Shape.Polygon"
+  },
+  {
+   "id": "Hylograph.Tooltip"
+  },
+  {
+   "id": "Hylograph.Transform"
+  },
+  {
+   "id": "Hylograph.Transition.Types"
+  },
+  {
+   "id": "Hylograph.Unified"
+  },
+  {
+   "id": "Hylograph.Unified.Attribute"
+  },
+  {
+   "id": "Hylograph.Unified.DataDSL"
+  },
+  {
+   "id": "Hylograph.Unified.Display"
+  },
+  {
+   "id": "Hylograph.Unified.Sugar"
+  }
  ],
- "imports": [
+ "links": [
   {
-   "from": "Hylograph.Behavior",
-   "to": "Hylograph.Behavior.Types"
+   "source": "Hylograph.Behavior",
+   "target": "Hylograph.Behavior.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Behavior",
-   "to": "Hylograph.Internal.Behavior.FFI"
+   "source": "Hylograph.Behavior",
+   "target": "Hylograph.Internal.Behavior.FFI",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Brush",
-   "to": "Hylograph.Brush.FFI"
+   "source": "Hylograph.Brush",
+   "target": "Hylograph.Brush.FFI",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Brush",
-   "to": "Hylograph.Brush.Types"
+   "source": "Hylograph.Brush",
+   "target": "Hylograph.Brush.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Data.Graph",
-   "to": "Hylograph.Data.Node"
+   "source": "Hylograph.Data.Graph",
+   "target": "Hylograph.Data.Node",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Data.Graph.Algorithms",
-   "to": "Hylograph.Data.Graph"
+   "source": "Hylograph.Data.Graph.Algorithms",
+   "target": "Hylograph.Data.Graph",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Data.Graph.Algorithms",
-   "to": "Hylograph.Data.Node"
+   "source": "Hylograph.Data.Graph.Algorithms",
+   "target": "Hylograph.Data.Node",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Data.Tree",
-   "to": "Hylograph.Data.Node"
+   "source": "Hylograph.Data.Tree",
+   "target": "Hylograph.Data.Node",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Animation",
-   "to": "Hylograph.Attribute"
+   "source": "Hylograph.Expr.Animation",
+   "target": "Hylograph.Attribute",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Animation",
-   "to": "Hylograph.Expr.Interpreter.Eval"
+   "source": "Hylograph.Expr.Animation",
+   "target": "Hylograph.Expr.Interpreter.Eval",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Attr",
-   "to": "Hylograph.Expr.Units"
+   "source": "Hylograph.Expr.Attr",
+   "target": "Hylograph.Expr.Units",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Friendly",
-   "to": "Hylograph.Attribute"
+   "source": "Hylograph.Expr.Friendly",
+   "target": "Hylograph.Attribute",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Friendly",
-   "to": "Hylograph.Expr.Animation"
+   "source": "Hylograph.Expr.Friendly",
+   "target": "Hylograph.Expr.Animation",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Friendly",
-   "to": "Hylograph.Expr.Datum"
+   "source": "Hylograph.Expr.Friendly",
+   "target": "Hylograph.Expr.Datum",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Friendly",
-   "to": "Hylograph.Expr.Expr"
+   "source": "Hylograph.Expr.Friendly",
+   "target": "Hylograph.Expr.Expr",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Friendly",
-   "to": "Hylograph.Expr.Interpreter.Eval"
+   "source": "Hylograph.Expr.Friendly",
+   "target": "Hylograph.Expr.Interpreter.Eval",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Integration",
-   "to": "Hylograph.Attribute"
+   "source": "Hylograph.Expr.Integration",
+   "target": "Hylograph.Attribute",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Integration",
-   "to": "Hylograph.Expr.Interpreter.Eval"
+   "source": "Hylograph.Expr.Integration",
+   "target": "Hylograph.Expr.Interpreter.Eval",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.CodeGen",
-   "to": "Hylograph.Expr.Datum"
+   "source": "Hylograph.Expr.Interpreter.CodeGen",
+   "target": "Hylograph.Expr.Datum",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.CodeGen",
-   "to": "Hylograph.Expr.Expr"
+   "source": "Hylograph.Expr.Interpreter.CodeGen",
+   "target": "Hylograph.Expr.Expr",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.CodeGen",
-   "to": "Hylograph.Expr.Path"
+   "source": "Hylograph.Expr.Interpreter.CodeGen",
+   "target": "Hylograph.Expr.Path",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.CodeGen",
-   "to": "Hylograph.Expr.Units"
+   "source": "Hylograph.Expr.Interpreter.CodeGen",
+   "target": "Hylograph.Expr.Units",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Eval",
-   "to": "Hylograph.Expr.Datum"
+   "source": "Hylograph.Expr.Interpreter.Eval",
+   "target": "Hylograph.Expr.Datum",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Eval",
-   "to": "Hylograph.Expr.Expr"
+   "source": "Hylograph.Expr.Interpreter.Eval",
+   "target": "Hylograph.Expr.Expr",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Eval",
-   "to": "Hylograph.Expr.Path"
+   "source": "Hylograph.Expr.Interpreter.Eval",
+   "target": "Hylograph.Expr.Path",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Eval",
-   "to": "Hylograph.Expr.Path.Generators"
+   "source": "Hylograph.Expr.Interpreter.Eval",
+   "target": "Hylograph.Expr.Path.Generators",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Eval",
-   "to": "Hylograph.Expr.Units"
+   "source": "Hylograph.Expr.Interpreter.Eval",
+   "target": "Hylograph.Expr.Units",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Eval",
-   "to": "Hylograph.Unified.DataDSL"
+   "source": "Hylograph.Expr.Interpreter.Eval",
+   "target": "Hylograph.Unified.DataDSL",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Meta",
-   "to": "Hylograph.Attribute"
+   "source": "Hylograph.Expr.Interpreter.Meta",
+   "target": "Hylograph.Attribute",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Meta",
-   "to": "Hylograph.Expr.Datum"
+   "source": "Hylograph.Expr.Interpreter.Meta",
+   "target": "Hylograph.Expr.Datum",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Meta",
-   "to": "Hylograph.Expr.Expr"
+   "source": "Hylograph.Expr.Interpreter.Meta",
+   "target": "Hylograph.Expr.Expr",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.Meta",
-   "to": "Hylograph.Expr.Interpreter.Eval"
+   "source": "Hylograph.Expr.Interpreter.Meta",
+   "target": "Hylograph.Expr.Interpreter.Eval",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.SVG",
-   "to": "Hylograph.Expr.Datum"
+   "source": "Hylograph.Expr.Interpreter.SVG",
+   "target": "Hylograph.Expr.Datum",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.SVG",
-   "to": "Hylograph.Expr.Expr"
+   "source": "Hylograph.Expr.Interpreter.SVG",
+   "target": "Hylograph.Expr.Expr",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.SVG",
-   "to": "Hylograph.Expr.Path"
+   "source": "Hylograph.Expr.Interpreter.SVG",
+   "target": "Hylograph.Expr.Path",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.SVG",
-   "to": "Hylograph.Expr.Path.Generators"
+   "source": "Hylograph.Expr.Interpreter.SVG",
+   "target": "Hylograph.Expr.Path.Generators",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Interpreter.SVG",
-   "to": "Hylograph.Expr.Units"
+   "source": "Hylograph.Expr.Interpreter.SVG",
+   "target": "Hylograph.Expr.Units",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Sugar",
-   "to": "Hylograph.Expr.Expr"
+   "source": "Hylograph.Expr.Sugar",
+   "target": "Hylograph.Expr.Expr",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Expr.Sugar",
-   "to": "Hylograph.Expr.Units"
+   "source": "Hylograph.Expr.Sugar",
+   "target": "Hylograph.Expr.Units",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS",
-   "to": "Hylograph.Behavior.Types"
+   "source": "Hylograph.HATS",
+   "target": "Hylograph.Behavior.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS",
-   "to": "Hylograph.Element.Types"
+   "source": "Hylograph.HATS",
+   "target": "Hylograph.Element.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS",
-   "to": "Hylograph.Interaction.Coordinated"
+   "source": "Hylograph.HATS",
+   "target": "Hylograph.Interaction.Coordinated",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS",
-   "to": "Hylograph.Transition.Types"
+   "source": "Hylograph.HATS",
+   "target": "Hylograph.Transition.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS.Friendly",
-   "to": "Hylograph.HATS"
+   "source": "Hylograph.HATS.Friendly",
+   "target": "Hylograph.HATS",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS.InterpreterTick",
-   "to": "Hylograph.Behavior.Types"
+   "source": "Hylograph.HATS.InterpreterTick",
+   "target": "Hylograph.Behavior.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS.InterpreterTick",
-   "to": "Hylograph.Element.Types"
+   "source": "Hylograph.HATS.InterpreterTick",
+   "target": "Hylograph.Element.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS.InterpreterTick",
-   "to": "Hylograph.HATS"
+   "source": "Hylograph.HATS.InterpreterTick",
+   "target": "Hylograph.HATS",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS.InterpreterTick",
-   "to": "Hylograph.HATS.Transitions"
+   "source": "Hylograph.HATS.InterpreterTick",
+   "target": "Hylograph.HATS.Measure",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS.InterpreterTick",
-   "to": "Hylograph.Interaction.Coordinated"
+   "source": "Hylograph.HATS.InterpreterTick",
+   "target": "Hylograph.HATS.Transitions",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS.InterpreterTick",
-   "to": "Hylograph.Internal.Element.Operations"
+   "source": "Hylograph.HATS.InterpreterTick",
+   "target": "Hylograph.Interaction.Coordinated",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.HATS.Transitions",
-   "to": "Hylograph.Transition.Types"
+   "source": "Hylograph.HATS.InterpreterTick",
+   "target": "Hylograph.Internal.Element.Operations",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interaction.Brush",
-   "to": "Hylograph.Interaction.Coordinated"
+   "source": "Hylograph.HATS.Transitions",
+   "target": "Hylograph.Transition.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Attribute",
-   "to": "Hylograph.Attribute"
+   "source": "Hylograph.Interaction.Brush",
+   "target": "Hylograph.Interaction.Coordinated",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Behavior.FFI",
-   "to": "Hylograph.Behavior.Types"
+   "source": "Hylograph.Internal.Attribute",
+   "target": "Hylograph.Attribute",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Behavior.FFI",
-   "to": "Hylograph.Foreign.Types"
+   "source": "Hylograph.Internal.Behavior.FFI",
+   "target": "Hylograph.Behavior.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Behavior.Types",
-   "to": "Hylograph.Behavior.Types"
+   "source": "Hylograph.Internal.Behavior.FFI",
+   "target": "Hylograph.Foreign.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Element.Operations",
-   "to": "Hylograph.Element.Types"
+   "source": "Hylograph.Internal.Behavior.Types",
+   "target": "Hylograph.Behavior.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Element.Types",
-   "to": "Hylograph.Element.Types"
+   "source": "Hylograph.Internal.Element.Operations",
+   "target": "Hylograph.Element.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.FFI",
-   "to": "Hylograph.Foreign.Types"
+   "source": "Hylograph.Internal.Element.Types",
+   "target": "Hylograph.Element.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Transition.FFI",
-   "to": "Hylograph.Transition.Types"
+   "source": "Hylograph.Internal.FFI",
+   "target": "Hylograph.Foreign.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Transition.Manager",
-   "to": "Hylograph.Attribute"
+   "source": "Hylograph.Internal.Transition.FFI",
+   "target": "Hylograph.Transition.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Transition.Types",
-   "to": "Hylograph.Transition.Types"
+   "source": "Hylograph.Internal.Transition.Manager",
+   "target": "Hylograph.Attribute",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Internal.Types",
-   "to": "Hylograph.Foreign.Types"
+   "source": "Hylograph.Internal.Transition.Types",
+   "target": "Hylograph.Transition.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.English",
-   "to": "Hylograph.Element.Types"
+   "source": "Hylograph.Internal.Types",
+   "target": "Hylograph.Foreign.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.English",
-   "to": "Hylograph.HATS"
+   "source": "Hylograph.Interpreter.English",
+   "target": "Hylograph.Element.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.Mermaid",
-   "to": "Hylograph.Element.Types"
+   "source": "Hylograph.Interpreter.English",
+   "target": "Hylograph.HATS",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.Mermaid",
-   "to": "Hylograph.HATS"
+   "source": "Hylograph.Interpreter.Mermaid",
+   "target": "Hylograph.Element.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.MetaHATS",
-   "to": "Hylograph.Element.Types"
+   "source": "Hylograph.Interpreter.Mermaid",
+   "target": "Hylograph.HATS",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.MetaHATS",
-   "to": "Hylograph.HATS"
+   "source": "Hylograph.Interpreter.MetaHATS",
+   "target": "Hylograph.Element.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.MetaHATS",
-   "to": "Hylograph.HATS.Friendly"
+   "source": "Hylograph.Interpreter.MetaHATS",
+   "target": "Hylograph.HATS",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.SemiQuine",
-   "to": "Hylograph.Interpreter.SemiQuine.Types"
+   "source": "Hylograph.Interpreter.MetaHATS",
+   "target": "Hylograph.HATS.Friendly",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.SemiQuine.TreeToCode",
-   "to": "Hylograph.Element.Types"
+   "source": "Hylograph.Interpreter.SemiQuine",
+   "target": "Hylograph.Interpreter.SemiQuine.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Interpreter.SemiQuine.TreeToCode",
-   "to": "Hylograph.HATS"
+   "source": "Hylograph.Interpreter.SemiQuine.TreeToCode",
+   "target": "Hylograph.Element.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Scale",
-   "to": "Hylograph.Scale.ColorSchemes"
+   "source": "Hylograph.Interpreter.SemiQuine.TreeToCode",
+   "target": "Hylograph.HATS",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Scale",
-   "to": "Hylograph.Scale.Interpolation"
+   "source": "Hylograph.Scale",
+   "target": "Hylograph.Scale.ColorSchemes",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Scale",
-   "to": "Hylograph.Scale.Pure"
+   "source": "Hylograph.Scale",
+   "target": "Hylograph.Scale.Interpolation",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Scale",
-   "to": "Hylograph.Scale.Sequential"
+   "source": "Hylograph.Scale",
+   "target": "Hylograph.Scale.Pure",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Scale.FP",
-   "to": "Hylograph.Scale.Pure"
+   "source": "Hylograph.Scale",
+   "target": "Hylograph.Scale.Sequential",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Tooltip",
-   "to": "Hylograph.Behavior.Types"
+   "source": "Hylograph.Scale.FP",
+   "target": "Hylograph.Scale.Pure",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Unified",
-   "to": "Hylograph.Unified.Attribute"
+   "source": "Hylograph.Tooltip",
+   "target": "Hylograph.Behavior.Types",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Unified",
-   "to": "Hylograph.Unified.DataDSL"
+   "source": "Hylograph.Unified",
+   "target": "Hylograph.Unified.Attribute",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Unified",
-   "to": "Hylograph.Unified.Display"
+   "source": "Hylograph.Unified",
+   "target": "Hylograph.Unified.DataDSL",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Unified",
-   "to": "Hylograph.Unified.Sugar"
+   "source": "Hylograph.Unified",
+   "target": "Hylograph.Unified.Display",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Unified.Attribute",
-   "to": "Hylograph.Attribute"
+   "source": "Hylograph.Unified",
+   "target": "Hylograph.Unified.Sugar",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Unified.Attribute",
-   "to": "Hylograph.Unified.Display"
+   "source": "Hylograph.Unified.Attribute",
+   "target": "Hylograph.Attribute",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Unified.DataDSL",
-   "to": "Hylograph.Expr.Expr"
+   "source": "Hylograph.Unified.Attribute",
+   "target": "Hylograph.Unified.Display",
+   "relation": "imports"
   },
   {
-   "from": "Hylograph.Unified.Sugar",
-   "to": "Hylograph.Unified.DataDSL"
+   "source": "Hylograph.Unified.DataDSL",
+   "target": "Hylograph.Expr.Expr",
+   "relation": "imports"
+  },
+  {
+   "source": "Hylograph.Unified.Sugar",
+   "target": "Hylograph.Unified.DataDSL",
+   "relation": "imports"
   }
  ]
 }

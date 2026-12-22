@@ -1,0 +1,26 @@
+package:
+  name: hylograph-demo-graph-json
+  description: "Five graph files through hylograph-graph-json: each drawn by the force simulation, beside its Diagnostics report"
+  dependencies:
+    - aff
+    - affjax
+    - affjax-web
+    - arrays
+    - codec-argonaut
+    - console
+    - effect
+    - either
+    - foldable-traversable
+    - hylograph-graph-json
+    - hylograph-layout
+    - hylograph-selection
+    - hylograph-simulation
+    - integers
+    - maybe
+    - numbers
+    - prelude
+    - strings
+  bundle:
+    module: GraphJson.Main
+    outfile: public/bundle.js
+    platform: browser

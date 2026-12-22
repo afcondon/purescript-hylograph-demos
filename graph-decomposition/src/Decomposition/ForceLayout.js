@@ -1,17 +1,9 @@
-// Simple force-directed layout (Fruchterman-Reingold style)
-// No dependencies — just fetch + iterate
+// Simple force-directed layout (Fruchterman-Reingold style), grouped by
+// each node's `group`. Reading the file is PureScript's (ForceLayout.purs,
+// through hylograph-graph-json); this only places the nodes it is given.
 
-export const loadMiserablesImpl = (onError) => (onSuccess) => () => {
-  fetch("./data/miserables.json")
-    .then(r => r.json())
-    .then(data => {
-      const result = forceLayout(data, 900, 320);
-      onSuccess(result)();
-    })
-    .catch(e => {
-      onError(e.message)();
-    });
-};
+export const layoutImpl = (data) => (width) => (height) => () =>
+  forceLayout(data, width, height);
 
 function forceLayout(data, width, height) {
   const nodes = data.nodes.map(n => ({
@@ -26,9 +18,9 @@ function forceLayout(data, width, height) {
   const nodeMap = {};
   nodes.forEach(n => { nodeMap[n.id] = n; });
 
-  const links = data.links
-    .filter(l => nodeMap[l.source] && nodeMap[l.target])
-    .map(l => ({ source: l.source, target: l.target }));
+  // Every link resolves: the PureScript side refuses a graph with
+  // dangling links before it gets here.
+  const links = data.links;
 
   // Group centers — spread groups in a circle
   const groups = [...new Set(nodes.map(n => n.group))].sort((a, b) => a - b);
@@ -114,9 +106,5 @@ function forceLayout(data, width, height) {
     });
   }
 
-  // Return as arrays for PureScript
-  return {
-    nodes: nodes.map(n => ({ id: n.id, x: n.x, y: n.y })),
-    edges: links.map(l => ({ source: l.source, target: l.target }))
-  };
+  return nodes.map(n => ({ id: n.id, x: n.x, y: n.y }));
 }

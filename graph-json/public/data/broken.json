@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    { "id": "parser", "label": "Parser" },
+    { "id": "lexer", "label": "Lexer" },
+    { "id": "parser", "label": "Parser (again)" },
+    { "id": "printer", "label": "Printer" },
+    { "id": "ast", "label": "AST" },
+    { "id": "unused", "label": "Unused" }
+  ],
+  "links": [
+    { "source": "parser", "target": "lexer", "weight": 2.0 },
+    { "source": "parser", "target": "ast", "wieght": 3.0 },
+    { "source": "printer", "target": "ast", "attributes": { "weight": 4.0 } },
+    { "source": "printer", "target": "formatter" },
+    { "source": "ast", "target": "ast" }
+  ]
+}

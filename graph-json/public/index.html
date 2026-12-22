@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graph JSON — Hylograph</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Hylograph · graph-json</p>
+      <h1>One shape for a graph coming in, and a report on every file that tries</h1>
+      <p class="lede">Five files read through <code>hylograph-graph-json</code>: parsed, decoded and checked in one call,
+        <code>Diagnostics.diagnose</code>, whose report carries the decoded graph, and adapted for the force simulation with <code>toSimIn</code>.
+        The format is tolerant, so what it absorbed is reported rather than hidden; the report fails a file only for a
+        duplicated id or a link to a node that was never declared.</p>
+    </header>
+    <div id="panels"></div>
+    <p class="note">Line width follows a link's <code>weight</code>. Colour follows a node's <code>group</code>, where it has
+      one. Red marks a duplicated id or a self loop; a hollow node has no links. Dangling links resolve to no node, so they
+      are listed, not drawn. Hover a node for its id.</p>
+  </main>
+  <script type="module" src="bundle.js"></script>
+</body>
+</html>

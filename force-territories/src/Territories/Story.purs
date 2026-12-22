@@ -13,12 +13,10 @@ import Prelude
 import Affjax.ResponseFormat as ResponseFormat
 import Affjax.Web as Affjax
 import Data.Argonaut.Core (Json)
-import Data.Argonaut.Core as Json
-import Data.Either (Either(..), note)
-import Data.Maybe (Maybe)
-import Data.Traversable (traverse)
+import Data.Bifunctor (lmap)
+import Data.Either (Either(..))
 import Effect.Aff (Aff)
-import Foreign.Object as Object
+import Hylograph.Graph.JSON.Diagnostics (decodeGraphChecked, printCheckFailure)
 
 newtype Character = Character String
 
@@ -37,16 +35,20 @@ type Story =
 load :: String -> Aff (Either String Story)
 load url = Affjax.get ResponseFormat.json url <#> case _ of
   Left problem -> Left (Affjax.printError problem)
-  Right response -> note ("not a graph: " <> url) (decode response.body)
+  Right response -> lmap (\problem -> url <> ": " <> problem) (decode response.body)
 
-decode :: Json -> Maybe Story
+-- | Read the graph through `hylograph-graph-json`, the ecosystem's one
+-- | contract for graphs coming in. The file is the plain d3 shape; its
+-- | `group` is kept in each node's `attributes` and its `value` arrives
+-- | as the link's `weight`, and this story needs neither.
+-- |
+-- | A meeting naming a character the file never declares, or a character
+-- | declared twice, is refused rather than quietly dropped: either would
+-- | put a meeting in the wrong place or in no place.
+decode :: Json -> Either String Story
 decode json = do
-  object <- Json.toObject json
-  characters <- Object.lookup "nodes" object >>= Json.toArray >>= traverse \node ->
-    Character <$> (Json.toObject node >>= Object.lookup "id" >>= Json.toString)
-  meetings <- Object.lookup "links" object >>= Json.toArray >>= traverse \link -> do
-    ends <- Json.toObject link
-    source <- Object.lookup "source" ends >>= Json.toString
-    target <- Object.lookup "target" ends >>= Json.toString
-    pure { source: Character source, target: Character target }
-  pure { characters, meetings }
+  graph <- lmap printCheckFailure (decodeGraphChecked json)
+  pure
+    { characters: graph.nodes <#> \node -> Character node.id
+    , meetings: graph.links <#> \link -> { source: Character link.source, target: Character link.target }
+    }

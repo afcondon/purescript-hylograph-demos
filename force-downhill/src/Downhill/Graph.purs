@@ -1,7 +1,7 @@
--- | The graph: which module of `hylograph-selection` imports which (the 61 of
--- | its 71 modules that import or are imported by another, and the 87 imports
--- | between them), read from the PureScript
--- | compiler's output by `extract-imports.mjs` into `data/imports.json`.
+-- | The graph: which module of `hylograph-selection` imports which (the
+-- | modules that import or are imported by another, and the imports between
+-- | them), read from the PureScript compiler's output by
+-- | `extract-imports.mjs` into `data/imports.json`.
 -- |
 -- | (The workspace Makefile was the first choice. The `baskerville-make`
 -- | demo's parser reads it without trouble, and finds one dependency in it:
@@ -22,15 +22,19 @@ import Prelude
 import Affjax.ResponseFormat as ResponseFormat
 import Affjax.Web as Affjax
 import Data.Argonaut.Core (Json)
-import Data.Argonaut.Core as Json
 import Data.Array as Array
+import Data.Bifunctor (lmap)
+import Data.Codec.Argonaut as CA
 import Data.Either (Either(..), note)
-import Data.Maybe (Maybe, fromMaybe)
+import Data.Graph.Types (NodeId(..))
+import Data.Maybe (fromMaybe)
 import Data.String (Pattern(..))
 import Data.String as String
-import Data.Traversable (traverse)
 import Effect.Aff (Aff)
-import Foreign.Object as Object
+import Hylograph.Graph.JSON (metadataValue)
+import Hylograph.Graph.JSON.Adapters (isolatedNodes)
+import Hylograph.Graph.JSON.Diagnostics (decodeGraphChecked, printCheckFailure)
+import Hylograph.Graph.JSON.Sim (resolveLinks)
 
 type Module =
   { name :: String -- in full: Hylograph.HATS.InterpreterTick
@@ -48,22 +52,30 @@ type Graph =
 load :: String -> Aff (Either String Graph)
 load url = Affjax.get ResponseFormat.json url <#> case _ of
   Left problem -> Left (Affjax.printError problem)
-  Right response -> note ("not an import graph: " <> url) (decode response.body)
+  Right response -> lmap (\problem -> url <> ": " <> problem) (decode response.body)
 
-decode :: Json -> Maybe Graph
+-- | The file is in `hylograph-graph-json`'s shape, which `extract-imports.mjs`
+-- | writes, and is read checked: an import naming a module the file never
+-- | declares, or a module declared twice, refuses the graph rather than
+-- | being quietly dropped.
+-- |
+-- | The imports are resolved against the modules that have one, not against
+-- | every module the file declares, because `modules` (whose places the
+-- | imports are given by) leaves the lonely ones out. No import can fail to
+-- | resolve there: the check has already refused a dangling one, and a
+-- | lonely module is by definition one no import names. So nothing is
+-- | dropped, and there is no second check to make.
+decode :: Json -> Either String Graph
 decode json = do
-  object <- Json.toObject json
-  library <- Object.lookup "library" object >>= Json.toString
-  everyName <- Object.lookup "modules" object >>= Json.toArray >>= traverse Json.toString
-  pairs <- Object.lookup "imports" object >>= Json.toArray >>= traverse \entry -> do
-    ends <- Json.toObject entry
-    from <- Object.lookup "from" ends >>= Json.toString
-    to <- Object.lookup "to" ends >>= Json.toString
-    pure { from, to }
+  graph <- lmap printCheckFailure (decodeGraphChecked json)
+  library <- lmap ("the metadata's library: " <> _) (metadataValue CA.string "library" graph)
+    >>= note "no library named in the metadata"
   let
     -- Only the modules that import or are imported by another of the
     -- library's: the rest are not in the graph.
-    names = Array.filter (\name -> Array.any (\pair -> pair.from == name || pair.to == name) pairs) everyName
+    lonely = isolatedNodes graph
+    names = Array.filter (\name -> not (Array.elem name lonely)) (_.id <$> graph.nodes)
+    resolved = resolveLinks (NodeId <$> names) graph.links
     words name = String.split (Pattern ".") name
     familyOf name = fromMaybe "" (Array.index (words name) 1)
     families = Array.nub (familyOf <$> names)
@@ -72,5 +84,8 @@ decode json = do
       , short: String.joinWith "." (Array.drop 1 (words name))
       , family: fromMaybe 0 (Array.elemIndex (familyOf name) families)
       }
-  imports <- traverse (\pair -> { source: _, target: _ } <$> Array.elemIndex pair.from names <*> Array.elemIndex pair.to names) pairs
-  pure { library, modules, imports }
+  pure
+    { library
+    , modules
+    , imports: resolved.links <#> \link -> { source: link.source, target: link.target }
+    }

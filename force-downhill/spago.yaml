@@ -7,11 +7,13 @@ package:
     - affjax-web
     - argonaut-core
     - arrays
+    - bifunctors
+    - codec-argonaut
     - console
     - effect
     - either
-    - foldable-traversable
-    - foreign-object
+    - hylograph-graph
+    - hylograph-graph-json
     - hylograph-selection
     - hylograph-simulation
     - hylograph-transitions

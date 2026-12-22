@@ -21,6 +21,7 @@ Interactive demos for the [Hylograph](https://hylograph.net) visualization ecosy
 | [baskerville-make](baskerville-make/) | baskerville × hylograph | `make`, deconstructed — a real Makefile as a Sankey |
 | [baskerville-sudoku](baskerville-sudoku/) | baskerville × hylograph | Explainable Sudoku (its derivation city is drawn with hylograph-isometric) |
 | [isometric](isometric/) | hylograph-isometric | Flare as a tree lying on the floor: discs sized by value, spikes for each node's share of its parent, and a camera turned a quarter at a time (`node isometric/check.mjs` checks it headless) |
+| [graph-json](graph-json/) | hylograph-graph-json | Five graph files read through the canonical JSON contract — canonical, JGF-wrapped with `edges`, plain D3 with `group`, broken on purpose, and one that does not decode — each drawn by the force simulation beside its `Diagnostics` report |
 
 ## Prerequisites
 

@@ -1,0 +1,49 @@
+/* Paper, ink, hairlines; one red. The same palette as the isometric demo. */
+:root {
+  --paper: #EFF1EE; --plate: #FBFCFA;
+  --ink: #14181A; --ink-2: #4E555A; --ink-3: #838C91;
+  --rule: #C0C7C3; --hairline: #DFE3DF; --red: #C8372D; --green: #2F6B4F;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 400 16px/1.4 var(--sans); -webkit-font-smoothing: antialiased; }
+main { max-width: 1180px; margin: 0 auto; padding: 40px 40px 48px; }
+code { font: 400 .9em var(--mono); }
+
+.eyebrow { margin: 0 0 10px; font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+h1 { margin: 0; font: 600 34px/1.1 var(--sans); letter-spacing: -.012em; max-width: 24em; }
+.lede { margin: 12px 0 0; max-width: 50em; color: var(--ink-2); }
+.note { margin: 20px 0 0; font: 400 13px/1.45 var(--sans); color: var(--ink-3); max-width: 60em; }
+
+.panel { margin-top: 28px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.caption { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: baseline; }
+.caption .title { font: 600 20px var(--sans); }
+.caption .file { font: 500 12px var(--mono); letter-spacing: .06em; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule); justify-self: start; }
+.caption .file:hover { color: var(--ink); border-color: var(--ink); }
+.caption .about { grid-column: 1 / -1; margin: 6px 0 0; max-width: 60em; color: var(--ink-2); font-size: 14px; }
+
+.figure { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+.drawing, .nothing { display: block; width: 100%; height: auto; background: var(--plate); border: 1px solid var(--hairline); }
+.nothing { aspect-ratio: 560 / 400; display: flex; align-items: center; justify-content: center; color: var(--ink-3); font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.drawing line { stroke: var(--ink-3); stroke-opacity: .6; }
+.drawing circle { stroke-width: 1.4; }
+.drawing g[id$="-loops"] circle { fill: none; stroke: var(--red); stroke-width: 1.4; }
+.drawing text { font: 500 10px var(--mono); letter-spacing: .04em; fill: var(--ink); text-anchor: middle;
+  paint-order: stroke; stroke: var(--plate); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+
+.report { font-size: 13px; }
+.verdict { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.verdict.passes { color: var(--green); }
+.verdict.fails { color: var(--red); }
+.subhead { margin-top: 14px; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.report dl { margin: 6px 0 0; display: grid; grid-template-columns: 12em 1fr; row-gap: 3px; column-gap: 12px; }
+.report dt { color: var(--ink-2); }
+.report dd { margin: 0; font: 400 12.5px/1.5 var(--mono); overflow-wrap: anywhere; }
+.report dd.none { color: var(--ink-3); }
+.report dl.problems dd.flagged { color: var(--red); }
+.report pre.error { margin: 10px 0 0; padding: 10px 12px; background: var(--plate); border: 1px solid var(--hairline);
+  font: 400 12px/1.5 var(--mono); white-space: pre-wrap; color: var(--ink); }
+
+@media (max-width: 860px) { .figure { grid-template-columns: 1fr; } }
