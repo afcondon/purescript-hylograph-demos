@@ -225,7 +225,7 @@
           return pure12(unit);
         }
         ;
-        throw new Error("Failed pattern match at Control.Applicative (line 63, column 1 - line 63, column 63): " + [v.constructor.name, v1.constructor.name]);
+        throw new Error("Failed pattern match at Control.Applicative (line 62, column 1 - line 62, column 63): " + [v.constructor.name, v1.constructor.name]);
       };
     };
   };
@@ -687,7 +687,7 @@
           return v1(v2.value0);
         }
         ;
-        throw new Error("Failed pattern match at Data.Maybe (line 237, column 1 - line 237, column 51): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
+        throw new Error("Failed pattern match at Data.Maybe (line 238, column 1 - line 238, column 51): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
       };
     };
   };
@@ -713,7 +713,7 @@
         return v.value0;
       }
       ;
-      throw new Error("Failed pattern match at Data.Maybe (line 288, column 1 - line 288, column 46): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Data.Maybe (line 289, column 1 - line 289, column 46): " + [v.constructor.name]);
     };
   };
   var eqMaybe = function(dictEq) {
@@ -745,7 +745,7 @@
           return Nothing.value;
         }
         ;
-        throw new Error("Failed pattern match at Data.Maybe (line 67, column 1 - line 69, column 30): " + [v.constructor.name, v1.constructor.name]);
+        throw new Error("Failed pattern match at Data.Maybe (line 66, column 1 - line 68, column 28): " + [v.constructor.name, v1.constructor.name]);
       };
     },
     Functor0: function() {
@@ -763,7 +763,7 @@
           return Nothing.value;
         }
         ;
-        throw new Error("Failed pattern match at Data.Maybe (line 125, column 1 - line 127, column 28): " + [v.constructor.name, v1.constructor.name]);
+        throw new Error("Failed pattern match at Data.Maybe (line 124, column 1 - line 126, column 27): " + [v.constructor.name, v1.constructor.name]);
       };
     },
     Apply0: function() {
@@ -1171,7 +1171,7 @@
     return dict.foldl;
   };
   var intercalate = function(dictFoldable) {
-    var foldl22 = foldl(dictFoldable);
+    var foldl32 = foldl(dictFoldable);
     return function(dictMonoid) {
       var append3 = append(dictMonoid.Semigroup0());
       var mempty2 = mempty(dictMonoid);
@@ -1192,7 +1192,7 @@
               };
             };
           };
-          return foldl22(go)({
+          return foldl32(go)({
             init: true,
             acc: mempty2
           })(xs).acc;
@@ -1212,7 +1212,7 @@
             return v(v2.value0)(v1);
           }
           ;
-          throw new Error("Failed pattern match at Data.Foldable (line 138, column 1 - line 144, column 27): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
+          throw new Error("Failed pattern match at Data.Foldable (line 193, column 1 - line 199, column 27): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
         };
       };
     },
@@ -1227,7 +1227,7 @@
             return v(v1)(v2.value0);
           }
           ;
-          throw new Error("Failed pattern match at Data.Foldable (line 138, column 1 - line 144, column 27): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
+          throw new Error("Failed pattern match at Data.Foldable (line 193, column 1 - line 199, column 27): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
         };
       };
     },
@@ -1243,18 +1243,18 @@
             return v(v1.value0);
           }
           ;
-          throw new Error("Failed pattern match at Data.Foldable (line 138, column 1 - line 144, column 27): " + [v.constructor.name, v1.constructor.name]);
+          throw new Error("Failed pattern match at Data.Foldable (line 193, column 1 - line 199, column 27): " + [v.constructor.name, v1.constructor.name]);
         };
       };
     }
   };
   var foldMapDefaultR = function(dictFoldable) {
-    var foldr2 = foldr(dictFoldable);
+    var foldr3 = foldr(dictFoldable);
     return function(dictMonoid) {
       var append3 = append(dictMonoid.Semigroup0());
       var mempty2 = mempty(dictMonoid);
       return function(f) {
-        return foldr2(function(x) {
+        return foldr3(function(x) {
           return function(acc) {
             return append3(f(x))(acc);
           };
@@ -1279,7 +1279,7 @@
     };
   };
   var find = function(dictFoldable) {
-    var foldl22 = foldl(dictFoldable);
+    var foldl32 = foldl(dictFoldable);
     return function(p) {
       var go = function(v) {
         return function(v1) {
@@ -1290,7 +1290,7 @@
           return v;
         };
       };
-      return foldl22(go)(Nothing.value);
+      return foldl32(go)(Nothing.value);
     };
   };
 
@@ -1443,7 +1443,7 @@
         return -1 | 0;
       }
       ;
-      throw new Error("Failed pattern match at Data.Array (line 897, column 38 - line 900, column 11): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Data.Array (line 895, column 38 - line 898, column 11): " + [v.constructor.name]);
     });
   };
   var sortWith = function(dictOrd) {
@@ -1495,11 +1495,11 @@
           foreach(indexedAndSorted)(function(v1) {
             return function __do4() {
               var lst = map22(/* @__PURE__ */ (function() {
-                var $183 = function($185) {
-                  return fromJust4(last($185));
+                var $178 = function($180) {
+                  return fromJust4(last($180));
                 };
-                return function($184) {
-                  return snd($183($184));
+                return function($179) {
+                  return snd($178($179));
                 };
               })())(unsafeFreeze(result))();
               return when2(notEq2(comp(lst)(v1.value1))(EQ.value))($$void2(push(v1)(result)))();
@@ -1509,7 +1509,7 @@
         })()));
       }
       ;
-      throw new Error("Failed pattern match at Data.Array (line 1115, column 17 - line 1123, column 28): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Data.Array (line 1113, column 17 - line 1121, column 28): " + [v.constructor.name]);
     };
   };
   var nub = function(dictOrd) {
@@ -2051,28 +2051,28 @@
     foldr: function(f) {
       return function(b) {
         var rev = (function() {
-          var go = function($copy_v) {
-            return function($copy_v1) {
-              var $tco_var_v = $copy_v;
+          var go = function($copy_acc) {
+            return function($copy_list) {
+              var $tco_var_acc = $copy_acc;
               var $tco_done = false;
               var $tco_result;
-              function $tco_loop(v, v1) {
-                if (v1 instanceof Nil) {
+              function $tco_loop(acc, list) {
+                if (list instanceof Nil) {
                   $tco_done = true;
-                  return v;
+                  return acc;
                 }
                 ;
-                if (v1 instanceof Cons) {
-                  $tco_var_v = new Cons(v1.value0, v);
-                  $copy_v1 = v1.value1;
+                if (list instanceof Cons) {
+                  $tco_var_acc = new Cons(list.value0, acc);
+                  $copy_list = list.value1;
                   return;
                 }
                 ;
-                throw new Error("Failed pattern match at Data.List.Types (line 107, column 7 - line 107, column 23): " + [v.constructor.name, v1.constructor.name]);
+                throw new Error("Failed pattern match at Data.List.Types (line 113, column 21 - line 115, column 34): " + [list.constructor.name]);
               }
               ;
               while (!$tco_done) {
-                $tco_result = $tco_loop($tco_var_v, $copy_v1);
+                $tco_result = $tco_loop($tco_var_acc, $copy_list);
               }
               ;
               return $tco_result;
@@ -2080,9 +2080,9 @@
           };
           return go(Nil.value);
         })();
-        var $284 = foldl(foldableList)(flip(f))(b);
-        return function($285) {
-          return $284(rev($285));
+        var $259 = foldl(foldableList)(flip(f))(b);
+        return function($260) {
+          return $259(rev($260));
         };
       };
     },
@@ -2104,7 +2104,7 @@
               return;
             }
             ;
-            throw new Error("Failed pattern match at Data.List.Types (line 111, column 12 - line 113, column 30): " + [v.constructor.name]);
+            throw new Error("Failed pattern match at Data.List.Types (line 118, column 12 - line 120, column 30): " + [v.constructor.name]);
           }
           ;
           while (!$tco_done1) {
@@ -2121,9 +2121,9 @@
       var mempty2 = mempty(dictMonoid);
       return function(f) {
         return foldl(foldableList)(function(acc) {
-          var $286 = append22(acc);
-          return function($287) {
-            return $286(f($287));
+          var $261 = append22(acc);
+          return function($262) {
+            return $261(f($262));
           };
         })(mempty2);
       };
@@ -2201,7 +2201,7 @@
         return new Node(1 + r.value0 | 0, 1 + r.value1 | 0, k, v, l, r);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 702, column 5 - line 706, column 39): " + [r.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 707, column 5 - line 711, column 39): " + [r.constructor.name]);
     }
     ;
     if (l instanceof Node) {
@@ -2220,17 +2220,17 @@
         })() | 0, (1 + l.value1 | 0) + r.value1 | 0, k, v, l, r);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 708, column 5 - line 712, column 68): " + [r.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 713, column 5 - line 717, column 68): " + [r.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Data.Map.Internal (line 700, column 32 - line 712, column 68): " + [l.constructor.name]);
+    throw new Error("Failed pattern match at Data.Map.Internal (line 705, column 32 - line 717, column 68): " + [l.constructor.name]);
   };
   var singleton4 = function(k) {
     return function(v) {
       return new Node(1, 1, k, v, Leaf.value, Leaf.value);
     };
   };
-  var unsafeBalancedNode = /* @__PURE__ */ (function() {
+  var $lazy_unsafeBalancedNode = /* @__PURE__ */ $runtime_lazy3("unsafeBalancedNode", "Data.Map.Internal", function() {
     var height = function(v) {
       if (v instanceof Leaf) {
         return 0;
@@ -2240,7 +2240,7 @@
         return v.value0;
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 757, column 12 - line 759, column 26): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 773, column 12 - line 775, column 26): " + [v.constructor.name]);
     };
     var rotateLeft = function(k, v, l, rk, rv, rl, rr) {
       if (rl instanceof Node && rl.value0 > height(rr)) {
@@ -2256,7 +2256,7 @@
       ;
       return unsafeNode(lk, lv, ll, unsafeNode(k, v, lr, r));
     };
-    return function(k, v, l, r) {
+    var balance = function(k, v, l, r) {
       if (l instanceof Leaf) {
         if (r instanceof Leaf) {
           return singleton4(k)(v);
@@ -2288,9 +2288,21 @@
         return unsafeNode(k, v, l, r);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 717, column 40 - line 738, column 34): " + [l.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 733, column 31 - line 754, column 36): " + [l.constructor.name]);
     };
-  })();
+    return function(k, v, l, r) {
+      if (l instanceof Node && l.value0 > (height(r) + 1 | 0)) {
+        return balance(l.value2, l.value3, l.value4, $lazy_unsafeBalancedNode(726)(k, v, l.value5, r));
+      }
+      ;
+      if (r instanceof Node && r.value0 > (height(l) + 1 | 0)) {
+        return balance(r.value2, r.value3, $lazy_unsafeBalancedNode(728)(k, v, l, r.value4), r.value5);
+      }
+      ;
+      return unsafeNode(k, v, l, r);
+    };
+  });
+  var unsafeBalancedNode = /* @__PURE__ */ $lazy_unsafeBalancedNode(723);
   var $lazy_unsafeSplit = /* @__PURE__ */ $runtime_lazy3("unsafeSplit", "Data.Map.Internal", function() {
     return function(comp, k, m) {
       if (m instanceof Leaf) {
@@ -2300,12 +2312,12 @@
       if (m instanceof Node) {
         var v = comp(k)(m.value2);
         if (v instanceof LT) {
-          var v1 = $lazy_unsafeSplit(793)(comp, k, m.value4);
+          var v1 = $lazy_unsafeSplit(809)(comp, k, m.value4);
           return new Split(v1.value0, v1.value1, unsafeBalancedNode(m.value2, m.value3, v1.value2, m.value5));
         }
         ;
         if (v instanceof GT) {
-          var v1 = $lazy_unsafeSplit(796)(comp, k, m.value5);
+          var v1 = $lazy_unsafeSplit(812)(comp, k, m.value5);
           return new Split(v1.value0, unsafeBalancedNode(m.value2, m.value3, m.value4, v1.value1), v1.value2);
         }
         ;
@@ -2313,13 +2325,13 @@
           return new Split(new Just(m.value3), m.value4, m.value5);
         }
         ;
-        throw new Error("Failed pattern match at Data.Map.Internal (line 791, column 5 - line 799, column 30): " + [v.constructor.name]);
+        throw new Error("Failed pattern match at Data.Map.Internal (line 807, column 5 - line 815, column 30): " + [v.constructor.name]);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 787, column 34 - line 799, column 30): " + [m.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 803, column 34 - line 815, column 30): " + [m.constructor.name]);
     };
   });
-  var unsafeSplit = /* @__PURE__ */ $lazy_unsafeSplit(786);
+  var unsafeSplit = /* @__PURE__ */ $lazy_unsafeSplit(802);
   var $lazy_unsafeUnionWith = /* @__PURE__ */ $runtime_lazy3("unsafeUnionWith", "Data.Map.Internal", function() {
     return function(comp, app, l, r) {
       if (l instanceof Leaf) {
@@ -2332,8 +2344,8 @@
       ;
       if (r instanceof Node) {
         var v = unsafeSplit(comp, r.value2, l);
-        var l$prime = $lazy_unsafeUnionWith(809)(comp, app, v.value1, r.value4);
-        var r$prime = $lazy_unsafeUnionWith(810)(comp, app, v.value2, r.value5);
+        var l$prime = $lazy_unsafeUnionWith(825)(comp, app, v.value1, r.value4);
+        var r$prime = $lazy_unsafeUnionWith(826)(comp, app, v.value2, r.value5);
         if (v.value0 instanceof Just) {
           return unsafeBalancedNode(r.value2, app(v.value0.value0)(r.value3), l$prime, r$prime);
         }
@@ -2342,13 +2354,13 @@
           return unsafeBalancedNode(r.value2, r.value3, l$prime, r$prime);
         }
         ;
-        throw new Error("Failed pattern match at Data.Map.Internal (line 811, column 5 - line 815, column 46): " + [v.value0.constructor.name]);
+        throw new Error("Failed pattern match at Data.Map.Internal (line 827, column 5 - line 831, column 46): " + [v.value0.constructor.name]);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 804, column 42 - line 815, column 46): " + [l.constructor.name, r.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 820, column 42 - line 831, column 46): " + [l.constructor.name, r.constructor.name]);
     };
   });
-  var unsafeUnionWith = /* @__PURE__ */ $lazy_unsafeUnionWith(803);
+  var unsafeUnionWith = /* @__PURE__ */ $lazy_unsafeUnionWith(819);
   var unionWith = function(dictOrd) {
     var compare3 = compare(dictOrd);
     return function(app) {
@@ -2391,10 +2403,10 @@
               return true;
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 459, column 7 - line 462, column 19): " + [v1.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 464, column 7 - line 467, column 19): " + [v1.constructor.name]);
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 456, column 8 - line 462, column 19): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 461, column 8 - line 467, column 19): " + [v.constructor.name]);
         }
         ;
         while (!$tco_done) {
@@ -2435,10 +2447,10 @@
               return new Just(v.value3);
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 283, column 7 - line 286, column 22): " + [v1.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 286, column 7 - line 289, column 22): " + [v1.constructor.name]);
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 280, column 8 - line 286, column 22): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 283, column 8 - line 289, column 22): " + [v.constructor.name]);
         }
         ;
         while (!$tco_done) {
@@ -2473,10 +2485,10 @@
               return new Node(v1.value0, v1.value1, k, v, v1.value4, v1.value5);
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 471, column 7 - line 474, column 35): " + [v2.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 476, column 7 - line 479, column 35): " + [v2.constructor.name]);
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 468, column 8 - line 474, column 35): " + [v1.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 473, column 8 - line 479, column 35): " + [v1.constructor.name]);
         };
         return go;
       };
@@ -2492,13 +2504,13 @@
             }
             ;
             if (m$prime instanceof Node) {
-              return $lazy_go(172)(m$prime.value4, f(m$prime.value3)($lazy_go(172)(m$prime.value5, z$prime)));
+              return $lazy_go(174)(m$prime.value4, f(m$prime.value3)($lazy_go(174)(m$prime.value5, z$prime)));
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 169, column 26 - line 172, column 43): " + [m$prime.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 171, column 26 - line 174, column 43): " + [m$prime.constructor.name]);
           };
         });
-        var go = $lazy_go(169);
+        var go = $lazy_go(171);
         return function(m) {
           return go(m, z);
         };
@@ -2513,13 +2525,13 @@
             }
             ;
             if (m$prime instanceof Node) {
-              return $lazy_go(178)(f($lazy_go(178)(z$prime, m$prime.value4))(m$prime.value3), m$prime.value5);
+              return $lazy_go(180)(f($lazy_go(180)(z$prime, m$prime.value4))(m$prime.value3), m$prime.value5);
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 175, column 26 - line 178, column 43): " + [m$prime.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 177, column 26 - line 180, column 43): " + [m$prime.constructor.name]);
           };
         });
-        var go = $lazy_go(175);
+        var go = $lazy_go(177);
         return function(m) {
           return go(z, m);
         };
@@ -2538,7 +2550,7 @@
             return append14(go(v.value4))(append14(f(v.value3))(go(v.value5)));
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 181, column 10 - line 184, column 28): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 183, column 10 - line 186, column 28): " + [v.constructor.name]);
         };
         return go;
       };
@@ -2554,13 +2566,13 @@
             }
             ;
             if (m$prime instanceof Node) {
-              return $lazy_go(192)(m$prime.value4, f(m$prime.value2)(m$prime.value3)($lazy_go(192)(m$prime.value5, z$prime)));
+              return $lazy_go(194)(m$prime.value4, f(m$prime.value2)(m$prime.value3)($lazy_go(194)(m$prime.value5, z$prime)));
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 189, column 26 - line 192, column 45): " + [m$prime.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 191, column 26 - line 194, column 45): " + [m$prime.constructor.name]);
           };
         });
-        var go = $lazy_go(189);
+        var go = $lazy_go(191);
         return function(m) {
           return go(m, z);
         };
@@ -2575,13 +2587,13 @@
             }
             ;
             if (m$prime instanceof Node) {
-              return $lazy_go(198)(f(m$prime.value2)($lazy_go(198)(z$prime, m$prime.value4))(m$prime.value3), m$prime.value5);
+              return $lazy_go(200)(f(m$prime.value2)($lazy_go(200)(z$prime, m$prime.value4))(m$prime.value3), m$prime.value5);
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 195, column 26 - line 198, column 45): " + [m$prime.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 197, column 26 - line 200, column 45): " + [m$prime.constructor.name]);
           };
         });
-        var go = $lazy_go(195);
+        var go = $lazy_go(197);
         return function(m) {
           return go(z, m);
         };
@@ -2600,7 +2612,7 @@
             return append14(go(v.value4))(append14(f(v.value2)(v.value3))(go(v.value5)));
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 201, column 10 - line 204, column 30): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 203, column 10 - line 206, column 30): " + [v.constructor.name]);
         };
         return go;
       };
@@ -2634,19 +2646,19 @@
 
   // output/Data.List/index.js
   var map3 = /* @__PURE__ */ map(functorMaybe);
-  var uncons2 = function(v) {
-    if (v instanceof Nil) {
+  var uncons2 = function(list) {
+    if (list instanceof Nil) {
       return Nothing.value;
     }
     ;
-    if (v instanceof Cons) {
+    if (list instanceof Cons) {
       return new Just({
-        head: v.value0,
-        tail: v.value1
+        head: list.value0,
+        tail: list.value1
       });
     }
     ;
-    throw new Error("Failed pattern match at Data.List (line 259, column 1 - line 259, column 66): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Data.List (line 270, column 15 - line 272, column 39): " + [list.constructor.name]);
   };
   var toUnfoldable = function(dictUnfoldable) {
     return unfoldr(dictUnfoldable)(function(xs) {
@@ -2665,9 +2677,9 @@
     return keys(v);
   };
   var toUnfoldable2 = function(dictUnfoldable) {
-    var $96 = toUnfoldable(dictUnfoldable);
-    return function($97) {
-      return $96(toList($97));
+    var $102 = toUnfoldable(dictUnfoldable);
+    return function($103) {
+      return $102(toList($103));
     };
   };
   var singleton5 = function(a) {
@@ -2768,15 +2780,15 @@
           }
           ;
           if (v instanceof Nothing) {
-            var $140 = x < fromEnum1(bottom2);
-            if ($140) {
+            var $139 = x < fromEnum1(bottom2);
+            if ($139) {
               return low;
             }
             ;
             return high;
           }
           ;
-          throw new Error("Failed pattern match at Data.Enum (line 158, column 33 - line 160, column 62): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Enum (line 176, column 33 - line 178, column 62): " + [v.constructor.name]);
         };
       };
     };
@@ -2795,9 +2807,10 @@
       };
     };
   };
-  var charToEnum = function(v) {
-    if (v >= toCharCode(bottom1) && v <= toCharCode(top1)) {
-      return new Just(fromCharCode(v));
+  var charToEnum = function(n) {
+    var $173 = n >= toCharCode(bottom1) && n <= toCharCode(top1);
+    if ($173) {
+      return new Just(fromCharCode(n));
     }
     ;
     return Nothing.value;
@@ -2936,7 +2949,7 @@
   var replaceAll = function(s1) {
     return function(s2) {
       return function(s3) {
-        return s3.replace(new RegExp(s1.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&"), "g"), s2);
+        return s3.replace(new RegExp(s1.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&"), "g"), s2);
       };
     };
   };
@@ -4424,7 +4437,7 @@
       return Nothing.value;
     }
     ;
-    throw new Error("Failed pattern match at Data.Array.NonEmpty (line 161, column 1 - line 161, column 58): " + [xs.constructor.name]);
+    throw new Error("Failed pattern match at Data.Array.NonEmpty (line 165, column 1 - line 165, column 58): " + [xs.constructor.name]);
   };
   var cons$prime = function(x) {
     return function(xs) {

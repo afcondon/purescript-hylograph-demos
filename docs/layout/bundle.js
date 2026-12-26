@@ -160,10 +160,10 @@
   };
   var applySecond = function(dictApply) {
     var apply1 = apply(dictApply);
-    var map55 = map(dictApply.Functor0());
+    var map59 = map(dictApply.Functor0());
     return function(a2) {
       return function(b2) {
-        return apply1(map55($$const(identity2))(a2))(b2);
+        return apply1(map59($$const(identity2))(a2))(b2);
       };
     };
   };
@@ -173,7 +173,7 @@
     return dict.pure;
   };
   var unless = function(dictApplicative) {
-    var pure113 = pure(dictApplicative);
+    var pure114 = pure(dictApplicative);
     return function(v) {
       return function(v1) {
         if (!v) {
@@ -181,15 +181,15 @@
         }
         ;
         if (v) {
-          return pure113(unit);
+          return pure114(unit);
         }
         ;
-        throw new Error("Failed pattern match at Control.Applicative (line 68, column 1 - line 68, column 65): " + [v.constructor.name, v1.constructor.name]);
+        throw new Error("Failed pattern match at Control.Applicative (line 67, column 1 - line 67, column 65): " + [v.constructor.name, v1.constructor.name]);
       };
     };
   };
   var when = function(dictApplicative) {
-    var pure113 = pure(dictApplicative);
+    var pure114 = pure(dictApplicative);
     return function(v) {
       return function(v1) {
         if (v) {
@@ -197,24 +197,25 @@
         }
         ;
         if (!v) {
-          return pure113(unit);
+          return pure114(unit);
         }
         ;
-        throw new Error("Failed pattern match at Control.Applicative (line 63, column 1 - line 63, column 63): " + [v.constructor.name, v1.constructor.name]);
+        throw new Error("Failed pattern match at Control.Applicative (line 62, column 1 - line 62, column 63): " + [v.constructor.name, v1.constructor.name]);
       };
     };
   };
   var liftA1 = function(dictApplicative) {
-    var apply7 = apply(dictApplicative.Apply0());
-    var pure113 = pure(dictApplicative);
+    var apply8 = apply(dictApplicative.Apply0());
+    var pure114 = pure(dictApplicative);
     return function(f) {
       return function(a2) {
-        return apply7(pure113(f))(a2);
+        return apply8(pure114(f))(a2);
       };
     };
   };
 
   // output/Control.Bind/index.js
+  var identity3 = /* @__PURE__ */ identity(categoryFn);
   var discard = function(dict) {
     return dict.discard;
   };
@@ -244,6 +245,12 @@
     discard: function(dictBind) {
       return bind(dictBind);
     }
+  };
+  var join = function(dictBind) {
+    var bind119 = bind(dictBind);
+    return function(m) {
+      return bind119(m)(identity3);
+    };
   };
 
   // output/Effect.Aff/foreign.js
@@ -666,17 +673,17 @@
           }
         }
       }
-      function onComplete(join4) {
+      function onComplete(join5) {
         return function() {
           if (status === COMPLETED) {
-            rethrow = rethrow && join4.rethrow;
-            join4.handler(step3)();
+            rethrow = rethrow && join5.rethrow;
+            join5.handler(step3)();
             return function() {
             };
           }
           var jid = joinId++;
           joins = joins || {};
-          joins[jid] = join4;
+          joins[jid] = join5;
           return function() {
             if (joins !== null) {
               delete joins[jid];
@@ -731,7 +738,7 @@
           return canceler;
         };
       }
-      function join3(cb) {
+      function join4(cb) {
         return function() {
           var canceler = onComplete({
             rethrow: false,
@@ -745,7 +752,7 @@
       }
       return {
         kill: kill2,
-        join: join3,
+        join: join4,
         onComplete,
         isSuspended: function() {
           return status === SUSPENDED;
@@ -828,7 +835,7 @@
         }
         return kills2;
       }
-      function join3(result, head6, tail3) {
+      function join4(result, head6, tail3) {
         var fail3, step3, lhs, rhs, tmp, kid;
         if (util.isLeft(result)) {
           fail3 = result;
@@ -874,9 +881,9 @@
                     if (tmp) {
                       tmp = false;
                     } else if (tail3 === null) {
-                      join3(fail3, null, null);
+                      join4(fail3, null, null);
                     } else {
-                      join3(fail3, tail3._1, tail3._2);
+                      join4(fail3, tail3._1, tail3._2);
                     }
                   };
                 });
@@ -911,9 +918,9 @@
                     if (tmp) {
                       tmp = false;
                     } else if (tail3 === null) {
-                      join3(step3, null, null);
+                      join4(step3, null, null);
                     } else {
-                      join3(step3, tail3._1, tail3._2);
+                      join4(step3, tail3._1, tail3._2);
                     }
                   };
                 });
@@ -932,12 +939,12 @@
           }
         }
       }
-      function resolve(fiber) {
+      function resolve2(fiber) {
         return function(result) {
           return function() {
             delete fibers[fiber._1];
             fiber._3 = result;
-            join3(result, fiber._2._1, fiber._2._2);
+            join4(result, fiber._2._1, fiber._2._2);
           };
         };
       }
@@ -982,7 +989,7 @@
                   tmp = Fiber(util, supervisor, tmp);
                   tmp.onComplete({
                     rethrow: false,
-                    handler: resolve(step3)
+                    handler: resolve2(step3)
                   })();
                   fibers[fid] = tmp;
                   if (supervisor) {
@@ -1135,24 +1142,24 @@
 
   // output/Control.Monad/index.js
   var unlessM = function(dictMonad) {
-    var bind27 = bind(dictMonad.Bind1());
-    var unless2 = unless(dictMonad.Applicative0());
+    var bind28 = bind(dictMonad.Bind1());
+    var unless3 = unless(dictMonad.Applicative0());
     return function(mb) {
       return function(m) {
-        return bind27(mb)(function(b2) {
-          return unless2(b2)(m);
+        return bind28(mb)(function(b2) {
+          return unless3(b2)(m);
         });
       };
     };
   };
   var ap = function(dictMonad) {
-    var bind27 = bind(dictMonad.Bind1());
-    var pure25 = pure(dictMonad.Applicative0());
+    var bind28 = bind(dictMonad.Bind1());
+    var pure26 = pure(dictMonad.Applicative0());
     return function(f) {
       return function(a2) {
-        return bind27(f)(function(f$prime) {
-          return bind27(a2)(function(a$prime) {
-            return pure25(f$prime(a$prime));
+        return bind28(f)(function(f$prime) {
+          return bind28(a2)(function(a$prime) {
+            return pure26(f$prime(a$prime));
           });
         });
       };
@@ -1466,6 +1473,19 @@
       };
     };
   };
+  var lessThan = function(dictOrd) {
+    var compare32 = compare(dictOrd);
+    return function(a1) {
+      return function(a2) {
+        var v = compare32(a1)(a2);
+        if (v instanceof LT) {
+          return true;
+        }
+        ;
+        return false;
+      };
+    };
+  };
   var max = function(dictOrd) {
     var compare32 = compare(dictOrd);
     return function(x2) {
@@ -1553,8 +1573,9 @@
   var showStringImpl = function(s) {
     var l = s.length;
     return '"' + s.replace(
+      // This pattern must match control characters so they can be escaped in the output.
+      // oxlint-disable-next-line no-control-regex
       /[\0-\x1F\x7F"\\]/g,
-      // eslint-disable-line no-control-regex
       function(c, i2) {
         switch (c) {
           case '"':
@@ -1597,7 +1618,7 @@
   };
 
   // output/Data.Maybe/index.js
-  var identity3 = /* @__PURE__ */ identity(categoryFn);
+  var identity4 = /* @__PURE__ */ identity(categoryFn);
   var Nothing = /* @__PURE__ */ (function() {
     function Nothing2() {
     }
@@ -1626,7 +1647,7 @@
           return v1(v2.value0);
         }
         ;
-        throw new Error("Failed pattern match at Data.Maybe (line 237, column 1 - line 237, column 51): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
+        throw new Error("Failed pattern match at Data.Maybe (line 238, column 1 - line 238, column 51): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
       };
     };
   };
@@ -1645,7 +1666,7 @@
   };
   var map2 = /* @__PURE__ */ map(functorMaybe);
   var fromMaybe = function(a2) {
-    return maybe(a2)(identity3);
+    return maybe(a2)(identity4);
   };
   var fromJust = function() {
     return function(v) {
@@ -1653,7 +1674,7 @@
         return v.value0;
       }
       ;
-      throw new Error("Failed pattern match at Data.Maybe (line 288, column 1 - line 288, column 46): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Data.Maybe (line 289, column 1 - line 289, column 46): " + [v.constructor.name]);
     };
   };
   var eqMaybe = function(dictEq) {
@@ -1715,7 +1736,7 @@
           return Nothing.value;
         }
         ;
-        throw new Error("Failed pattern match at Data.Maybe (line 67, column 1 - line 69, column 30): " + [v.constructor.name, v1.constructor.name]);
+        throw new Error("Failed pattern match at Data.Maybe (line 66, column 1 - line 68, column 28): " + [v.constructor.name, v1.constructor.name]);
       };
     },
     Functor0: function() {
@@ -1733,7 +1754,7 @@
           return Nothing.value;
         }
         ;
-        throw new Error("Failed pattern match at Data.Maybe (line 125, column 1 - line 127, column 28): " + [v.constructor.name, v1.constructor.name]);
+        throw new Error("Failed pattern match at Data.Maybe (line 124, column 1 - line 126, column 27): " + [v.constructor.name, v1.constructor.name]);
       };
     },
     Apply0: function() {
@@ -1748,6 +1769,36 @@
       }
     };
   })();
+  var altMaybe = {
+    alt: function(v) {
+      return function(v1) {
+        if (v instanceof Nothing) {
+          return v1;
+        }
+        ;
+        return v;
+      };
+    },
+    Functor0: function() {
+      return functorMaybe;
+    }
+  };
+  var plusMaybe = /* @__PURE__ */ (function() {
+    return {
+      empty: Nothing.value,
+      Alt0: function() {
+        return altMaybe;
+      }
+    };
+  })();
+  var alternativeMaybe = {
+    Applicative0: function() {
+      return applicativeMaybe;
+    },
+    Plus1: function() {
+      return plusMaybe;
+    }
+  };
 
   // output/Data.Either/index.js
   var Left = /* @__PURE__ */ (function() {
@@ -1814,15 +1865,6 @@
     return function(f) {
       return function() {
         return f(a2())();
-      };
-    };
-  };
-  var foreachE = function(as) {
-    return function(f) {
-      return function() {
-        for (var i2 = 0, l = as.length; i2 < l; i2++) {
-          f(as[i2])();
-        }
       };
     };
   };
@@ -1919,7 +1961,8 @@
       }
     };
   });
-  var functorEffect = /* @__PURE__ */ $lazy_functorEffect(20);
+  var functorEffect = /* @__PURE__ */ $lazy_functorEffect(23);
+  var applyEffect = /* @__PURE__ */ $lazy_applyEffect(26);
 
   // output/Effect.Exception/foreign.js
   function error(msg) {
@@ -1949,11 +1992,11 @@
   var $$try = function(dictMonadError) {
     var catchError1 = catchError(dictMonadError);
     var Monad0 = dictMonadError.MonadThrow0().Monad0();
-    var map55 = map(Monad0.Bind1().Apply0().Functor0());
-    var pure25 = pure(Monad0.Applicative0());
+    var map59 = map(Monad0.Bind1().Apply0().Functor0());
+    var pure26 = pure(Monad0.Applicative0());
     return function(a2) {
-      return catchError1(map55(Right.create)(a2))(function($52) {
-        return pure25(Left.create($52));
+      return catchError1(map59(Right.create)(a2))(function($46) {
+        return pure26(Left.create($46));
       });
     };
   };
@@ -2085,7 +2128,7 @@
             return v.value0;
           }
           ;
-          throw new Error("Failed pattern match at Control.Monad.Rec.Class (line 137, column 30 - line 137, column 44): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Control.Monad.Rec.Class (line 138, column 30 - line 138, column 44): " + [v.constructor.name]);
         };
         return function __do4() {
           var r2 = bindFlipped2($$new)(f(a2))();
@@ -2102,7 +2145,7 @@
                 return true;
               }
               ;
-              throw new Error("Failed pattern match at Control.Monad.Rec.Class (line 128, column 22 - line 133, column 28): " + [v.constructor.name]);
+              throw new Error("Failed pattern match at Control.Monad.Rec.Class (line 129, column 22 - line 134, column 28): " + [v.constructor.name]);
             })()) {
             }
             ;
@@ -2193,13 +2236,14 @@
   };
   var modify$prime2 = modifyImpl2;
   var modify2 = function(f) {
-    return modify$prime2(function(s) {
+    var update2 = function(s) {
       var s$prime = f(s);
       return {
         state: s$prime,
         value: s$prime
       };
-    });
+    };
+    return modify$prime2(update2);
   };
   var functorST = {
     map: map_
@@ -2451,13 +2495,13 @@
     };
   };
   var bindExceptT = function(dictMonad) {
-    var bind27 = bind(dictMonad.Bind1());
-    var pure25 = pure(dictMonad.Applicative0());
+    var bind28 = bind(dictMonad.Bind1());
+    var pure26 = pure(dictMonad.Applicative0());
     return {
       bind: function(v) {
         return function(k) {
-          return bind27(v)(either(function($193) {
-            return pure25(Left.create($193));
+          return bind28(v)(either(function($191) {
+            return pure26(Left.create($191));
           })(function(a2) {
             var v1 = k(a2);
             return v1;
@@ -2481,9 +2525,9 @@
   var applicativeExceptT = function(dictMonad) {
     return {
       pure: (function() {
-        var $194 = pure(dictMonad.Applicative0());
-        return function($195) {
-          return ExceptT($194(Right.create($195)));
+        var $192 = pure(dictMonad.Applicative0());
+        return function($193) {
+          return ExceptT($192(Right.create($193)));
         };
       })(),
       Apply0: function() {
@@ -2495,9 +2539,9 @@
     var monadExceptT1 = monadExceptT(dictMonad);
     return {
       throwError: (function() {
-        var $204 = pure(dictMonad.Applicative0());
-        return function($205) {
-          return ExceptT($204(Left.create($205)));
+        var $202 = pure(dictMonad.Applicative0());
+        return function($203) {
+          return ExceptT($202(Left.create($203)));
         };
       })(),
       Monad0: function() {
@@ -2509,32 +2553,32 @@
     var append29 = append(dictSemigroup);
     return function(dictMonad) {
       var Bind1 = dictMonad.Bind1();
-      var bind27 = bind(Bind1);
-      var pure25 = pure(dictMonad.Applicative0());
+      var bind28 = bind(Bind1);
+      var pure26 = pure(dictMonad.Applicative0());
       var functorExceptT1 = functorExceptT(Bind1.Apply0().Functor0());
       return {
         alt: function(v) {
           return function(v1) {
-            return bind27(v)(function(rm) {
+            return bind28(v)(function(rm) {
               if (rm instanceof Right) {
-                return pure25(new Right(rm.value0));
+                return pure26(new Right(rm.value0));
               }
               ;
               if (rm instanceof Left) {
-                return bind27(v1)(function(rn) {
+                return bind28(v1)(function(rn) {
                   if (rn instanceof Right) {
-                    return pure25(new Right(rn.value0));
+                    return pure26(new Right(rn.value0));
                   }
                   ;
                   if (rn instanceof Left) {
-                    return pure25(new Left(append29(rm.value0)(rn.value0)));
+                    return pure26(new Left(append29(rm.value0)(rn.value0)));
                   }
                   ;
-                  throw new Error("Failed pattern match at Control.Monad.Except.Trans (line 87, column 9 - line 89, column 49): " + [rn.constructor.name]);
+                  throw new Error("Failed pattern match at Control.Monad.Except.Trans (line 92, column 9 - line 94, column 49): " + [rn.constructor.name]);
                 });
               }
               ;
-              throw new Error("Failed pattern match at Control.Monad.Except.Trans (line 83, column 5 - line 89, column 49): " + [rm.constructor.name]);
+              throw new Error("Failed pattern match at Control.Monad.Except.Trans (line 88, column 5 - line 94, column 49): " + [rm.constructor.name]);
             });
           };
         },
@@ -2667,13 +2711,13 @@
   };
   var traverse_ = function(dictApplicative) {
     var applySecond2 = applySecond(dictApplicative.Apply0());
-    var pure25 = pure(dictApplicative);
+    var pure26 = pure(dictApplicative);
     return function(dictFoldable) {
-      var foldr22 = foldr(dictFoldable);
+      var foldr32 = foldr(dictFoldable);
       return function(f) {
-        return foldr22(function($454) {
-          return applySecond2(f($454));
-        })(pure25(unit));
+        return foldr32(function($473) {
+          return applySecond2(f($473));
+        })(pure26(unit));
       };
     };
   };
@@ -2687,7 +2731,7 @@
     return dict.foldl;
   };
   var maximumBy = function(dictFoldable) {
-    var foldl23 = foldl(dictFoldable);
+    var foldl32 = foldl(dictFoldable);
     return function(cmp) {
       var max$prime = function(v) {
         return function(v1) {
@@ -2697,8 +2741,8 @@
           ;
           if (v instanceof Just) {
             return new Just((function() {
-              var $303 = eq12(cmp(v.value0)(v1))(GT.value);
-              if ($303) {
+              var $308 = eq12(cmp(v.value0)(v1))(GT.value);
+              if ($308) {
                 return v.value0;
               }
               ;
@@ -2706,10 +2750,10 @@
             })());
           }
           ;
-          throw new Error("Failed pattern match at Data.Foldable (line 441, column 3 - line 441, column 27): " + [v.constructor.name, v1.constructor.name]);
+          throw new Error("Failed pattern match at Data.Foldable (line 499, column 3 - line 499, column 26): " + [v.constructor.name, v1.constructor.name]);
         };
       };
-      return foldl23(max$prime)(Nothing.value);
+      return foldl32(max$prime)(Nothing.value);
     };
   };
   var maximum = function(dictOrd) {
@@ -2719,7 +2763,7 @@
     };
   };
   var minimumBy = function(dictFoldable) {
-    var foldl23 = foldl(dictFoldable);
+    var foldl32 = foldl(dictFoldable);
     return function(cmp) {
       var min$prime = function(v) {
         return function(v1) {
@@ -2729,8 +2773,8 @@
           ;
           if (v instanceof Just) {
             return new Just((function() {
-              var $307 = eq12(cmp(v.value0)(v1))(LT.value);
-              if ($307) {
+              var $312 = eq12(cmp(v.value0)(v1))(LT.value);
+              if ($312) {
                 return v.value0;
               }
               ;
@@ -2738,10 +2782,10 @@
             })());
           }
           ;
-          throw new Error("Failed pattern match at Data.Foldable (line 454, column 3 - line 454, column 27): " + [v.constructor.name, v1.constructor.name]);
+          throw new Error("Failed pattern match at Data.Foldable (line 512, column 3 - line 512, column 26): " + [v.constructor.name, v1.constructor.name]);
         };
       };
-      return foldl23(min$prime)(Nothing.value);
+      return foldl32(min$prime)(Nothing.value);
     };
   };
   var minimum = function(dictOrd) {
@@ -2751,9 +2795,9 @@
     };
   };
   var sum = function(dictFoldable) {
-    var foldl23 = foldl(dictFoldable);
+    var foldl32 = foldl(dictFoldable);
     return function(dictSemiring) {
-      return foldl23(add(dictSemiring))(zero(dictSemiring));
+      return foldl32(add(dictSemiring))(zero(dictSemiring));
     };
   };
   var foldableMaybe = {
@@ -2768,7 +2812,7 @@
             return v(v2.value0)(v1);
           }
           ;
-          throw new Error("Failed pattern match at Data.Foldable (line 138, column 1 - line 144, column 27): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
+          throw new Error("Failed pattern match at Data.Foldable (line 193, column 1 - line 199, column 27): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
         };
       };
     },
@@ -2783,7 +2827,7 @@
             return v(v1)(v2.value0);
           }
           ;
-          throw new Error("Failed pattern match at Data.Foldable (line 138, column 1 - line 144, column 27): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
+          throw new Error("Failed pattern match at Data.Foldable (line 193, column 1 - line 199, column 27): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
         };
       };
     },
@@ -2799,18 +2843,18 @@
             return v(v1.value0);
           }
           ;
-          throw new Error("Failed pattern match at Data.Foldable (line 138, column 1 - line 144, column 27): " + [v.constructor.name, v1.constructor.name]);
+          throw new Error("Failed pattern match at Data.Foldable (line 193, column 1 - line 199, column 27): " + [v.constructor.name, v1.constructor.name]);
         };
       };
     }
   };
   var foldMapDefaultR = function(dictFoldable) {
-    var foldr22 = foldr(dictFoldable);
+    var foldr32 = foldr(dictFoldable);
     return function(dictMonoid) {
       var append29 = append(dictMonoid.Semigroup0());
       var mempty2 = mempty(dictMonoid);
       return function(f) {
-        return foldr22(function(x2) {
+        return foldr32(function(x2) {
           return function(acc) {
             return append29(f(x2))(acc);
           };
@@ -2863,24 +2907,26 @@
         return xs.concat(ys);
       };
     }
-    return function(apply7) {
-      return function(map55) {
-        return function(pure25) {
+    return function(apply8) {
+      return function(map59) {
+        return function(pure26) {
           return function(f) {
             return function(array) {
               function go2(bot, top3) {
                 switch (top3 - bot) {
                   case 0:
-                    return pure25([]);
+                    return pure26([]);
                   case 1:
-                    return map55(array1)(f(array[bot]));
+                    return map59(array1)(f(array[bot]));
                   case 2:
-                    return apply7(map55(array2)(f(array[bot])))(f(array[bot + 1]));
+                    return apply8(map59(array2)(f(array[bot])))(f(array[bot + 1]));
                   case 3:
-                    return apply7(apply7(map55(array3)(f(array[bot])))(f(array[bot + 1])))(f(array[bot + 2]));
+                    return apply8(apply8(map59(array3)(f(array[bot])))(f(array[bot + 1])))(
+                      f(array[bot + 2])
+                    );
                   default:
                     var pivot = bot + Math.floor((top3 - bot) / 4) * 2;
-                    return apply7(map55(concat2)(go2(bot, pivot)))(go2(pivot, top3));
+                    return apply8(map59(concat2)(go2(bot, pivot)))(go2(pivot, top3));
                 }
               }
               return go2(0, array.length);
@@ -2986,14 +3032,14 @@
   };
 
   // output/Data.Traversable/index.js
-  var identity4 = /* @__PURE__ */ identity(categoryFn);
+  var identity5 = /* @__PURE__ */ identity(categoryFn);
   var traverse = function(dict) {
     return dict.traverse;
   };
   var sequenceDefault = function(dictTraversable) {
     var traverse22 = traverse(dictTraversable);
     return function(dictApplicative) {
-      return traverse22(dictApplicative)(identity4);
+      return traverse22(dictApplicative)(identity5);
     };
   };
   var traversableArray = {
@@ -3010,9 +3056,6 @@
     Foldable1: function() {
       return foldableArray;
     }
-  };
-  var sequence = function(dict) {
-    return dict.sequence;
   };
   var mapAccumR = function(dictTraversable) {
     var traverse22 = traverse(dictTraversable)(applicativeStateR);
@@ -3044,7 +3087,7 @@
   };
 
   // output/Control.Parallel/index.js
-  var identity5 = /* @__PURE__ */ identity(categoryFn);
+  var identity6 = /* @__PURE__ */ identity(categoryFn);
   var parTraverse_ = function(dictParallel) {
     var sequential3 = sequential(dictParallel);
     var parallel4 = parallel(dictParallel);
@@ -3068,7 +3111,7 @@
     return function(dictApplicative) {
       var parTraverse_2 = parTraverse_1(dictApplicative);
       return function(dictFoldable) {
-        return parTraverse_2(dictFoldable)(identity5);
+        return parTraverse_2(dictFoldable)(identity6);
       };
     };
   };
@@ -3350,14 +3393,47 @@
     return l();
   };
 
+  // output/Data.Lazy/index.js
+  var functorLazy = {
+    map: function(f) {
+      return function(l) {
+        return defer2(function(v) {
+          return f(force(l));
+        });
+      };
+    }
+  };
+  var applyLazy = {
+    apply: function(f) {
+      return function(x2) {
+        return defer2(function(v) {
+          return force(f)(force(x2));
+        });
+      };
+    },
+    Functor0: function() {
+      return functorLazy;
+    }
+  };
+  var applicativeLazy = {
+    pure: function(a2) {
+      return defer2(function(v) {
+        return a2;
+      });
+    },
+    Apply0: function() {
+      return applyLazy;
+    }
+  };
+
   // output/Control.Monad.State.Trans/index.js
   var functorStateT = function(dictFunctor) {
-    var map55 = map(dictFunctor);
+    var map59 = map(dictFunctor);
     return {
       map: function(f) {
         return function(v) {
           return function(s) {
-            return map55(function(v1) {
+            return map59(function(v1) {
               return new Tuple(f(v1.value0), v1.value1);
             })(v(s));
           };
@@ -3376,12 +3452,12 @@
     };
   };
   var bindStateT = function(dictMonad) {
-    var bind27 = bind(dictMonad.Bind1());
+    var bind28 = bind(dictMonad.Bind1());
     return {
       bind: function(v) {
         return function(f) {
           return function(s) {
-            return bind27(v(s))(function(v1) {
+            return bind28(v(s))(function(v1) {
               var v3 = f(v1.value0);
               return v3(v1.value1);
             });
@@ -3403,11 +3479,11 @@
     };
   };
   var applicativeStateT = function(dictMonad) {
-    var pure25 = pure(dictMonad.Applicative0());
+    var pure26 = pure(dictMonad.Applicative0());
     return {
       pure: function(a2) {
         return function(s) {
-          return pure25(new Tuple(a2, s));
+          return pure26(new Tuple(a2, s));
         };
       },
       Apply0: function() {
@@ -3416,12 +3492,12 @@
     };
   };
   var monadStateStateT = function(dictMonad) {
-    var pure25 = pure(dictMonad.Applicative0());
+    var pure26 = pure(dictMonad.Applicative0());
     var monadStateT1 = monadStateT(dictMonad);
     return {
       state: function(f) {
         return function($206) {
-          return pure25(f($206));
+          return pure26(f($206));
         };
       },
       Monad0: function() {
@@ -3490,8 +3566,8 @@
       }
       return result;
     }
-    return function(foldr4, xs) {
-      return listToArray(foldr4(curryCons)(emptyList)(xs));
+    return function(foldr5, xs) {
+      return listToArray(foldr5(curryCons)(emptyList)(xs));
     };
   })();
   var length = function(xs) {
@@ -3558,10 +3634,8 @@
     var no = [];
     for (var i2 = 0; i2 < xs.length; i2++) {
       var x2 = xs[i2];
-      if (f(x2))
-        yes.push(x2);
-      else
-        no.push(x2);
+      if (f(x2)) yes.push(x2);
+      else no.push(x2);
     }
     return { yes, no };
   };
@@ -3940,7 +4014,7 @@
         return -1 | 0;
       }
       ;
-      throw new Error("Failed pattern match at Data.Array (line 897, column 38 - line 900, column 11): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Data.Array (line 895, column 38 - line 898, column 11): " + [v.constructor.name]);
     });
   };
   var sortWith = function(dictOrd) {
@@ -3958,8 +4032,8 @@
   var slice = /* @__PURE__ */ runFn3(sliceImpl);
   var take = function(n) {
     return function(xs) {
-      var $152 = n < 1;
-      if ($152) {
+      var $149 = n < 1;
+      if ($149) {
         return [];
       }
       ;
@@ -3988,7 +4062,7 @@
       return new Just(slice(0)(length(xs) - 1 | 0)(xs));
     }
     ;
-    throw new Error("Failed pattern match at Data.Array (line 351, column 1 - line 351, column 45): " + [xs.constructor.name]);
+    throw new Error("Failed pattern match at Data.Array (line 349, column 1 - line 349, column 45): " + [xs.constructor.name]);
   };
   var index = /* @__PURE__ */ (function() {
     return runFn4(indexImpl)(Just.create)(Nothing.value);
@@ -4004,8 +4078,8 @@
         function $tco_loop(i2) {
           var v = index(arr)(i2);
           if (v instanceof Just) {
-            var $156 = p2(v.value0);
-            if ($156) {
+            var $153 = p2(v.value0);
+            if ($153) {
               $copy_i = i2 + 1 | 0;
               return;
             }
@@ -4019,7 +4093,7 @@
             return Nothing.value;
           }
           ;
-          throw new Error("Failed pattern match at Data.Array (line 1035, column 5 - line 1037, column 25): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Array (line 1033, column 5 - line 1035, column 25): " + [v.constructor.name]);
         }
         ;
         while (!$tco_done) {
@@ -4050,7 +4124,7 @@
         };
       }
       ;
-      throw new Error("Failed pattern match at Data.Array (line 1022, column 3 - line 1028, column 30): " + [breakIndex.constructor.name]);
+      throw new Error("Failed pattern match at Data.Array (line 1020, column 3 - line 1026, column 30): " + [breakIndex.constructor.name]);
     };
   };
   var takeWhile = function(p2) {
@@ -4079,11 +4153,11 @@
           foreach(indexedAndSorted)(function(v1) {
             return function __do5() {
               var lst = map22(/* @__PURE__ */ (function() {
-                var $183 = function($185) {
-                  return fromJust4(last($185));
+                var $178 = function($180) {
+                  return fromJust4(last($180));
                 };
-                return function($184) {
-                  return snd($183($184));
+                return function($179) {
+                  return snd($178($179));
                 };
               })())(unsafeFreeze(result))();
               return when2(notEq2(comp(lst)(v1.value1))(EQ.value))($$void5(push(v1)(result)))();
@@ -4093,7 +4167,7 @@
         })()));
       }
       ;
-      throw new Error("Failed pattern match at Data.Array (line 1115, column 17 - line 1123, column 28): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Data.Array (line 1113, column 17 - line 1121, column 28): " + [v.constructor.name]);
     };
   };
   var nub = function(dictOrd) {
@@ -4122,24 +4196,8 @@
   var fromFoldable = function(dictFoldable) {
     return runFn2(fromFoldableImpl)(foldr(dictFoldable));
   };
+  var foldr2 = /* @__PURE__ */ foldr(foldableArray);
   var foldl2 = /* @__PURE__ */ foldl(foldableArray);
-  var foldM = function(dictMonad) {
-    var pure113 = pure(dictMonad.Applicative0());
-    var bind118 = bind(dictMonad.Bind1());
-    return function(f) {
-      return function(b2) {
-        return runFn3(unconsImpl)(function(v) {
-          return pure113(b2);
-        })(function(a2) {
-          return function(as) {
-            return bind118(f(b2)(a2))(function(b$prime) {
-              return foldM(dictMonad)(f)(b$prime)(as);
-            });
-          };
-        });
-      };
-    };
-  };
   var findMap = /* @__PURE__ */ (function() {
     return runFn4(findMapImpl)(Nothing.value)(isJust);
   })();
@@ -4153,10 +4211,10 @@
   };
   var filter = /* @__PURE__ */ runFn2(filterImpl);
   var elemIndex = function(dictEq) {
-    var eq23 = eq(dictEq);
+    var eq24 = eq(dictEq);
     return function(x2) {
       return findIndex(function(v) {
-        return eq23(v)(x2);
+        return eq24(v)(x2);
       });
     };
   };
@@ -4180,8 +4238,8 @@
   };
   var drop = function(n) {
     return function(xs) {
-      var $173 = n < 1;
-      if ($173) {
+      var $170 = n < 1;
+      if ($170) {
         return xs;
       }
       ;
@@ -4191,18 +4249,24 @@
   var deleteAt = /* @__PURE__ */ (function() {
     return runFn4(_deleteAt)(Just.create)(Nothing.value);
   })();
-  var deleteBy = function(v) {
-    return function(v1) {
-      return function(v2) {
-        if (v2.length === 0) {
+  var deleteBy = function(eq24) {
+    return function(x2) {
+      return function(ys) {
+        if (ys.length === 0) {
           return [];
         }
         ;
-        return maybe(v2)(function(i2) {
-          return fromJust4(deleteAt(i2)(v2));
-        })(findIndex(v(v1))(v2));
+        return maybe(ys)(function(i2) {
+          return fromJust4(deleteAt(i2)(ys));
+        })(findIndex(eq24(x2))(ys));
       };
     };
+  };
+  var $$delete = function(dictEq) {
+    return deleteBy(eq(dictEq));
+  };
+  var difference = function(dictEq) {
+    return foldr2($$delete(dictEq));
   };
   var cons = function(x2) {
     return function(xs) {
@@ -4212,9 +4276,9 @@
   var concatMap = /* @__PURE__ */ flip(/* @__PURE__ */ bind(bindArray));
   var mapMaybe = function(f) {
     return concatMap((function() {
-      var $189 = maybe([])(singleton2);
-      return function($190) {
-        return $189(f($190));
+      var $184 = maybe([])(singleton2);
+      return function($185) {
+        return $184(f($185));
       };
     })());
   };
@@ -4269,25 +4333,25 @@
     };
     return Exponential2;
   })();
-  var toStringWith = function(v) {
-    if (v instanceof Precision) {
-      return toPrecisionNative(v.value0);
+  var toStringWith = function(format) {
+    if (format instanceof Precision) {
+      return toPrecisionNative(format.value0);
     }
     ;
-    if (v instanceof Fixed) {
-      return toFixedNative(v.value0);
+    if (format instanceof Fixed) {
+      return toFixedNative(format.value0);
     }
     ;
-    if (v instanceof Exponential) {
-      return toExponentialNative(v.value0);
+    if (format instanceof Exponential) {
+      return toExponentialNative(format.value0);
     }
     ;
-    throw new Error("Failed pattern match at Data.Number.Format (line 59, column 1 - line 59, column 43): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Data.Number.Format (line 60, column 23 - line 63, column 41): " + [format.constructor.name]);
   };
   var fixed = /* @__PURE__ */ (function() {
-    var $9 = clamp2(0)(20);
-    return function($10) {
-      return Fixed.create($9($10));
+    var $8 = clamp2(0)(20);
+    return function($9) {
+      return Fixed.create($8($9));
     };
   })();
 
@@ -4396,104 +4460,19 @@
     ;
     throw new Error("Failed pattern match at Data.Int (line 72, column 1 - line 72, column 29): " + [x2.constructor.name]);
   };
-  var round2 = function($37) {
-    return unsafeClamp(round($37));
+  var round2 = function($35) {
+    return unsafeClamp(round($35));
   };
-  var floor2 = function($39) {
-    return unsafeClamp(floor($39));
+  var floor2 = function($37) {
+    return unsafeClamp(floor($37));
   };
-  var ceil2 = function($40) {
-    return unsafeClamp(ceil($40));
+  var ceil2 = function($38) {
+    return unsafeClamp(ceil($38));
   };
 
   // output/Data.FoldableWithIndex/index.js
-  var foldr8 = /* @__PURE__ */ foldr(foldableArray);
-  var mapWithIndex3 = /* @__PURE__ */ mapWithIndex(functorWithIndexArray);
-  var foldl8 = /* @__PURE__ */ foldl(foldableArray);
   var foldrWithIndex = function(dict) {
     return dict.foldrWithIndex;
-  };
-  var foldMapWithIndexDefaultR = function(dictFoldableWithIndex) {
-    var foldrWithIndex1 = foldrWithIndex(dictFoldableWithIndex);
-    return function(dictMonoid) {
-      var append29 = append(dictMonoid.Semigroup0());
-      var mempty2 = mempty(dictMonoid);
-      return function(f) {
-        return foldrWithIndex1(function(i2) {
-          return function(x2) {
-            return function(acc) {
-              return append29(f(i2)(x2))(acc);
-            };
-          };
-        })(mempty2);
-      };
-    };
-  };
-  var foldableWithIndexArray = {
-    foldrWithIndex: function(f) {
-      return function(z) {
-        var $291 = foldr8(function(v) {
-          return function(y2) {
-            return f(v.value0)(v.value1)(y2);
-          };
-        })(z);
-        var $292 = mapWithIndex3(Tuple.create);
-        return function($293) {
-          return $291($292($293));
-        };
-      };
-    },
-    foldlWithIndex: function(f) {
-      return function(z) {
-        var $294 = foldl8(function(y2) {
-          return function(v) {
-            return f(v.value0)(y2)(v.value1);
-          };
-        })(z);
-        var $295 = mapWithIndex3(Tuple.create);
-        return function($296) {
-          return $294($295($296));
-        };
-      };
-    },
-    foldMapWithIndex: function(dictMonoid) {
-      return foldMapWithIndexDefaultR(foldableWithIndexArray)(dictMonoid);
-    },
-    Foldable0: function() {
-      return foldableArray;
-    }
-  };
-
-  // output/Data.TraversableWithIndex/index.js
-  var traverseWithIndexDefault = function(dictTraversableWithIndex) {
-    var sequence2 = sequence(dictTraversableWithIndex.Traversable2());
-    var mapWithIndex4 = mapWithIndex(dictTraversableWithIndex.FunctorWithIndex0());
-    return function(dictApplicative) {
-      var sequence12 = sequence2(dictApplicative);
-      return function(f) {
-        var $174 = mapWithIndex4(f);
-        return function($175) {
-          return sequence12($174($175));
-        };
-      };
-    };
-  };
-  var traverseWithIndex = function(dict) {
-    return dict.traverseWithIndex;
-  };
-  var traversableWithIndexArray = {
-    traverseWithIndex: function(dictApplicative) {
-      return traverseWithIndexDefault(traversableWithIndexArray)(dictApplicative);
-    },
-    FunctorWithIndex0: function() {
-      return functorWithIndexArray;
-    },
-    FoldableWithIndex1: function() {
-      return foldableWithIndexArray;
-    },
-    Traversable2: function() {
-      return traversableArray;
-    }
   };
 
   // output/Data.NonEmpty/index.js
@@ -4545,58 +4524,58 @@
     return new Cons(v.value0, v.value1);
   };
   var listMap = function(f) {
-    var chunkedRevMap = function($copy_v) {
-      return function($copy_v1) {
-        var $tco_var_v = $copy_v;
+    var chunkedRevMap = function($copy_chunksAcc) {
+      return function($copy_list) {
+        var $tco_var_chunksAcc = $copy_chunksAcc;
         var $tco_done = false;
         var $tco_result;
-        function $tco_loop(v, v1) {
-          if (v1 instanceof Cons && (v1.value1 instanceof Cons && v1.value1.value1 instanceof Cons)) {
-            $tco_var_v = new Cons(v1, v);
-            $copy_v1 = v1.value1.value1.value1;
+        function $tco_loop(chunksAcc, list) {
+          if (list instanceof Cons && (list.value1 instanceof Cons && list.value1.value1 instanceof Cons)) {
+            $tco_var_chunksAcc = new Cons(list, chunksAcc);
+            $copy_list = list.value1.value1.value1;
             return;
           }
           ;
-          var unrolledMap = function(v2) {
-            if (v2 instanceof Cons && (v2.value1 instanceof Cons && v2.value1.value1 instanceof Nil)) {
-              return new Cons(f(v2.value0), new Cons(f(v2.value1.value0), Nil.value));
+          var unrolledMap = function(rest) {
+            if (rest instanceof Cons && (rest.value1 instanceof Cons && rest.value1.value1 instanceof Nil)) {
+              return new Cons(f(rest.value0), new Cons(f(rest.value1.value0), Nil.value));
             }
             ;
-            if (v2 instanceof Cons && v2.value1 instanceof Nil) {
-              return new Cons(f(v2.value0), Nil.value);
+            if (rest instanceof Cons && rest.value1 instanceof Nil) {
+              return new Cons(f(rest.value0), Nil.value);
             }
             ;
             return Nil.value;
           };
-          var reverseUnrolledMap = function($copy_v2) {
-            return function($copy_v3) {
-              var $tco_var_v2 = $copy_v2;
+          var reverseUnrolledMap = function($copy_chunks) {
+            return function($copy_acc) {
+              var $tco_var_chunks = $copy_chunks;
               var $tco_done1 = false;
               var $tco_result2;
-              function $tco_loop2(v2, v3) {
-                if (v2 instanceof Cons && (v2.value0 instanceof Cons && (v2.value0.value1 instanceof Cons && v2.value0.value1.value1 instanceof Cons))) {
-                  $tco_var_v2 = v2.value1;
-                  $copy_v3 = new Cons(f(v2.value0.value0), new Cons(f(v2.value0.value1.value0), new Cons(f(v2.value0.value1.value1.value0), v3)));
+              function $tco_loop2(chunks, acc) {
+                if (chunks instanceof Cons && (chunks.value0 instanceof Cons && (chunks.value0.value1 instanceof Cons && chunks.value0.value1.value1 instanceof Cons))) {
+                  $tco_var_chunks = chunks.value1;
+                  $copy_acc = new Cons(f(chunks.value0.value0), new Cons(f(chunks.value0.value1.value0), new Cons(f(chunks.value0.value1.value1.value0), acc)));
                   return;
                 }
                 ;
                 $tco_done1 = true;
-                return v3;
+                return acc;
               }
               ;
               while (!$tco_done1) {
-                $tco_result2 = $tco_loop2($tco_var_v2, $copy_v3);
+                $tco_result2 = $tco_loop2($tco_var_chunks, $copy_acc);
               }
               ;
               return $tco_result2;
             };
           };
           $tco_done = true;
-          return reverseUnrolledMap(v)(unrolledMap(v1));
+          return reverseUnrolledMap(chunksAcc)(unrolledMap(list));
         }
         ;
         while (!$tco_done) {
-          $tco_result = $tco_loop($tco_var_v, $copy_v1);
+          $tco_result = $tco_loop($tco_var_chunksAcc, $copy_list);
         }
         ;
         return $tco_result;
@@ -4611,28 +4590,28 @@
     foldr: function(f) {
       return function(b2) {
         var rev3 = (function() {
-          var go2 = function($copy_v) {
-            return function($copy_v1) {
-              var $tco_var_v = $copy_v;
+          var go2 = function($copy_acc) {
+            return function($copy_list) {
+              var $tco_var_acc = $copy_acc;
               var $tco_done = false;
               var $tco_result;
-              function $tco_loop(v, v1) {
-                if (v1 instanceof Nil) {
+              function $tco_loop(acc, list) {
+                if (list instanceof Nil) {
                   $tco_done = true;
-                  return v;
+                  return acc;
                 }
                 ;
-                if (v1 instanceof Cons) {
-                  $tco_var_v = new Cons(v1.value0, v);
-                  $copy_v1 = v1.value1;
+                if (list instanceof Cons) {
+                  $tco_var_acc = new Cons(list.value0, acc);
+                  $copy_list = list.value1;
                   return;
                 }
                 ;
-                throw new Error("Failed pattern match at Data.List.Types (line 107, column 7 - line 107, column 23): " + [v.constructor.name, v1.constructor.name]);
+                throw new Error("Failed pattern match at Data.List.Types (line 113, column 21 - line 115, column 34): " + [list.constructor.name]);
               }
               ;
               while (!$tco_done) {
-                $tco_result = $tco_loop($tco_var_v, $copy_v1);
+                $tco_result = $tco_loop($tco_var_acc, $copy_list);
               }
               ;
               return $tco_result;
@@ -4640,9 +4619,9 @@
           };
           return go2(Nil.value);
         })();
-        var $284 = foldl(foldableList)(flip(f))(b2);
-        return function($285) {
-          return $284(rev3($285));
+        var $259 = foldl(foldableList)(flip(f))(b2);
+        return function($260) {
+          return $259(rev3($260));
         };
       };
     },
@@ -4664,7 +4643,7 @@
               return;
             }
             ;
-            throw new Error("Failed pattern match at Data.List.Types (line 111, column 12 - line 113, column 30): " + [v.constructor.name]);
+            throw new Error("Failed pattern match at Data.List.Types (line 118, column 12 - line 120, column 30): " + [v.constructor.name]);
           }
           ;
           while (!$tco_done1) {
@@ -4681,19 +4660,19 @@
       var mempty2 = mempty(dictMonoid);
       return function(f) {
         return foldl(foldableList)(function(acc) {
-          var $286 = append29(acc);
-          return function($287) {
-            return $286(f($287));
+          var $261 = append29(acc);
+          return function($262) {
+            return $261(f($262));
           };
         })(mempty2);
       };
     }
   };
-  var foldr2 = /* @__PURE__ */ foldr(foldableList);
+  var foldr3 = /* @__PURE__ */ foldr(foldableList);
   var semigroupList = {
     append: function(xs) {
       return function(ys) {
-        return foldr2(Cons.create)(ys)(xs);
+        return foldr3(Cons.create)(ys)(xs);
       };
     }
   };
@@ -4844,7 +4823,7 @@
         return new Node(1 + r2.value0 | 0, 1 + r2.value1 | 0, k, v, l, r2);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 702, column 5 - line 706, column 39): " + [r2.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 707, column 5 - line 711, column 39): " + [r2.constructor.name]);
     }
     ;
     if (l instanceof Node) {
@@ -4863,10 +4842,10 @@
         })() | 0, (1 + l.value1 | 0) + r2.value1 | 0, k, v, l, r2);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 708, column 5 - line 712, column 68): " + [r2.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 713, column 5 - line 717, column 68): " + [r2.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Data.Map.Internal (line 700, column 32 - line 712, column 68): " + [l.constructor.name]);
+    throw new Error("Failed pattern match at Data.Map.Internal (line 705, column 32 - line 717, column 68): " + [l.constructor.name]);
   };
   var toMapIter = /* @__PURE__ */ (function() {
     return flip(IterNode.create)(IterLeaf.value);
@@ -4893,7 +4872,7 @@
               return;
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 940, column 8 - line 946, column 20): " + [v.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 956, column 8 - line 962, column 20): " + [v.constructor.name]);
           }
           ;
           while (!$tco_done) {
@@ -4911,7 +4890,7 @@
       return new Node(1, 1, k, v, Leaf.value, Leaf.value);
     };
   };
-  var unsafeBalancedNode = /* @__PURE__ */ (function() {
+  var $lazy_unsafeBalancedNode = /* @__PURE__ */ $runtime_lazy4("unsafeBalancedNode", "Data.Map.Internal", function() {
     var height9 = function(v) {
       if (v instanceof Leaf) {
         return 0;
@@ -4921,7 +4900,7 @@
         return v.value0;
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 757, column 12 - line 759, column 26): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 773, column 12 - line 775, column 26): " + [v.constructor.name]);
     };
     var rotateLeft = function(k, v, l, rk, rv, rl, rr) {
       if (rl instanceof Node && rl.value0 > height9(rr)) {
@@ -4937,7 +4916,7 @@
       ;
       return unsafeNode(lk, lv, ll, unsafeNode(k, v, lr, r2));
     };
-    return function(k, v, l, r2) {
+    var balance = function(k, v, l, r2) {
       if (l instanceof Leaf) {
         if (r2 instanceof Leaf) {
           return singleton4(k)(v);
@@ -4969,9 +4948,21 @@
         return unsafeNode(k, v, l, r2);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 717, column 40 - line 738, column 34): " + [l.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 733, column 31 - line 754, column 36): " + [l.constructor.name]);
     };
-  })();
+    return function(k, v, l, r2) {
+      if (l instanceof Node && l.value0 > (height9(r2) + 1 | 0)) {
+        return balance(l.value2, l.value3, l.value4, $lazy_unsafeBalancedNode(726)(k, v, l.value5, r2));
+      }
+      ;
+      if (r2 instanceof Node && r2.value0 > (height9(l) + 1 | 0)) {
+        return balance(r2.value2, r2.value3, $lazy_unsafeBalancedNode(728)(k, v, l, r2.value4), r2.value5);
+      }
+      ;
+      return unsafeNode(k, v, l, r2);
+    };
+  });
+  var unsafeBalancedNode = /* @__PURE__ */ $lazy_unsafeBalancedNode(723);
   var $lazy_unsafeSplit = /* @__PURE__ */ $runtime_lazy4("unsafeSplit", "Data.Map.Internal", function() {
     return function(comp, k, m) {
       if (m instanceof Leaf) {
@@ -4981,12 +4972,12 @@
       if (m instanceof Node) {
         var v = comp(k)(m.value2);
         if (v instanceof LT) {
-          var v1 = $lazy_unsafeSplit(793)(comp, k, m.value4);
+          var v1 = $lazy_unsafeSplit(809)(comp, k, m.value4);
           return new Split(v1.value0, v1.value1, unsafeBalancedNode(m.value2, m.value3, v1.value2, m.value5));
         }
         ;
         if (v instanceof GT) {
-          var v1 = $lazy_unsafeSplit(796)(comp, k, m.value5);
+          var v1 = $lazy_unsafeSplit(812)(comp, k, m.value5);
           return new Split(v1.value0, unsafeBalancedNode(m.value2, m.value3, m.value4, v1.value1), v1.value2);
         }
         ;
@@ -4994,13 +4985,13 @@
           return new Split(new Just(m.value3), m.value4, m.value5);
         }
         ;
-        throw new Error("Failed pattern match at Data.Map.Internal (line 791, column 5 - line 799, column 30): " + [v.constructor.name]);
+        throw new Error("Failed pattern match at Data.Map.Internal (line 807, column 5 - line 815, column 30): " + [v.constructor.name]);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 787, column 34 - line 799, column 30): " + [m.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 803, column 34 - line 815, column 30): " + [m.constructor.name]);
     };
   });
-  var unsafeSplit = /* @__PURE__ */ $lazy_unsafeSplit(786);
+  var unsafeSplit = /* @__PURE__ */ $lazy_unsafeSplit(802);
   var $lazy_unsafeSplitLast = /* @__PURE__ */ $runtime_lazy4("unsafeSplitLast", "Data.Map.Internal", function() {
     return function(k, v, l, r2) {
       if (r2 instanceof Leaf) {
@@ -5008,14 +4999,14 @@
       }
       ;
       if (r2 instanceof Node) {
-        var v1 = $lazy_unsafeSplitLast(779)(r2.value2, r2.value3, r2.value4, r2.value5);
+        var v1 = $lazy_unsafeSplitLast(795)(r2.value2, r2.value3, r2.value4, r2.value5);
         return new SplitLast(v1.value0, v1.value1, unsafeBalancedNode(k, v, l, v1.value2));
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 776, column 37 - line 780, column 57): " + [r2.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 792, column 37 - line 796, column 57): " + [r2.constructor.name]);
     };
   });
-  var unsafeSplitLast = /* @__PURE__ */ $lazy_unsafeSplitLast(775);
+  var unsafeSplitLast = /* @__PURE__ */ $lazy_unsafeSplitLast(791);
   var unsafeJoinNodes = function(v, v1) {
     if (v instanceof Leaf) {
       return v1;
@@ -5026,58 +5017,8 @@
       return unsafeBalancedNode(v2.value0, v2.value1, v2.value2, v1);
     }
     ;
-    throw new Error("Failed pattern match at Data.Map.Internal (line 764, column 25 - line 768, column 38): " + [v.constructor.name, v1.constructor.name]);
+    throw new Error("Failed pattern match at Data.Map.Internal (line 780, column 25 - line 784, column 38): " + [v.constructor.name, v1.constructor.name]);
   };
-  var $lazy_unsafeDifference = /* @__PURE__ */ $runtime_lazy4("unsafeDifference", "Data.Map.Internal", function() {
-    return function(comp, l, r2) {
-      if (l instanceof Leaf) {
-        return Leaf.value;
-      }
-      ;
-      if (r2 instanceof Leaf) {
-        return l;
-      }
-      ;
-      if (r2 instanceof Node) {
-        var v = unsafeSplit(comp, r2.value2, l);
-        var l$prime = $lazy_unsafeDifference(841)(comp, v.value1, r2.value4);
-        var r$prime = $lazy_unsafeDifference(842)(comp, v.value2, r2.value5);
-        return unsafeJoinNodes(l$prime, r$prime);
-      }
-      ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 836, column 39 - line 843, column 33): " + [l.constructor.name, r2.constructor.name]);
-    };
-  });
-  var unsafeDifference = /* @__PURE__ */ $lazy_unsafeDifference(835);
-  var $lazy_unsafeIntersectionWith = /* @__PURE__ */ $runtime_lazy4("unsafeIntersectionWith", "Data.Map.Internal", function() {
-    return function(comp, app, l, r2) {
-      if (l instanceof Leaf) {
-        return Leaf.value;
-      }
-      ;
-      if (r2 instanceof Leaf) {
-        return Leaf.value;
-      }
-      ;
-      if (r2 instanceof Node) {
-        var v = unsafeSplit(comp, r2.value2, l);
-        var l$prime = $lazy_unsafeIntersectionWith(825)(comp, app, v.value1, r2.value4);
-        var r$prime = $lazy_unsafeIntersectionWith(826)(comp, app, v.value2, r2.value5);
-        if (v.value0 instanceof Just) {
-          return unsafeBalancedNode(r2.value2, app(v.value0.value0)(r2.value3), l$prime, r$prime);
-        }
-        ;
-        if (v.value0 instanceof Nothing) {
-          return unsafeJoinNodes(l$prime, r$prime);
-        }
-        ;
-        throw new Error("Failed pattern match at Data.Map.Internal (line 827, column 5 - line 831, column 37): " + [v.value0.constructor.name]);
-      }
-      ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 820, column 49 - line 831, column 37): " + [l.constructor.name, r2.constructor.name]);
-    };
-  });
-  var unsafeIntersectionWith = /* @__PURE__ */ $lazy_unsafeIntersectionWith(819);
   var $lazy_unsafeUnionWith = /* @__PURE__ */ $runtime_lazy4("unsafeUnionWith", "Data.Map.Internal", function() {
     return function(comp, app, l, r2) {
       if (l instanceof Leaf) {
@@ -5090,8 +5031,8 @@
       ;
       if (r2 instanceof Node) {
         var v = unsafeSplit(comp, r2.value2, l);
-        var l$prime = $lazy_unsafeUnionWith(809)(comp, app, v.value1, r2.value4);
-        var r$prime = $lazy_unsafeUnionWith(810)(comp, app, v.value2, r2.value5);
+        var l$prime = $lazy_unsafeUnionWith(825)(comp, app, v.value1, r2.value4);
+        var r$prime = $lazy_unsafeUnionWith(826)(comp, app, v.value2, r2.value5);
         if (v.value0 instanceof Just) {
           return unsafeBalancedNode(r2.value2, app(v.value0.value0)(r2.value3), l$prime, r$prime);
         }
@@ -5100,13 +5041,13 @@
           return unsafeBalancedNode(r2.value2, r2.value3, l$prime, r$prime);
         }
         ;
-        throw new Error("Failed pattern match at Data.Map.Internal (line 811, column 5 - line 815, column 46): " + [v.value0.constructor.name]);
+        throw new Error("Failed pattern match at Data.Map.Internal (line 827, column 5 - line 831, column 46): " + [v.value0.constructor.name]);
       }
       ;
-      throw new Error("Failed pattern match at Data.Map.Internal (line 804, column 42 - line 815, column 46): " + [l.constructor.name, r2.constructor.name]);
+      throw new Error("Failed pattern match at Data.Map.Internal (line 820, column 42 - line 831, column 46): " + [l.constructor.name, r2.constructor.name]);
     };
   });
-  var unsafeUnionWith = /* @__PURE__ */ $lazy_unsafeUnionWith(803);
+  var unsafeUnionWith = /* @__PURE__ */ $lazy_unsafeUnionWith(819);
   var unionWith = function(dictOrd) {
     var compare8 = compare(dictOrd);
     return function(app) {
@@ -5160,10 +5101,10 @@
               return true;
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 459, column 7 - line 462, column 19): " + [v1.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 464, column 7 - line 467, column 19): " + [v1.constructor.name]);
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 456, column 8 - line 462, column 19): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 461, column 8 - line 467, column 19): " + [v.constructor.name]);
         }
         ;
         while (!$tco_done) {
@@ -5204,10 +5145,10 @@
               return new Just(v.value3);
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 283, column 7 - line 286, column 22): " + [v1.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 286, column 7 - line 289, column 22): " + [v1.constructor.name]);
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 280, column 8 - line 286, column 22): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 283, column 8 - line 289, column 22): " + [v.constructor.name]);
         }
         ;
         while (!$tco_done) {
@@ -5243,7 +5184,7 @@
             return;
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 951, column 13 - line 958, column 48): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 967, column 13 - line 974, column 48): " + [v.constructor.name]);
         }
         ;
         while (!$tco_done) {
@@ -5265,9 +5206,9 @@
     });
   })();
   var toUnfoldable = function(dictUnfoldable) {
-    var $784 = unfoldr(dictUnfoldable)(stepUnfoldr);
-    return function($785) {
-      return $784(toMapIter($785));
+    var $798 = unfoldr(dictUnfoldable)(stepUnfoldr);
+    return function($799) {
+      return $798(toMapIter($799));
     };
   };
   var isEmpty = function(v) {
@@ -5276,19 +5217,6 @@
     }
     ;
     return false;
-  };
-  var intersectionWith = function(dictOrd) {
-    var compare8 = compare(dictOrd);
-    return function(app) {
-      return function(m1) {
-        return function(m2) {
-          return unsafeIntersectionWith(compare8, app, m1, m2);
-        };
-      };
-    };
-  };
-  var intersection = function(dictOrd) {
-    return intersectionWith(dictOrd)($$const);
   };
   var insertWith = function(dictOrd) {
     var compare8 = compare(dictOrd);
@@ -5314,10 +5242,10 @@
                 return new Node(v1.value0, v1.value1, k, app(v1.value3)(v), v1.value4, v1.value5);
               }
               ;
-              throw new Error("Failed pattern match at Data.Map.Internal (line 486, column 7 - line 489, column 44): " + [v2.constructor.name]);
+              throw new Error("Failed pattern match at Data.Map.Internal (line 491, column 7 - line 494, column 44): " + [v2.constructor.name]);
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 483, column 8 - line 489, column 44): " + [v1.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 488, column 8 - line 494, column 44): " + [v1.constructor.name]);
           };
           return go2;
         };
@@ -5347,10 +5275,10 @@
               return new Node(v1.value0, v1.value1, k, v, v1.value4, v1.value5);
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 471, column 7 - line 474, column 35): " + [v2.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 476, column 7 - line 479, column 35): " + [v2.constructor.name]);
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 468, column 8 - line 474, column 35): " + [v1.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 473, column 8 - line 479, column 35): " + [v1.constructor.name]);
         };
         return go2;
       };
@@ -5367,7 +5295,7 @@
           return new Node(v.value0, v.value1, v.value2, f(v.value3), go2(v.value4), go2(v.value5));
         }
         ;
-        throw new Error("Failed pattern match at Data.Map.Internal (line 147, column 10 - line 150, column 39): " + [v.constructor.name]);
+        throw new Error("Failed pattern match at Data.Map.Internal (line 149, column 10 - line 152, column 39): " + [v.constructor.name]);
       };
       return go2;
     }
@@ -5382,13 +5310,13 @@
             }
             ;
             if (m$prime instanceof Node) {
-              return $lazy_go(172)(m$prime.value4, f(m$prime.value3)($lazy_go(172)(m$prime.value5, z$prime)));
+              return $lazy_go(174)(m$prime.value4, f(m$prime.value3)($lazy_go(174)(m$prime.value5, z$prime)));
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 169, column 26 - line 172, column 43): " + [m$prime.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 171, column 26 - line 174, column 43): " + [m$prime.constructor.name]);
           };
         });
-        var go2 = $lazy_go(169);
+        var go2 = $lazy_go(171);
         return function(m) {
           return go2(m, z);
         };
@@ -5403,13 +5331,13 @@
             }
             ;
             if (m$prime instanceof Node) {
-              return $lazy_go(178)(f($lazy_go(178)(z$prime, m$prime.value4))(m$prime.value3), m$prime.value5);
+              return $lazy_go(180)(f($lazy_go(180)(z$prime, m$prime.value4))(m$prime.value3), m$prime.value5);
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 175, column 26 - line 178, column 43): " + [m$prime.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 177, column 26 - line 180, column 43): " + [m$prime.constructor.name]);
           };
         });
-        var go2 = $lazy_go(175);
+        var go2 = $lazy_go(177);
         return function(m) {
           return go2(z, m);
         };
@@ -5428,7 +5356,7 @@
             return append111(go2(v.value4))(append111(f(v.value3))(go2(v.value5)));
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 181, column 10 - line 184, column 28): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 183, column 10 - line 186, column 28): " + [v.constructor.name]);
         };
         return go2;
       };
@@ -5444,13 +5372,13 @@
             }
             ;
             if (m$prime instanceof Node) {
-              return $lazy_go(192)(m$prime.value4, f(m$prime.value2)(m$prime.value3)($lazy_go(192)(m$prime.value5, z$prime)));
+              return $lazy_go(194)(m$prime.value4, f(m$prime.value2)(m$prime.value3)($lazy_go(194)(m$prime.value5, z$prime)));
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 189, column 26 - line 192, column 45): " + [m$prime.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 191, column 26 - line 194, column 45): " + [m$prime.constructor.name]);
           };
         });
-        var go2 = $lazy_go(189);
+        var go2 = $lazy_go(191);
         return function(m) {
           return go2(m, z);
         };
@@ -5465,13 +5393,13 @@
             }
             ;
             if (m$prime instanceof Node) {
-              return $lazy_go(198)(f(m$prime.value2)($lazy_go(198)(z$prime, m$prime.value4))(m$prime.value3), m$prime.value5);
+              return $lazy_go(200)(f(m$prime.value2)($lazy_go(200)(z$prime, m$prime.value4))(m$prime.value3), m$prime.value5);
             }
             ;
-            throw new Error("Failed pattern match at Data.Map.Internal (line 195, column 26 - line 198, column 45): " + [m$prime.constructor.name]);
+            throw new Error("Failed pattern match at Data.Map.Internal (line 197, column 26 - line 200, column 45): " + [m$prime.constructor.name]);
           };
         });
-        var go2 = $lazy_go(195);
+        var go2 = $lazy_go(197);
         return function(m) {
           return go2(z, m);
         };
@@ -5490,7 +5418,7 @@
             return append111(go2(v.value4))(append111(f(v.value2)(v.value3))(go2(v.value5)));
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 201, column 10 - line 204, column 30): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 203, column 10 - line 206, column 30): " + [v.constructor.name]);
         };
         return go2;
       };
@@ -5512,24 +5440,16 @@
     return Leaf.value;
   })();
   var fromFoldable2 = function(dictOrd) {
-    var insert15 = insert(dictOrd);
+    var insert16 = insert(dictOrd);
     return function(dictFoldable) {
       return foldl(dictFoldable)(function(m) {
         return function(v) {
-          return insert15(v.value0)(v.value1)(m);
+          return insert16(v.value0)(v.value1)(m);
         };
       })(empty2);
     };
   };
-  var difference = function(dictOrd) {
-    var compare8 = compare(dictOrd);
-    return function(m1) {
-      return function(m2) {
-        return unsafeDifference(compare8, m1, m2);
-      };
-    };
-  };
-  var $$delete = function(dictOrd) {
+  var $$delete2 = function(dictOrd) {
     var compare8 = compare(dictOrd);
     return function(k) {
       var go2 = function(v) {
@@ -5551,10 +5471,10 @@
             return unsafeJoinNodes(v.value4, v.value5);
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 498, column 7 - line 501, column 43): " + [v1.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 503, column 7 - line 506, column 43): " + [v1.constructor.name]);
         }
         ;
-        throw new Error("Failed pattern match at Data.Map.Internal (line 495, column 8 - line 501, column 43): " + [v.constructor.name]);
+        throw new Error("Failed pattern match at Data.Map.Internal (line 500, column 8 - line 506, column 43): " + [v.constructor.name]);
       };
       return go2;
     };
@@ -5574,7 +5494,7 @@
             return unsafeBalancedNode(k, v2.value0, v.value1, v.value2);
           }
           ;
-          throw new Error("Failed pattern match at Data.Map.Internal (line 514, column 3 - line 518, column 41): " + [v2.constructor.name]);
+          throw new Error("Failed pattern match at Data.Map.Internal (line 519, column 3 - line 523, column 41): " + [v2.constructor.name]);
         };
       };
     };
@@ -5605,19 +5525,19 @@
   // output/Data.List/index.js
   var map9 = /* @__PURE__ */ map(functorMaybe);
   var foldl3 = /* @__PURE__ */ foldl(foldableList);
-  var uncons2 = function(v) {
-    if (v instanceof Nil) {
+  var uncons2 = function(list) {
+    if (list instanceof Nil) {
       return Nothing.value;
     }
     ;
-    if (v instanceof Cons) {
+    if (list instanceof Cons) {
       return new Just({
-        head: v.value0,
-        tail: v.value1
+        head: list.value0,
+        tail: list.value1
       });
     }
     ;
-    throw new Error("Failed pattern match at Data.List (line 259, column 1 - line 259, column 66): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Data.List (line 270, column 15 - line 272, column 39): " + [list.constructor.name]);
   };
   var toUnfoldable2 = function(dictUnfoldable) {
     return unfoldr(dictUnfoldable)(function(xs) {
@@ -5627,28 +5547,28 @@
     });
   };
   var reverse2 = /* @__PURE__ */ (function() {
-    var go2 = function($copy_v) {
-      return function($copy_v1) {
-        var $tco_var_v = $copy_v;
+    var go2 = function($copy_acc) {
+      return function($copy_list) {
+        var $tco_var_acc = $copy_acc;
         var $tco_done = false;
         var $tco_result;
-        function $tco_loop(v, v1) {
-          if (v1 instanceof Nil) {
+        function $tco_loop(acc, list) {
+          if (list instanceof Nil) {
             $tco_done = true;
-            return v;
+            return acc;
           }
           ;
-          if (v1 instanceof Cons) {
-            $tco_var_v = new Cons(v1.value0, v);
-            $copy_v1 = v1.value1;
+          if (list instanceof Cons) {
+            $tco_var_acc = new Cons(list.value0, acc);
+            $copy_list = list.value1;
             return;
           }
           ;
-          throw new Error("Failed pattern match at Data.List (line 368, column 3 - line 368, column 19): " + [v.constructor.name, v1.constructor.name]);
+          throw new Error("Failed pattern match at Data.List (line 387, column 17 - line 389, column 30): " + [list.constructor.name]);
         }
         ;
         while (!$tco_done) {
-          $tco_result = $tco_loop($tco_var_v, $copy_v1);
+          $tco_result = $tco_loop($tco_var_acc, $copy_list);
         }
         ;
         return $tco_result;
@@ -5659,36 +5579,36 @@
   var zipWith2 = function(f) {
     return function(xs) {
       return function(ys) {
-        var go2 = function($copy_v) {
-          return function($copy_v1) {
-            return function($copy_v2) {
-              var $tco_var_v = $copy_v;
-              var $tco_var_v1 = $copy_v1;
+        var go2 = function($copy_left) {
+          return function($copy_right) {
+            return function($copy_acc) {
+              var $tco_var_left = $copy_left;
+              var $tco_var_right = $copy_right;
               var $tco_done = false;
               var $tco_result;
-              function $tco_loop(v, v1, v2) {
-                if (v instanceof Nil) {
+              function $tco_loop(left, right, acc) {
+                if (left instanceof Nil) {
                   $tco_done = true;
-                  return v2;
+                  return acc;
                 }
                 ;
-                if (v1 instanceof Nil) {
+                if (right instanceof Nil) {
                   $tco_done = true;
-                  return v2;
+                  return acc;
                 }
                 ;
-                if (v instanceof Cons && v1 instanceof Cons) {
-                  $tco_var_v = v.value1;
-                  $tco_var_v1 = v1.value1;
-                  $copy_v2 = new Cons(f(v.value0)(v1.value0), v2);
+                if (left instanceof Cons && right instanceof Cons) {
+                  $tco_var_left = left.value1;
+                  $tco_var_right = right.value1;
+                  $copy_acc = new Cons(f(left.value0)(right.value0), acc);
                   return;
                 }
                 ;
-                throw new Error("Failed pattern match at Data.List (line 779, column 3 - line 779, column 21): " + [v.constructor.name, v1.constructor.name, v2.constructor.name]);
+                throw new Error("Failed pattern match at Data.List (line 819, column 23 - line 822, column 45): " + [left.constructor.name, right.constructor.name]);
               }
               ;
               while (!$tco_done) {
-                $tco_result = $tco_loop($tco_var_v, $tco_var_v1, $copy_v2);
+                $tco_result = $tco_loop($tco_var_left, $tco_var_right, $copy_acc);
               }
               ;
               return $tco_result;
@@ -5699,8 +5619,8 @@
       };
     };
   };
-  var $$null2 = function(v) {
-    if (v instanceof Nil) {
+  var $$null2 = function(xs) {
+    if (xs instanceof Nil) {
       return true;
     }
     ;
@@ -5724,23 +5644,20 @@
     return keys(v);
   };
   var toUnfoldable3 = function(dictUnfoldable) {
-    var $96 = toUnfoldable2(dictUnfoldable);
-    return function($97) {
-      return $96(toList2($97));
+    var $102 = toUnfoldable2(dictUnfoldable);
+    return function($103) {
+      return $102(toList2($103));
     };
   };
   var member2 = function(dictOrd) {
     return coerce3(member(dictOrd));
   };
   var isEmpty2 = /* @__PURE__ */ coerce3(isEmpty);
-  var intersection2 = function(dictOrd) {
-    return coerce3(intersection(dictOrd));
-  };
   var insert2 = function(dictOrd) {
-    var insert15 = insert(dictOrd);
+    var insert16 = insert(dictOrd);
     return function(a2) {
       return function(v) {
-        return insert15(a2)(unit)(v);
+        return insert16(a2)(unit)(v);
       };
     };
   };
@@ -5748,19 +5665,16 @@
   var fromFoldable4 = function(dictFoldable) {
     var foldl23 = foldl(dictFoldable);
     return function(dictOrd) {
-      var insert15 = insert2(dictOrd);
+      var insert16 = insert2(dictOrd);
       return foldl23(function(m) {
         return function(a2) {
-          return insert15(a2)(m);
+          return insert16(a2)(m);
         };
       })(empty3);
     };
   };
-  var difference2 = function(dictOrd) {
-    return coerce3(difference(dictOrd));
-  };
-  var $$delete2 = function(dictOrd) {
-    return coerce3($$delete(dictOrd));
+  var $$delete3 = function(dictOrd) {
+    return coerce3($$delete2(dictOrd));
   };
 
   // output/Data.Graph.Weighted/index.js
@@ -5768,35 +5682,81 @@
   var map10 = /* @__PURE__ */ map(functorArray);
   var toUnfoldable4 = /* @__PURE__ */ toUnfoldable3(unfoldableArray);
   var toUnfoldable1 = /* @__PURE__ */ toUnfoldable(unfoldableArray);
+  var map13 = /* @__PURE__ */ map(functorMap);
+  var fromFoldable1 = /* @__PURE__ */ fromFoldable(foldableList);
   var foldl4 = /* @__PURE__ */ foldl(foldableArray);
   var toSimpleGraph = function(dictOrd) {
-    var fromFoldable112 = fromFoldable5(dictOrd);
-    var fromFoldable26 = fromFoldable2(dictOrd)(foldableArray);
+    var fromFoldable28 = fromFoldable5(dictOrd);
+    var fromFoldable35 = fromFoldable2(dictOrd)(foldableArray);
     return function(v) {
       var convertEntry = function(v1) {
-        return new Tuple(v1.value0, fromFoldable112(map10(function(v2) {
+        return new Tuple(v1.value0, fromFoldable28(map10(function(v2) {
           return v2.target;
         })(v1.value1)));
       };
       return {
         nodes: toUnfoldable4(v.nodeSet),
-        edges: fromFoldable26(map10(convertEntry)(toUnfoldable1(v.forward)))
+        edges: fromFoldable35(map10(convertEntry)(toUnfoldable1(v.forward)))
       };
     };
   };
   var outgoing = function(dictOrd) {
-    var lookup19 = lookup(dictOrd);
+    var lookup20 = lookup(dictOrd);
     return function(node) {
       return function(v) {
-        return fromMaybe([])(lookup19(node)(v.forward));
+        return fromMaybe([])(lookup20(node)(v.forward));
       };
     };
   };
   var incoming = function(dictOrd) {
-    var lookup19 = lookup(dictOrd);
+    var lookup20 = lookup(dictOrd);
     return function(node) {
       return function(v) {
-        return fromMaybe([])(lookup19(node)(v.reverse));
+        return fromMaybe([])(lookup20(node)(v.reverse));
+      };
+    };
+  };
+  var fromEdges = function(dictOrd) {
+    var alter3 = alter(dictOrd);
+    var insert16 = insert2(dictOrd);
+    return function(edgeArray) {
+      var inOrder = map13(function($87) {
+        return reverse(fromFoldable1($87));
+      });
+      var gather2 = function(key) {
+        return function(entry) {
+          return alter3((function() {
+            var $88 = Cons.create(entry);
+            var $89 = fromMaybe(Nil.value);
+            return function($90) {
+              return Just.create($88($89($90)));
+            };
+          })())(key);
+        };
+      };
+      return {
+        nodeSet: foldl4(function(found) {
+          return function(edge) {
+            return insert16(edge.source)(insert16(edge.target)(found));
+          };
+        })(empty3)(edgeArray),
+        edgeList: edgeArray,
+        forward: inOrder(foldl4(function(found) {
+          return function(edge) {
+            return gather2(edge.source)({
+              target: edge.target,
+              weight: edge.weight
+            })(found);
+          };
+        })(empty2)(edgeArray)),
+        reverse: inOrder(foldl4(function(found) {
+          return function(edge) {
+            return gather2(edge.target)({
+              source: edge.source,
+              weight: edge.weight
+            })(found);
+          };
+        })(empty2)(edgeArray))
       };
     };
   };
@@ -5810,9 +5770,9 @@
     return v.edgeList;
   };
   var addEdge = function(dictOrd) {
-    var insert15 = insert2(dictOrd);
+    var insert16 = insert2(dictOrd);
     var alter3 = alter(dictOrd);
-    return function(source2) {
+    return function(source3) {
       return function(target6) {
         return function(weight) {
           return function(v) {
@@ -5833,7 +5793,7 @@
                     }));
                   }
                   ;
-                  throw new Error("Failed pattern match at Data.Graph.Weighted (line 87, column 5 - line 87, column 143): " + [v1.constructor.name, v2.constructor.name, v3.constructor.name]);
+                  throw new Error("Failed pattern match at Data.Graph.Weighted (line 101, column 5 - line 101, column 143): " + [v1.constructor.name, v2.constructor.name, v3.constructor.name]);
                 };
               };
             };
@@ -5854,33 +5814,23 @@
                     }));
                   }
                   ;
-                  throw new Error("Failed pattern match at Data.Graph.Weighted (line 83, column 5 - line 83, column 143): " + [v1.constructor.name, v2.constructor.name, v3.constructor.name]);
+                  throw new Error("Failed pattern match at Data.Graph.Weighted (line 97, column 5 - line 97, column 143): " + [v1.constructor.name, v2.constructor.name, v3.constructor.name]);
                 };
               };
             };
             return {
-              nodeSet: insert15(source2)(insert15(target6)(v.nodeSet)),
+              nodeSet: insert16(source3)(insert16(target6)(v.nodeSet)),
               edgeList: snoc(v.edgeList)({
-                source: source2,
+                source: source3,
                 target: target6,
                 weight
               }),
-              forward: alter3(addToForward(target6)(weight))(source2)(v.forward),
-              reverse: alter3(addToReverse(source2)(weight))(target6)(v.reverse)
+              forward: alter3(addToForward(target6)(weight))(source3)(v.forward),
+              reverse: alter3(addToReverse(source3)(weight))(target6)(v.reverse)
             };
           };
         };
       };
-    };
-  };
-  var fromEdges = function(dictOrd) {
-    var addEdge1 = addEdge(dictOrd);
-    return function(edgeArray) {
-      return foldl4(function(g) {
-        return function(e) {
-          return addEdge1(e.source)(e.target)(e.weight)(g);
-        };
-      })(empty4)(edgeArray);
     };
   };
 
@@ -6172,7 +6122,7 @@
   };
 
   // output/DataViz.Layout.Abacus.Types/index.js
-  var map13 = /* @__PURE__ */ map(functorArray);
+  var map14 = /* @__PURE__ */ map(functorArray);
   var compare3 = /* @__PURE__ */ compare(ordNumber);
   var Untallied = /* @__PURE__ */ (function() {
     function Untallied2() {
@@ -6357,7 +6307,7 @@
     throw new Error("Failed pattern match at DataViz.Layout.Abacus.Types (line 283, column 18 - line 286, column 24): " + [wire.course.constructor.name]);
   };
   var kindedBy = function(kindOf) {
-    return map13(function(row) {
+    return map14(function(row) {
       return {
         s: row.s,
         t: row.t,
@@ -6484,7 +6434,7 @@
   var mapFlipped2 = /* @__PURE__ */ mapFlipped(functorArray);
   var append12 = /* @__PURE__ */ append(semigroupArray);
   var apply2 = /* @__PURE__ */ apply(applyMaybe);
-  var map14 = /* @__PURE__ */ map(functorMaybe);
+  var map15 = /* @__PURE__ */ map(functorMaybe);
   var routeUnder = function(v) {
     return function(edges2) {
       var stacked2 = foldl2(function(acc) {
@@ -6512,7 +6462,7 @@
       return sortWith2(function(v) {
         return v.index;
       })(catMaybes(mapFlipped2(append12(analysis.endCycles)(analysis.interiorCycles))(function(link3) {
-        return apply2(map14(function(v) {
+        return apply2(map15(function(v) {
           return function(v1) {
             return {
               index: link3.index,
@@ -6553,12 +6503,18 @@
     };
   };
   var head2 = /* @__PURE__ */ adaptMaybe(head);
+  var adaptAny = function(f) {
+    return function($128) {
+      return f(toArray($128));
+    };
+  };
+  var index2 = /* @__PURE__ */ adaptAny(index);
 
   // output/DataViz.Layout.Sankey.Compute/index.js
   var append3 = /* @__PURE__ */ append(semigroupOrdering);
   var compare4 = /* @__PURE__ */ compare(ordNumber);
   var compare12 = /* @__PURE__ */ compare(ordLinkID);
-  var map15 = /* @__PURE__ */ map(functorArray);
+  var map16 = /* @__PURE__ */ map(functorArray);
   var mapFlipped3 = /* @__PURE__ */ mapFlipped(functorArray);
   var fromFoldable7 = /* @__PURE__ */ fromFoldable2(ordNodeID)(foldableArray);
   var insertWith2 = /* @__PURE__ */ insertWith(ordNodeID);
@@ -6569,7 +6525,7 @@
   var get2 = /* @__PURE__ */ get(monadStateStateT2);
   var modify_3 = /* @__PURE__ */ modify_2(monadStateStateT2);
   var toUnfoldable6 = /* @__PURE__ */ toUnfoldable3(unfoldableArray);
-  var fromFoldable1 = /* @__PURE__ */ fromFoldable4(foldableArray);
+  var fromFoldable12 = /* @__PURE__ */ fromFoldable4(foldableArray);
   var mapAccumR2 = /* @__PURE__ */ mapAccumR(traversableArray);
   var add1 = /* @__PURE__ */ add(semiringNumber);
   var div2 = /* @__PURE__ */ div(euclideanRingInt);
@@ -6583,18 +6539,18 @@
   var fromFoldable22 = /* @__PURE__ */ fromFoldable2(ordInt)(foldableArray);
   var sortWith3 = /* @__PURE__ */ sortWith(ordInt);
   var lookup1 = /* @__PURE__ */ lookup(ordInt);
-  var map16 = /* @__PURE__ */ map(functorMaybe);
+  var map17 = /* @__PURE__ */ map(functorMaybe);
   var eq13 = /* @__PURE__ */ eq(eqNodeID);
   var max1 = /* @__PURE__ */ max(ordNumber);
   var insert4 = /* @__PURE__ */ insert(ordNodeID);
   var sortWith12 = /* @__PURE__ */ sortWith(ordNumber);
   var all3 = /* @__PURE__ */ all(foldableArray)(heytingAlgebraBoolean);
   var min3 = /* @__PURE__ */ min(ordNumber);
-  var identity6 = /* @__PURE__ */ identity(categoryFn);
+  var identity7 = /* @__PURE__ */ identity(categoryFn);
   var insert1 = /* @__PURE__ */ insert(ordLinkID);
   var lookup22 = /* @__PURE__ */ lookup(ordLinkID);
   var union3 = /* @__PURE__ */ union2(ordNodeID);
-  var fromFoldable32 = /* @__PURE__ */ fromFoldable1(ordNodeID);
+  var fromFoldable32 = /* @__PURE__ */ fromFoldable12(ordNodeID);
   var mod2 = /* @__PURE__ */ mod(euclideanRingInt);
   var show2 = /* @__PURE__ */ show(showInt);
   var discard2 = /* @__PURE__ */ discard(discardUnit)(bindStateT2);
@@ -6612,7 +6568,7 @@
           return compare12(a2.link.index)(b2.link.index);
         };
       };
-      return map15(function(v) {
+      return map16(function(v) {
         return v.link;
       })(sortBy(order)(mapFlipped3(links)(function(link3) {
         return {
@@ -6635,7 +6591,7 @@
     })(empty2);
   };
   var initialiseSankeyNodes = /* @__PURE__ */ bind3(get2)(function(model) {
-    var sankeyNodes = catMaybes(map15(initialiseSankeyNode(model))(model.nodeOrder));
+    var sankeyNodes = catMaybes(map16(initialiseSankeyNode(model))(model.nodeOrder));
     return modify_3(function(v) {
       var $164 = {};
       for (var $165 in v) {
@@ -6651,11 +6607,11 @@
   });
   var findBackEdges = function(dictOrd) {
     var lookup42 = lookup(dictOrd);
-    var $$delete6 = $$delete2(dictOrd);
+    var $$delete6 = $$delete3(dictOrd);
     var insert32 = insert2(dictOrd);
-    var member12 = member2(dictOrd);
+    var member13 = member2(dictOrd);
     var insert42 = insert2(ordTuple(dictOrd)(dictOrd));
-    var fromFoldable43 = fromFoldable1(dictOrd);
+    var fromFoldable44 = fromFoldable12(dictOrd);
     return function(graph) {
       var targetsOf = function(node) {
         return maybe([])(toUnfoldable6)(lookup42(node)(graph.edges));
@@ -6693,7 +6649,7 @@
               }
               ;
               if (v instanceof Just) {
-                if (member12(v.value0)(search2.open)) {
+                if (member13(v.value0)(search2.open)) {
                   $tco_var_path = new Cons({
                     node: path.value0.node,
                     targets: path.value0.targets,
@@ -6707,7 +6663,7 @@
                   return;
                 }
                 ;
-                if (member12(v.value0)(search2.unseen)) {
+                if (member13(v.value0)(search2.unseen)) {
                   $tco_var_path = new Cons({
                     node: v.value0,
                     targets: targetsOf(v.value0),
@@ -6748,7 +6704,7 @@
       };
       var fromRoot = function(search2) {
         return function(root) {
-          if (member12(root)(search2.unseen)) {
+          if (member13(root)(search2.unseen)) {
             return descend(new Cons({
               node: root,
               targets: targetsOf(root),
@@ -6764,7 +6720,7 @@
         };
       };
       return foldl2(fromRoot)({
-        unseen: fromFoldable43(graph.nodes),
+        unseen: fromFoldable44(graph.nodes),
         open: empty3,
         found: empty3
       })(graph.nodes).found;
@@ -6970,7 +6926,7 @@
           return insertWith2(append13)(l.sourceIndex)([l.value])(acc);
         };
       })(empty2)(allLinks);
-      var updatedNodes = map15(setNodeValue2(model.config.nodeValueStrategy)(incoming3)(outgoing3))(model.sankeyNodes);
+      var updatedNodes = map16(setNodeValue2(model.config.nodeValueStrategy)(incoming3)(outgoing3))(model.sankeyNodes);
       return modify_3(function(v) {
         var $192 = {};
         for (var $193 in v) {
@@ -7037,27 +6993,27 @@
                   return lookup3(id4)(positions);
                 });
               };
-              var columns = map15(map15(function(v) {
+              var columns = map16(map16(function(v) {
                 return v.index;
               }))(columnsOf(nodes));
               var byBreadth = function(end) {
                 return function(positions) {
                   return sortByBreadth(function(link3) {
-                    return map16(function(v) {
+                    return map17(function(v) {
                       return v.y0;
                     })(lookup3(end(link3))(positions));
                   });
                 };
               };
-              var sourceTop = function(source2) {
+              var sourceTop = function(source3) {
                 return function(target6) {
                   return function(targetIncoming) {
                     return function(positions) {
                       var sourceOutgoing = byBreadth(function(v) {
                         return v.targetIndex;
-                      })(positions)(outOf(source2.index));
+                      })(positions)(outOf(source3.index));
                       var numSourceLinks = toNumber(length(sourceOutgoing));
-                      var startY = source2.y0 - (numSourceLinks - 1) * padding2 / 2;
+                      var startY = source3.y0 - (numSourceLinks - 1) * padding2 / 2;
                       var yAtSource = foldl2(function(acc) {
                         return function(link3) {
                           if (acc.found) {
@@ -7087,7 +7043,7 @@
                             return acc;
                           }
                           ;
-                          var $198 = eq13(link3.sourceIndex)(source2.index);
+                          var $198 = eq13(link3.sourceIndex)(source3.index);
                           if ($198) {
                             return {
                               y: acc.y,
@@ -7109,7 +7065,7 @@
                   };
                 };
               };
-              var targetTop = function(source2) {
+              var targetTop = function(source3) {
                 return function(target6) {
                   return function(sourceOutgoing) {
                     return function(positions) {
@@ -7124,7 +7080,7 @@
                             return acc;
                           }
                           ;
-                          var $200 = eq13(link3.sourceIndex)(source2.index);
+                          var $200 = eq13(link3.sourceIndex)(source3.index);
                           if ($200) {
                             return {
                               y: acc.y,
@@ -7247,7 +7203,7 @@
                     return function(layerIdx) {
                       return function(positions) {
                         var members = fromMaybe([])(index(columns)(layerIdx));
-                        var inOrder = map15(function(v) {
+                        var inOrder = map16(function(v) {
                           return v.index;
                         })(sortBy(order)(current(positions)(members)));
                         var afterRelax = foldl2(function(ps) {
@@ -7332,7 +7288,7 @@
               }
               ;
               var done = relaxed(unit);
-              return map15(function(node) {
+              return map16(function(node) {
                 return fromMaybe(node)(lookup3(node.index)(done));
               })(nodes);
             };
@@ -7426,7 +7382,7 @@
           var scaleForLayer = function(layerNodes) {
             return columnScale(least)(height9 - (toNumber(length(layerNodes)) - 1) * padding2)(layerNodes);
           };
-          var scales = map15(scaleForLayer)(layers);
+          var scales = map16(scaleForLayer)(layers);
           var nonEmptyScales = filter(function(s) {
             return s > 0;
           })(scales);
@@ -7508,9 +7464,9 @@
                 };
               };
               var totalHeight = y1 - y0;
-              var layers = map15(maybe(identity6)(sortBy)(config.nodeSort))(columnsOf(nodes));
+              var layers = map16(maybe(identity7)(sortBy)(config.nodeSort))(columnsOf(nodes));
               var ky = fittingScale(config.nodeMinHeight)(layers)(totalHeight)(padding2);
-              var positionedLayers = map15(positionLayer(ky)(padding2)(y0))(layers);
+              var positionedLayers = map16(positionLayer(ky)(padding2)(y0))(layers);
               var positioned = concat(positionedLayers);
               return positioned;
             };
@@ -7530,7 +7486,7 @@
         };
       }
       ;
-      var nodeLayerMap = fromFoldable7(map15(function(n) {
+      var nodeLayerMap = fromFoldable7(map16(function(n) {
         return new Tuple(n.index, n.layer);
       })(nodes));
       var maxLayer = foldl2(function(acc) {
@@ -7596,7 +7552,7 @@
       return function(b2) {
         return compare12(a2.index)(b2.index);
       };
-    })(map15(function(link3) {
+    })(map16(function(link3) {
       var $227 = {};
       for (var $228 in link3) {
         if ({}.hasOwnProperty.call(link3, $228)) {
@@ -7657,7 +7613,7 @@
       out: empty2,
       into: empty2
     })(widened);
-    var placed = map15(function(link3) {
+    var placed = map16(function(link3) {
       return fromMaybe(link3)(lookup22(link3.index)(stood.links));
     })(model.backEdgeLinks);
     return modify_3(function(v) {
@@ -7685,7 +7641,7 @@
         })(links);
         var byEnd = function(end) {
           return sortByBreadth(function(link3) {
-            return map16(function(v) {
+            return map17(function(v) {
               return v.y0;
             })(lookup3(end(link3))(positions));
           });
@@ -7739,7 +7695,7 @@
     };
     return bind3(get2)(function(model) {
       var ky = calculateGlobalKy(model.config.nodeMinHeight)(model.sankeyNodes)(model.config.extent.y0)(model.config.extent.y1)(model.config.nodePadding);
-      var linksWithWidth = map15(function(link3) {
+      var linksWithWidth = map16(function(link3) {
         return {
           value: link3.value,
           color: link3.color,
@@ -7828,7 +7784,7 @@
     var sourceNodes = filter(function(node) {
       return isEmpty2(node.targetLinks);
     })(model.sankeyNodes);
-    var initialCurrent = fromFoldable32(map15(function(v) {
+    var initialCurrent = fromFoldable32(map16(function(v) {
       return v.index;
     })(sourceNodes));
     var depths = breadthFirst(function(v) {
@@ -7868,7 +7824,7 @@
     var sinkNodes = filter(function(node) {
       return isEmpty2(node.sourceLinks);
     })(model.sankeyNodes);
-    var initialCurrent = fromFoldable32(map15(function(v) {
+    var initialCurrent = fromFoldable32(map16(function(v) {
       return v.index;
     })(sinkNodes));
     var heights = breadthFirst(function(v) {
@@ -7979,8 +7935,8 @@
         throw new Error("Failed pattern match at DataViz.Layout.Sankey.Compute (line 1077, column 7 - line 1086, column 29): " + [mode.constructor.name]);
       };
     };
-    var linksWithColor = map15(assignLinkColor(model.config.linkColorMode))(model.sankeyLinks);
-    var backLinksWithColor = map15(assignLinkColor(model.config.linkColorMode))(model.backEdgeLinks);
+    var linksWithColor = map16(assignLinkColor(model.config.linkColorMode))(model.sankeyLinks);
+    var backLinksWithColor = map16(assignLinkColor(model.config.linkColorMode))(model.backEdgeLinks);
     return modify_3(function(v) {
       var $254 = {};
       for (var $255 in v) {
@@ -8034,7 +7990,7 @@
       return function(x0) {
         return function(x1) {
           var numLayers = countLayers(nodes)(config);
-          var nodesWithLayer = map15(function(node) {
+          var nodesWithLayer = map16(function(node) {
             var layer = fromMaybe(alignNodeToLayer(config.alignment)(node)(numLayers))(config.nodeLayer(node.name));
             return {
               color: node.color,
@@ -8053,7 +8009,7 @@
             };
           })(nodes);
           var kx = (x1 - x0 - config.nodeWidth) / max1(1)(toNumber(numLayers - 1 | 0));
-          var nodesWithX = map15(function(node) {
+          var nodesWithX = map16(function(node) {
             var x0Pos = x0 + toNumber(node.layer) * kx;
             return {
               layer: node.layer,
@@ -8095,7 +8051,7 @@
     })();
     var nodesWithY = initializeNodeBreadths(nodesWithLayers)(model.sankeyLinks)(model.config)(adjustedPadding)(model.config.extent.y0)(model.config.extent.y1);
     var ky = calculateGlobalKy(model.config.nodeMinHeight)(nodesWithY)(model.config.extent.y0)(model.config.extent.y1)(adjustedPadding);
-    var linksWithWidth = map15(function(link3) {
+    var linksWithWidth = map16(function(link3) {
       return {
         value: link3.value,
         color: link3.color,
@@ -8287,9 +8243,9 @@
     return _indexOf(Just.create)(Nothing.value);
   })();
   var contains = function(pat) {
-    var $23 = indexOf(pat);
-    return function($24) {
-      return isJust($23($24));
+    var $27 = indexOf(pat);
+    return function($28) {
+      return isJust($27($28));
     };
   };
 
@@ -8298,6 +8254,9 @@
     return function(s) {
       return s.split(sep);
     };
+  };
+  var toLower = function(s) {
+    return s.toLowerCase();
   };
   var trim = function(s) {
     return s.trim();
@@ -8317,13 +8276,13 @@
   var show3 = /* @__PURE__ */ show(showInt);
   var bind4 = /* @__PURE__ */ bind(bindMaybe);
   var apply3 = /* @__PURE__ */ apply(applyMaybe);
-  var map17 = /* @__PURE__ */ map(functorMaybe);
+  var map18 = /* @__PURE__ */ map(functorMaybe);
   var fromFoldable8 = /* @__PURE__ */ fromFoldable2(ordString)(foldableArray);
-  var map18 = /* @__PURE__ */ map(functorArray);
+  var map19 = /* @__PURE__ */ map(functorArray);
   var lookup4 = /* @__PURE__ */ lookup(ordString);
   var append14 = /* @__PURE__ */ append(semigroupArray);
   var insertWith3 = /* @__PURE__ */ insertWith(ordInt);
-  var fromFoldable12 = /* @__PURE__ */ fromFoldable2(ordLinkID)(foldableArray);
+  var fromFoldable13 = /* @__PURE__ */ fromFoldable2(ordLinkID)(foldableArray);
   var lookup12 = /* @__PURE__ */ lookup(ordLinkID);
   var lookup23 = /* @__PURE__ */ lookup(ordInt);
   var pure5 = /* @__PURE__ */ pure(applicativeMaybe);
@@ -8337,7 +8296,7 @@
     return bind4(stripPrefix(prefix)(name16))(function(rest) {
       var v = split(":")(rest);
       if (v.length === 2) {
-        return apply3(map17(function(v1) {
+        return apply3(map18(function(v1) {
           return function(v2) {
             return {
               link: v1,
@@ -8355,7 +8314,7 @@
       return function(rows4) {
         return function(config) {
           var first = computeLayoutWithConfig(rows4)(config);
-          var layers = fromFoldable8(map18(function(n) {
+          var layers = fromFoldable8(map19(function(n) {
             return new Tuple(n.name, n.layer);
           })(first.nodes));
           var held = {
@@ -8386,7 +8345,7 @@
               var v = lookup4(row.t)(layers);
               var v1 = lookup4(row.s)(layers);
               if (v1 instanceof Just && (v instanceof Just && ((v.value0 - v1.value0 | 0) > 1 && wants(i2)(row)))) {
-                var names = append14([row.s])(append14(map18(waypointName(i2))(range2(v1.value0 + 1 | 0)(v.value0 - 1 | 0)))([row.t]));
+                var names = append14([row.s])(append14(map19(waypointName(i2))(range2(v1.value0 + 1 | 0)(v.value0 - 1 | 0)))([row.t]));
                 return zipWith(function(s) {
                   return function(t) {
                     return {
@@ -8420,7 +8379,7 @@
               };
             };
           })(segs));
-          var segRows = map18(function(x2) {
+          var segRows = map19(function(x2) {
             return {
               s: x2.s,
               t: x2.t,
@@ -8428,7 +8387,7 @@
             };
           })(segs);
           var laid = layout2(segRows)(held);
-          var linksByIndex = fromFoldable12(map18(function(l) {
+          var linksByIndex = fromFoldable13(map19(function(l) {
             return new Tuple(l.index, l);
           })(laid.links));
           var linkAt = function(k) {
@@ -8438,7 +8397,7 @@
             return function(v) {
               return {
                 index: i2,
-                segments: catMaybes(map18(linkAt)(fromMaybe([])(lookup23(i2)(positions))))
+                segments: catMaybes(map19(linkAt)(fromMaybe([])(lookup23(i2)(positions))))
               };
             };
           };
@@ -8486,10 +8445,10 @@
   var append4 = /* @__PURE__ */ append(semigroupArray);
   var sum2 = /* @__PURE__ */ sum(foldableArray);
   var sum1 = /* @__PURE__ */ sum2(semiringNumber);
-  var map19 = /* @__PURE__ */ map(functorArray);
+  var map20 = /* @__PURE__ */ map(functorArray);
   var sum22 = /* @__PURE__ */ sum2(semiringInt);
   var fromFoldable9 = /* @__PURE__ */ fromFoldable4(foldableArray);
-  var fromFoldable13 = /* @__PURE__ */ fromFoldable9(ordInt);
+  var fromFoldable14 = /* @__PURE__ */ fromFoldable9(ordInt);
   var ordDown2 = /* @__PURE__ */ ordDown(ordNumber);
   var comparing2 = /* @__PURE__ */ comparing(ordDown2);
   var mapFlipped4 = /* @__PURE__ */ mapFlipped(functorArray);
@@ -8674,7 +8633,7 @@
   var unitMarks = function(unitWorth) {
     return function(byKind) {
       var worth = soundWorth(unitWorth);
-      var total = sum1(map19(function(v) {
+      var total = sum1(map20(function(v) {
         return v.quantity;
       })(byKind));
       var shares = mapWithIndex2(function(place2) {
@@ -8690,10 +8649,10 @@
           };
         };
       })(byKind);
-      var left = round2(total / worth) - sum22(map19(function(v) {
+      var left = round2(total / worth) - sum22(map20(function(v) {
         return v.whole;
       })(shares)) | 0;
-      var favoured = fromFoldable13(map19(function(v) {
+      var favoured = fromFoldable14(map20(function(v) {
         return v.place;
       })(take(left)(sortBy(comparing2(function($197) {
         return Down((function(v) {
@@ -8709,7 +8668,7 @@
       }
       ;
       if (total / worth < 1) {
-        return take(1)(map19(function(share) {
+        return take(1)(map20(function(share) {
           return new Part(share.origin, share.kind);
         })(byKind));
       }
@@ -8818,7 +8777,7 @@
           var cameIn = sum3(into);
           var being = function(origin3) {
             return function(byKind) {
-              return fromFoldable52(map19(function(v) {
+              return fromFoldable52(map20(function(v) {
                 return new Tuple(new Tuple(v.value0, origin3), v.value1);
               })(toUnfoldable7(byKind)));
             };
@@ -8916,7 +8875,7 @@
             return new Tuple(share.quantity, new Tuple(lookup33(share.kind)(firstNamed), share.origin));
           }))(filter(function(share) {
             return share.quantity > 0;
-          })(map19(function(v) {
+          })(map20(function(v) {
             return {
               kind: v.value0.value0,
               origin: v.value0.value1,
@@ -8931,7 +8890,7 @@
           var byKind = largestFirst(composed1(composition)(side(comingIn)(name16))(side(goingOut)(name16)));
           return {
             name: name16,
-            total: sum1(map19(function(v) {
+            total: sum1(map20(function(v) {
               return v.quantity;
             })(byKind)),
             byKind
@@ -8944,7 +8903,7 @@
     var throughput1 = throughput(dictOrd);
     return function(links) {
       return function(config) {
-        var selfLinked = fromFoldable23(map19(function(v) {
+        var selfLinked = fromFoldable23(map20(function(v) {
           return v.s;
         })(filter(function(link3) {
           return link3.s === link3.t && quantityOf(link3) > 0;
@@ -8987,7 +8946,7 @@
           ;
           throw new Error("Failed pattern match at DataViz.Layout.Abacus (line 389, column 18 - line 392, column 96): " + [wire.course.constructor.name]);
         };
-        var passing = fromFoldable33(map19(function(through) {
+        var passing = fromFoldable33(map20(function(through) {
           return new Tuple(through.name, through);
         })(throughput1(config.composition)(links)));
         var laneGap = (function() {
@@ -9086,7 +9045,7 @@
             };
           };
         };
-        var join3 = function(acc) {
+        var join4 = function(acc) {
           return function(v) {
             if (v.link.s === v.link.t || !(quantityOf(v.link) > 0)) {
               return acc;
@@ -9131,7 +9090,7 @@
             throw new Error("Failed pattern match at DataViz.Layout.Abacus (line 273, column 3 - line 283, column 12): " + [acc.constructor.name, v.constructor.name]);
           };
         };
-        var joined = foldl2(join3)({
+        var joined = foldl2(join4)({
           pairs: [],
           byPair: empty2
         })(mapWithIndex2(function(place2) {
@@ -9142,7 +9101,7 @@
             };
           };
         })(links));
-        var leading = fromFoldable13(mapMaybe(function(pair) {
+        var leading = fromFoldable14(mapMaybe(function(pair) {
           return bind12(lookup13(pair)(joined.byPair))(function(together) {
             return head(together.links);
           });
@@ -9172,12 +9131,12 @@
           ;
           throw new Error("Failed pattern match at DataViz.Layout.Abacus (line 256, column 12 - line 262, column 88): " + [config.lanes.constructor.name]);
         })();
-        var setAside = fromFoldable13(map19(function(v) {
+        var setAside = fromFoldable14(map20(function(v) {
           return v.index;
         })(sankey.backEdges));
         var halfGap = max6(0)(config.layerGap) / 2;
         var dip = max6(0)(config.backWireDip);
-        var columns = map19(function(v) {
+        var columns = map20(function(v) {
           return {
             layer: v.value0,
             column: sortBy(comparing22(function(v1) {
@@ -9197,12 +9156,12 @@
           right: config.origin.x,
           bottom: config.origin.y
         })(columns);
-        var channels = fromFoldable42(map19(function(routed) {
+        var channels = fromFoldable42(map20(function(routed) {
           return new Tuple(routed.backEdge.index, routed.channel);
         })(routeUnder({
           top: placing.bottom + dip,
           gap: max6(0)(config.backWireGap)
-        })(map19(function(v) {
+        })(map20(function(v) {
           return {
             index: v.index,
             source: v.source,
@@ -9217,7 +9176,7 @@
         })(filter(function(backEdge) {
           return member4(backEdge.index)(leading);
         })(sankey.backEdges))).routed));
-        var byName = fromFoldable33(map19(function(node) {
+        var byName = fromFoldable33(map20(function(node) {
           return new Tuple(node.name, node);
         })(placing.placed));
         var nodes = mapMaybe(function(sankeyNode) {
@@ -9331,7 +9290,7 @@
     var throughput1 = throughput(dictOrd);
     return function(most) {
       return function(links) {
-        return niceWorth(most)(fromMaybe(0)(maximum2(map19(function(v) {
+        return niceWorth(most)(fromMaybe(0)(maximum2(map20(function(v) {
           return v.total;
         })(throughput1(LargerSide.value)(links)))));
       };
@@ -9542,7 +9501,7 @@
   };
 
   // output/Affjax.ResponseFormat/index.js
-  var identity7 = /* @__PURE__ */ identity(categoryFn);
+  var identity8 = /* @__PURE__ */ identity(categoryFn);
   var $$ArrayBuffer = /* @__PURE__ */ (function() {
     function $$ArrayBuffer2(value0) {
       this.value0 = value0;
@@ -9638,10 +9597,10 @@
     return Nothing.value;
   };
   var string = /* @__PURE__ */ (function() {
-    return new $$String2(identity7);
+    return new $$String2(identity8);
   })();
   var ignore = /* @__PURE__ */ (function() {
-    return new Ignore(identity7);
+    return new Ignore(identity8);
   })();
 
   // output/Affjax.ResponseHeader/index.js
@@ -9743,7 +9702,7 @@
 
   // output/Data.FormURLEncoded/index.js
   var apply5 = /* @__PURE__ */ apply(applyMaybe);
-  var map20 = /* @__PURE__ */ map(functorMaybe);
+  var map21 = /* @__PURE__ */ map(functorMaybe);
   var traverse2 = /* @__PURE__ */ traverse(traversableArray)(applicativeMaybe);
   var toArray2 = function(v) {
     return v;
@@ -9755,7 +9714,7 @@
       }
       ;
       if (v.value1 instanceof Just) {
-        return apply5(map20(function(key) {
+        return apply5(map21(function(key) {
           return function(val) {
             return key + ("=" + val);
           };
@@ -9764,7 +9723,7 @@
       ;
       throw new Error("Failed pattern match at Data.FormURLEncoded (line 37, column 16 - line 39, column 114): " + [v.constructor.name]);
     };
-    var $37 = map20(joinWith("&"));
+    var $37 = map21(joinWith("&"));
     var $38 = traverse2(encodePart);
     return function($39) {
       return $37($38(toArray2($39)));
@@ -9971,9 +9930,9 @@
 
   // output/Data.List.NonEmpty/index.js
   var singleton7 = /* @__PURE__ */ (function() {
-    var $200 = singleton3(plusList);
-    return function($201) {
-      return NonEmptyList($200($201));
+    var $196 = singleton3(plusList);
+    return function($197) {
+      return NonEmptyList($196($197));
     };
   })();
   var head3 = function(v) {
@@ -10104,28 +10063,25 @@
       return "Type mismatch: expected " + (v.value0 + (", found " + v.value1));
     }
     ;
-    throw new Error("Failed pattern match at Foreign (line 78, column 1 - line 78, column 45): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Foreign (line 80, column 22 - line 84, column 81): " + [v.constructor.name]);
   };
   var fail = function(dictMonad) {
-    var $153 = throwError(monadThrowExceptT(dictMonad));
-    return function($154) {
-      return $153(singleton7($154));
+    var $152 = throwError(monadThrowExceptT(dictMonad));
+    return function($153) {
+      return $152(singleton7($153));
     };
   };
   var unsafeReadTagged = function(dictMonad) {
-    var pure113 = pure(applicativeExceptT(dictMonad));
+    var pure114 = pure(applicativeExceptT(dictMonad));
     var fail1 = fail(dictMonad);
     return function(tag) {
       return function(value13) {
-        if (tagOf(value13) === tag) {
-          return pure113(unsafeFromForeign(value13));
+        var $106 = tagOf(value13) === tag;
+        if ($106) {
+          return pure114(unsafeFromForeign(value13));
         }
         ;
-        if (otherwise) {
-          return fail1(new TypeMismatch(tag, tagOf(value13)));
-        }
-        ;
-        throw new Error("Failed pattern match at Foreign (line 123, column 1 - line 123, column 104): " + [tag.constructor.name, value13.constructor.name]);
+        return fail1(new TypeMismatch(tag, tagOf(value13)));
       };
     };
   };
@@ -10136,7 +10092,7 @@
   var unsafeReadTagged2 = /* @__PURE__ */ unsafeReadTagged(monadIdentity);
   var alt2 = /* @__PURE__ */ alt(/* @__PURE__ */ altExceptT(semigroupNonEmptyList)(monadIdentity));
   var composeKleisliFlipped2 = /* @__PURE__ */ composeKleisliFlipped(/* @__PURE__ */ bindExceptT(monadIdentity));
-  var map21 = /* @__PURE__ */ map(functorMaybe);
+  var map24 = /* @__PURE__ */ map(functorMaybe);
   var any4 = /* @__PURE__ */ any(foldableArray)(heytingAlgebraBoolean);
   var eq4 = /* @__PURE__ */ eq(eqString);
   var bindFlipped4 = /* @__PURE__ */ bindFlipped(bindMaybe);
@@ -10255,7 +10211,7 @@
         }
         ;
         if (v2 instanceof FormURLEncoded) {
-          return note("Body contains values that cannot be encoded as application/x-www-form-urlencoded")(map21(unsafeToForeign)(encode(v2.value0)));
+          return note("Body contains values that cannot be encoded as application/x-www-form-urlencoded")(map24(unsafeToForeign)(encode(v2.value0)));
         }
         ;
         if (v2 instanceof Json) {
@@ -10274,7 +10230,7 @@
         };
       };
       var headers = function(reqContent) {
-        return addHeader(map21(ContentType.create)(bindFlipped4(toMediaType)(reqContent)))(addHeader(map21(Accept.create)(toMediaType2(req.responseFormat)))(req.headers));
+        return addHeader(map24(ContentType.create)(bindFlipped4(toMediaType)(reqContent)))(addHeader(map24(Accept.create)(toMediaType2(req.responseFormat)))(req.headers));
       };
       var ajaxRequest = function(v2) {
         return {
@@ -10291,7 +10247,7 @@
           username: toNullable(req.username),
           password: toNullable(req.password),
           withCredentials: req.withCredentials,
-          timeout: fromMaybe(0)(map21(function(v1) {
+          timeout: fromMaybe(0)(map24(function(v1) {
             return v1;
           })(req.timeout))
         };
@@ -10424,7 +10380,7 @@
   var get4 = /* @__PURE__ */ get3(driver);
 
   // output/Gallery.FlowData/index.js
-  var map24 = /* @__PURE__ */ map(functorArray);
+  var map25 = /* @__PURE__ */ map(functorArray);
   var bind6 = /* @__PURE__ */ bind(bindAff);
   var pure7 = /* @__PURE__ */ pure(applicativeAff);
   var lookup7 = /* @__PURE__ */ lookup(ordString);
@@ -10460,13 +10416,13 @@
     };
   };
   var parseSankeyLine = function(line) {
-    var parts = map24(trim)(split(",")(line));
-    if (parts.length === 3) {
-      var v = fromString(parts[2]);
+    var parts2 = map25(trim)(split(",")(line));
+    if (parts2.length === 3) {
+      var v = fromString(parts2[2]);
       if (v instanceof Just) {
         return new Just({
-          s: parts[0],
-          t: parts[1],
+          s: parts2[0],
+          t: parts2[1],
           v: v.value0
         });
       }
@@ -10491,35 +10447,35 @@
     return mapMaybe(parseSankeyLine)(dataLines);
   };
   var parseNodeLine = function(line) {
-    var parts = map24(trim)(split(",")(line));
-    return head(parts);
+    var parts2 = map25(trim)(split(",")(line));
+    return head(parts2);
   };
   var parseGraphEdge = function(line) {
-    var parts = map24(trim)(split(",")(line));
-    if (parts.length === 3) {
+    var parts2 = map25(trim)(split(",")(line));
+    if (parts2.length === 3) {
       return new Just({
-        source: parts[0],
-        target: parts[1]
+        source: parts2[0],
+        target: parts2[1]
       });
     }
     ;
-    if (parts.length === 2) {
+    if (parts2.length === 2) {
       return new Just({
-        source: parts[0],
-        target: parts[1]
+        source: parts2[0],
+        target: parts2[1]
       });
     }
     ;
     return Nothing.value;
   };
   var parseEdgeLine = function(line) {
-    var parts = map24(trim)(split(";")(line));
-    if (parts.length === 3) {
-      var v = fromString(parts[2]);
+    var parts2 = map25(trim)(split(";")(line));
+    if (parts2.length === 3) {
+      var v = fromString(parts2[2]);
       if (v instanceof Just) {
         return new Just({
-          from: parts[0],
-          to: parts[1],
+          from: parts2[0],
+          to: parts2[1],
           value: v.value0
         });
       }
@@ -10567,7 +10523,7 @@
       })(drop(1)(split("\n")(edgesCSV)));
       var edges2 = mapMaybe(parseGraphEdge)(edgeLines);
       var importsMap = foldl2(addImport)(empty2)(edges2);
-      var nodes = map24(function(name16) {
+      var nodes = map25(function(name16) {
         return {
           name: name16,
           imports: fromMaybe([])(lookup7(name16)(importsMap))
@@ -10619,7 +10575,7 @@
       return !isEmpty3($62);
     })(drop(1)(lines));
     var edges2 = mapMaybe(parseEdgeLine)(dataLines);
-    var allNames = nub4(concat(map24(function(e) {
+    var allNames = nub4(concat(map25(function(e) {
       return [e.from, e.to];
     })(edges2)));
     var names = sortBy(compare5)(allNames);
@@ -10681,7 +10637,7 @@
         return new Just(new Tuple(v.value0.value0, new CatQueue(v.value0.value1, v.value1)));
       }
       ;
-      throw new Error("Failed pattern match at Data.CatQueue (line 82, column 1 - line 82, column 63): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Data.CatQueue (line 83, column 10 - line 86, column 59): " + [v.constructor.name]);
     }
     ;
     while (!$tco_done) {
@@ -10744,7 +10700,7 @@
       throw new Error("Failed pattern match at Data.CatList (line 108, column 1 - line 108, column 54): " + [v.constructor.name, v1.constructor.name]);
     };
   };
-  var foldr3 = function(k) {
+  var foldr4 = function(k) {
     return function(b2) {
       return function(q2) {
         var foldl23 = function($copy_v) {
@@ -10800,7 +10756,7 @@
                 return;
               }
               ;
-              throw new Error("Failed pattern match at Data.CatList (line 120, column 14 - line 122, column 67): " + [v.constructor.name]);
+              throw new Error("Failed pattern match at Data.CatList (line 120, column 14 - line 122, column 53): " + [v.constructor.name]);
             }
             ;
             while (!$tco_done1) {
@@ -10821,12 +10777,12 @@
     ;
     if (v instanceof CatCons) {
       return new Just(new Tuple(v.value0, (function() {
-        var $66 = $$null4(v.value1);
-        if ($66) {
+        var $65 = $$null4(v.value1);
+        if ($65) {
           return CatNil.value;
         }
         ;
-        return foldr3(link)(CatNil.value)(v.value1);
+        return foldr4(link)(CatNil.value)(v.value1);
       })()));
     }
     ;
@@ -10996,13 +10952,13 @@
   var foldFree = function(dictMonadRec) {
     var Monad0 = dictMonadRec.Monad0();
     var map123 = map(Monad0.Bind1().Apply0().Functor0());
-    var pure113 = pure(Monad0.Applicative0());
+    var pure114 = pure(Monad0.Applicative0());
     var tailRecM4 = tailRecM(dictMonadRec);
     return function(k) {
       var go2 = function(f) {
         var v = toView(f);
         if (v instanceof Return) {
-          return map123(Done.create)(pure113(v.value0));
+          return map123(Done.create)(pure114(v.value0));
         }
         ;
         if (v instanceof Bind) {
@@ -11032,14 +10988,14 @@
     return fst(force(v));
   };
   var foldableCofree = function(dictFoldable) {
-    var foldr4 = foldr(dictFoldable);
+    var foldr5 = foldr(dictFoldable);
     var foldl23 = foldl(dictFoldable);
     var foldMap2 = foldMap(dictFoldable);
     return {
       foldr: function(f) {
         var go2 = function(fa) {
           return function(b2) {
-            return f(head4(fa))(foldr4(go2)(b2)(tail2(fa)));
+            return f(head4(fa))(foldr5(go2)(b2)(tail2(fa)));
           };
         };
         return flip(go2);
@@ -11114,6 +11070,23 @@
     return String.fromCharCode(c);
   }
 
+  // output/Control.Alternative/index.js
+  var guard = function(dictAlternative) {
+    var pure26 = pure(dictAlternative.Applicative0());
+    var empty9 = empty(dictAlternative.Plus1());
+    return function(v) {
+      if (v) {
+        return pure26(unit);
+      }
+      ;
+      if (!v) {
+        return empty9;
+      }
+      ;
+      throw new Error("Failed pattern match at Control.Alternative (line 47, column 1 - line 47, column 54): " + [v.constructor.name]);
+    };
+  };
+
   // output/Data.Enum/index.js
   var bottom1 = /* @__PURE__ */ bottom(boundedChar);
   var top1 = /* @__PURE__ */ top(boundedChar);
@@ -11136,15 +11109,15 @@
           }
           ;
           if (v instanceof Nothing) {
-            var $140 = x2 < fromEnum1(bottom22);
-            if ($140) {
+            var $139 = x2 < fromEnum1(bottom22);
+            if ($139) {
               return low2;
             }
             ;
             return high2;
           }
           ;
-          throw new Error("Failed pattern match at Data.Enum (line 158, column 33 - line 160, column 62): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Data.Enum (line 176, column 33 - line 178, column 62): " + [v.constructor.name]);
         };
       };
     };
@@ -11163,9 +11136,10 @@
       };
     };
   };
-  var charToEnum = function(v) {
-    if (v >= toCharCode(bottom1) && v <= toCharCode(top1)) {
-      return new Just(fromCharCode(v));
+  var charToEnum = function(n) {
+    var $173 = n >= toCharCode(bottom1) && n <= toCharCode(top1);
+    if ($173) {
+      return new Just(fromCharCode(n));
     }
     ;
     return Nothing.value;
@@ -11193,7 +11167,7 @@
 
   // output/Data.String.CodePoints/index.js
   var fromEnum2 = /* @__PURE__ */ fromEnum(boundedEnumChar);
-  var map25 = /* @__PURE__ */ map(functorMaybe);
+  var map26 = /* @__PURE__ */ map(functorMaybe);
   var unfoldr2 = /* @__PURE__ */ unfoldr(unfoldableArray);
   var div3 = /* @__PURE__ */ div(euclideanRingInt);
   var mod4 = /* @__PURE__ */ mod(euclideanRingInt);
@@ -11237,7 +11211,7 @@
     });
   };
   var unconsButWithTuple = function(s) {
-    return map25(function(v) {
+    return map26(function(v) {
       return new Tuple(v.head, v.tail);
     })(uncons5(s));
   };
@@ -11451,7 +11425,7 @@
 
   // output/DataViz.Layout.Chord.Layout/index.js
   var add4 = /* @__PURE__ */ add(semiringNumber);
-  var map26 = /* @__PURE__ */ map(functorArray);
+  var map27 = /* @__PURE__ */ map(functorArray);
   var bind7 = /* @__PURE__ */ bind(bindMaybe);
   var min5 = /* @__PURE__ */ min(ordNumber);
   var emptyGroup = {
@@ -11491,7 +11465,7 @@
       return function(availableAngle) {
         return function(grandTotal) {
           var n = length(groups);
-          var initialOffsets = map26(function(v) {
+          var initialOffsets = map27(function(v) {
             return v.startAngle;
           })(groups);
           var buildRow = function(state3) {
@@ -11575,7 +11549,7 @@
   };
   var layoutWithConfig2 = function(config) {
     return function(matrix) {
-      var rowSums = map26(foldl2(add4)(0))(matrix);
+      var rowSums = map27(foldl2(add4)(0))(matrix);
       var n = length(matrix);
       var totalPadding = config.padAngle * toNumber(n);
       var grandTotal = foldl2(add4)(0)(rowSums);
@@ -11613,9 +11587,9 @@
 
   // output/DataViz.Layout.Hierarchy.Cluster/index.js
   var compare6 = /* @__PURE__ */ compare(ordInt);
-  var map27 = /* @__PURE__ */ map(functorList);
+  var map28 = /* @__PURE__ */ map(functorList);
   var fromFoldable11 = /* @__PURE__ */ fromFoldable(foldableList);
-  var fromFoldable14 = /* @__PURE__ */ fromFoldable3(foldableArray);
+  var fromFoldable15 = /* @__PURE__ */ fromFoldable3(foldableArray);
   var fromFoldable24 = /* @__PURE__ */ fromFoldable(/* @__PURE__ */ foldableCofree(foldableList));
   var map112 = /* @__PURE__ */ map(functorArray);
   var maximum3 = /* @__PURE__ */ maximum(ordNumber)(foldableArray);
@@ -11630,10 +11604,10 @@
     };
     var val = head4(t);
     var children2 = tail2(t);
-    var sortedGrandchildren = map27(sortByHeight)(children2);
+    var sortedGrandchildren = map28(sortByHeight)(children2);
     var childArray = fromFoldable11(sortedGrandchildren);
     var sortedArray = sortBy(compareByHeight)(childArray);
-    var sortedChildrenList = fromFoldable14(sortedArray);
+    var sortedChildrenList = fromFoldable15(sortedArray);
     return mkTree(val)(sortedChildrenList);
   };
   var scaleToPixels = function(config) {
@@ -11677,7 +11651,7 @@
           $31.x = scaleX(val.x);
           $31.y = scaleY(val.height);
           return $31;
-        })())(map27(go2)(children2));
+        })())(map28(go2)(children2));
       };
       return go2(inputTree);
     };
@@ -11750,7 +11724,7 @@
             trees: [],
             lastLeafX: currentLeafX
           })(v);
-          var childrenList = fromFoldable14(processChildren.trees);
+          var childrenList = fromFoldable15(processChildren.trees);
           var allChildExtents = map112(findExtent)(processChildren.trees);
           var maxX = fromMaybe(0)(maximum3(map112(function(e) {
             return e.maxX;
@@ -11826,7 +11800,7 @@
         ;
         $46.x = val.x + offset;
         return $46;
-      })())(map27(shiftTree)(children2));
+      })())(map28(shiftTree)(children2));
     };
     return shiftTree(tree2);
   };
@@ -11834,7 +11808,7 @@
     var val = head4(t);
     var nodeY = toNumber(val.height);
     var children2 = tail2(t);
-    var childrenWithY = map27(addYCoordinates)(children2);
+    var childrenWithY = map28(addYCoordinates)(children2);
     return mkTree((function() {
       var $49 = {};
       for (var $50 in val) {
@@ -11851,7 +11825,7 @@
   var addHeight = function(t) {
     var val = head4(t);
     var children2 = tail2(t);
-    var childrenWithHeight = map27(addHeight)(children2);
+    var childrenWithHeight = map28(addHeight)(children2);
     var nodeHeight = (function() {
       var v = fromFoldable11(childrenWithHeight);
       if (v.length === 0) {
@@ -11890,12 +11864,12 @@
   };
 
   // output/DataViz.Layout.Hierarchy.EdgeBundle.Bilink/index.js
-  var map28 = /* @__PURE__ */ map(functorArray);
+  var map29 = /* @__PURE__ */ map(functorArray);
   var foldl7 = /* @__PURE__ */ foldl(foldableArray);
   var lookup8 = /* @__PURE__ */ lookup(ordString);
   var insert7 = /* @__PURE__ */ insert(ordString);
   var append15 = /* @__PURE__ */ append(semigroupArray);
-  var fromFoldable15 = /* @__PURE__ */ fromFoldable2(ordString)(foldableArray);
+  var fromFoldable16 = /* @__PURE__ */ fromFoldable2(ordString)(foldableArray);
   var BilinkedNode = /* @__PURE__ */ (function() {
     function BilinkedNode2(value0) {
       this.value0 = value0;
@@ -11914,7 +11888,7 @@
       ;
       if (v.value0.data_ instanceof Just) {
         var imports = getImports(v.value0.data_.value0);
-        return map28(function(target6) {
+        return map29(function(target6) {
           return {
             source: v.value0.fullName,
             target: target6
@@ -11938,7 +11912,7 @@
     return new BilinkedNode({
       name: v.value0.name,
       fullName: v.value0.fullName,
-      children: map28(convertToBilinked)(v.value0.children),
+      children: map29(convertToBilinked)(v.value0.children),
       data_: v.value0.data_,
       depth: v.value0.depth,
       height: v.value0.height,
@@ -11951,11 +11925,11 @@
       return concatMap(nodeToLinks(getImports))(leafNodes);
     };
   };
-  var buildLinkMap = function(getKey2) {
+  var buildLinkMap = function(getKey) {
     return function(links) {
       return foldl7(function(acc) {
         return function(link3) {
-          var key = getKey2(link3);
+          var key = getKey(link3);
           var existing = fromMaybe([])(lookup8(key)(acc));
           return insert7(key)(snoc(existing)(link3))(acc);
         };
@@ -11967,7 +11941,7 @@
       return function(v) {
         var outgoing3 = fromMaybe([])(lookup8(v.value0.fullName)(outgoingMap));
         var incoming3 = fromMaybe([])(lookup8(v.value0.fullName)(incomingMap));
-        var childrenWithLinks = map28(applyLinks(outgoingMap)(incomingMap))(v.value0.children);
+        var childrenWithLinks = map29(applyLinks(outgoingMap)(incomingMap))(v.value0.children);
         return new BilinkedNode({
           name: v.value0.name,
           fullName: v.value0.fullName,
@@ -12000,7 +11974,7 @@
     return function(tree2) {
       var initialBilinked = convertToBilinked(tree2);
       var leafNodes = allBilinkedLeaves(initialBilinked);
-      var nameMap = fromFoldable15(map28(function(n) {
+      var nameMap = fromFoldable16(map29(function(n) {
         return new Tuple(getBilinkedFullName(n), n);
       })(leafNodes));
       var allLinks = collectLinks(getImports)(leafNodes);
@@ -12017,8 +11991,8 @@
 
   // output/DataViz.Layout.Hierarchy.EdgeBundle.BundleCurve/index.js
   var show5 = /* @__PURE__ */ show(showNumber);
-  var foldl9 = /* @__PURE__ */ foldl(foldableArray);
-  var map29 = /* @__PURE__ */ map(functorArray);
+  var foldl8 = /* @__PURE__ */ foldl(foldableArray);
+  var map30 = /* @__PURE__ */ map(functorArray);
   var toCartesianPoint = function(v) {
     return {
       x: v.radius * cos(v.angle),
@@ -12052,7 +12026,7 @@
         throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.EdgeBundle.BundleCurve (line 163, column 10 - line 165, column 20): " + [v1.constructor.name]);
       }
       ;
-      var result = foldl9(function(acc) {
+      var result = foldl8(function(acc) {
         return function(point) {
           var midY = (acc.prevPoint.y + point.y) / 2;
           var midX = (acc.prevPoint.x + point.x) / 2;
@@ -12169,17 +12143,17 @@
   };
   var bundlePathRadial = function(tension) {
     return function(radialPoints) {
-      var cartesian = map29(toCartesianPoint)(radialPoints);
+      var cartesian = map30(toCartesianPoint)(radialPoints);
       return bundlePath(tension)(cartesian);
     };
   };
 
   // output/DataViz.Layout.Hierarchy.EdgeBundle.Hierarchy/index.js
-  var map30 = /* @__PURE__ */ map(functorMaybe);
+  var map31 = /* @__PURE__ */ map(functorMaybe);
   var map113 = /* @__PURE__ */ map(functorArray);
   var elem3 = /* @__PURE__ */ elem2(eqString);
   var append16 = /* @__PURE__ */ append(semigroupArray);
-  var foldl10 = /* @__PURE__ */ foldl(foldableArray);
+  var foldl9 = /* @__PURE__ */ foldl(foldableArray);
   var max7 = /* @__PURE__ */ max(ordInt);
   var TreeNode = /* @__PURE__ */ (function() {
     function TreeNode2(value0) {
@@ -12207,7 +12181,7 @@
           ;
           if (otherwise) {
             return findMap(function(child) {
-              return map30(cons(v))(findPath(child)(new TreeNode(v1.value0)));
+              return map31(cons(v))(findPath(child)(new TreeNode(v1.value0)));
             })(v.value0.children);
           }
           ;
@@ -12218,7 +12192,7 @@
     };
   };
   var pathBetween = function(root) {
-    return function(source2) {
+    return function(source3) {
       return function(target6) {
         var findLCA = function(as) {
           return function(bs) {
@@ -12230,7 +12204,7 @@
           };
         };
         var targetAncestors = getAncestors(root)(target6);
-        var sourceAncestors = getAncestors(root)(source2);
+        var sourceAncestors = getAncestors(root)(source3);
         var lca = findLCA(sourceAncestors)(targetAncestors);
         var lcaToTarget = (function() {
           if (lca instanceof Nothing) {
@@ -12297,7 +12271,7 @@
     }
     ;
     var childrenWithHeights = map113(computeHeights)(v.value0.children);
-    var maxChildHeight = foldl10(function(acc) {
+    var maxChildHeight = foldl9(function(acc) {
       return function(v1) {
         return max7(acc)(v1.value0.height);
       };
@@ -12332,12 +12306,12 @@
       };
     };
   };
-  var insertAtPath = function(parts) {
+  var insertAtPath = function(parts2) {
     return function(fullName) {
       return function(nodeData) {
         return function(prefix2) {
           return function(v) {
-            var v1 = uncons(parts);
+            var v1 = uncons(parts2);
             if (v1 instanceof Nothing) {
               return new TreeNode(v.value0);
             }
@@ -12414,8 +12388,8 @@
     return function(root) {
       return function(nodeData) {
         var fullName = getName2(nodeData);
-        var parts = split(".")(fullName);
-        return insertAtPath(parts)(fullName)(nodeData)("")(root);
+        var parts2 = split(".")(fullName);
+        return insertAtPath(parts2)(fullName)(nodeData)("")(root);
       };
     };
   };
@@ -12429,7 +12403,7 @@
         depth: 0,
         height: 0
       });
-      var treeWithNodes = foldl10(insertNode(config.getName))(emptyRoot)(nodes);
+      var treeWithNodes = foldl9(insertNode(config.getName))(emptyRoot)(nodes);
       var withHeights = computeHeights(treeWithNodes);
       return withHeights;
     };
@@ -12437,8 +12411,8 @@
 
   // output/DataViz.Layout.Hierarchy.EdgeBundle.RadialCluster/index.js
   var add12 = /* @__PURE__ */ add(semiringNumber);
-  var foldl11 = /* @__PURE__ */ foldl(foldableArray);
-  var map31 = /* @__PURE__ */ map(functorArray);
+  var foldl10 = /* @__PURE__ */ foldl(foldableArray);
+  var map32 = /* @__PURE__ */ map(functorArray);
   var RadialNode = /* @__PURE__ */ (function() {
     function RadialNode2(value0) {
       this.value0 = value0;
@@ -12483,7 +12457,7 @@
             ;
             var heightRatio = toNumber(v.value0.height) / toNumber(maxHeight);
             var radius = config.innerRadius + (config.outerRadius - config.innerRadius) * (1 - heightRatio);
-            var childResults = foldl11(function(acc) {
+            var childResults = foldl10(function(acc) {
               return function(child) {
                 var result = layoutNode(config)(maxHeight)(angleStep)(acc.state)(child);
                 return {
@@ -12495,7 +12469,7 @@
               children: [],
               state: state3
             })(v.value0.children);
-            var childAngles = map31(function(v1) {
+            var childAngles = map32(function(v1) {
               return v1.value0.x;
             })(childResults.children);
             var meanAngle = (function() {
@@ -12503,7 +12477,7 @@
                 return 0;
               }
               ;
-              return foldl11(add12)(0)(childAngles) / toNumber(length(childAngles));
+              return foldl10(add12)(0)(childAngles) / toNumber(length(childAngles));
             })();
             return {
               node: new RadialNode({
@@ -12541,7 +12515,7 @@
 
   // output/DataViz.Layout.Hierarchy.EdgeBundle/index.js
   var append7 = /* @__PURE__ */ append(semigroupArray);
-  var map32 = /* @__PURE__ */ map(functorArray);
+  var map33 = /* @__PURE__ */ map(functorArray);
   var getRadialShortName = function(v) {
     return v.value0.name;
   };
@@ -12583,7 +12557,7 @@
                   return getRadialFullName(r2) === name16;
                 })(radialNodes);
               })(pathNodes);
-              var radialPoints = map32(function(r2) {
+              var radialPoints = map33(function(r2) {
                 return {
                   angle: getRadialAngle(r2),
                   radius: getRadialRadius(r2)
@@ -12716,13 +12690,13 @@
   // output/DataViz.Layout.Hierarchy.Pack/index.js
   var elemIndex2 = /* @__PURE__ */ elemIndex(eqInt);
   var append17 = /* @__PURE__ */ append(semigroupArray);
-  var map33 = /* @__PURE__ */ map(functorArray);
+  var map34 = /* @__PURE__ */ map(functorArray);
   var min6 = /* @__PURE__ */ min(ordNumber);
   var max8 = /* @__PURE__ */ max(ordNumber);
   var insert8 = /* @__PURE__ */ insert(ordInt);
-  var fromFoldable16 = /* @__PURE__ */ fromFoldable2(ordInt)(foldableArray);
+  var fromFoldable17 = /* @__PURE__ */ fromFoldable2(ordInt)(foldableArray);
   var sortWith4 = /* @__PURE__ */ sortWith(ordNumber);
-  var foldl12 = /* @__PURE__ */ foldl(foldableArray);
+  var foldl11 = /* @__PURE__ */ foldl(foldableArray);
   var max13 = /* @__PURE__ */ max(ordInt);
   var mod5 = /* @__PURE__ */ mod(euclideanRingInt);
   var map114 = /* @__PURE__ */ map(functorMaybe);
@@ -12809,7 +12783,7 @@
                 x: scaledX,
                 y: scaledY,
                 r: scaledR,
-                children: map33(scaleNode(scale)(scaledX)(scaledY))(v1.value0.children)
+                children: map34(scaleNode(scale)(scaledX)(scaledY))(v1.value0.children)
               });
             };
           };
@@ -12827,7 +12801,7 @@
         x: centerX,
         y: centerY,
         r: scaledRootR,
-        children: map33(scaleNode(k)(centerX)(centerY))(v.value0.children)
+        children: map34(scaleNode(k)(centerX)(centerY))(v.value0.children)
       });
     };
   };
@@ -12916,7 +12890,7 @@
           y: 0
         };
         var c2$prime = place(c1$prime)(c0$prime)(c2);
-        var circles = fromFoldable16([new Tuple(0, c0$prime), new Tuple(1, c1$prime), new Tuple(2, c2$prime)]);
+        var circles = fromFoldable17([new Tuple(0, c0$prime), new Tuple(1, c1$prime), new Tuple(2, c2$prime)]);
         return {
           circles,
           frontChain: [0, 2, 1],
@@ -12942,21 +12916,21 @@
         }
         ;
         if (node.children instanceof Just) {
-          var childNodes2 = map33(function(v1) {
+          var childNodes2 = map34(function(v1) {
             return go2(v1)(depth + 1 | 0);
           })(node.children.value0);
           var sortedChildren = sortWith4(function(v1) {
             return -v1.value0.value;
           })(childNodes2);
-          var sumValue = foldl12(function(acc) {
+          var sumValue = foldl11(function(acc) {
             return function(v1) {
               return acc + v1.value0.value;
             };
           })(0)(sortedChildren);
-          var childHeights = map33(function(v1) {
+          var childHeights = map34(function(v1) {
             return v1.value0.height;
           })(sortedChildren);
-          var maxChildHeight = foldl12(max13)(0)(childHeights);
+          var maxChildHeight = foldl11(max13)(0)(childHeights);
           return new PackNode({
             data_: node.data_,
             depth,
@@ -13413,7 +13387,7 @@
       var scored = mapMaybe(function(nodeId) {
         return scoreNode(nodeId)(state3);
       })(candidates);
-      var bestNode = foldl12(function(best) {
+      var bestNode = foldl11(function(best) {
         return function(candidate) {
           if (best instanceof Just && !(candidate.score < best.value0.score)) {
             return best;
@@ -13670,7 +13644,7 @@
         x: v.value0.x,
         y: v.value0.y,
         r: v.value0.r,
-        children: map33(assignRadii(config))(v.value0.children)
+        children: map34(assignRadii(config))(v.value0.children)
       });
     };
   };
@@ -13755,12 +13729,12 @@
     if (v2 instanceof Just && (v1 instanceof Just && v instanceof Just)) {
       var remaining = drop(3)(inputCircles);
       var initialState14 = initState(v2.value0)(v1.value0)(v.value0);
-      var finalState = foldl12(flip(addCircle))(initialState14)(remaining);
+      var finalState = foldl11(flip(addCircle))(initialState14)(remaining);
       var positioned = mapMaybe(function(i2) {
         return lookup9(i2)(finalState.circles);
       })(range2(0)(n - 1 | 0));
       var enclosing = packEnclose(positioned);
-      var translated = map33(function(c) {
+      var translated = map34(function(c) {
         return {
           r: c.r,
           x: c.x - enclosing.x,
@@ -13825,15 +13799,15 @@
         }
         ;
         var paddingScaled = config.padding * k;
-        var packedKids = map33(packChildren(k)(config))(v.value0.children);
-        var inputCircles = map33((function() {
+        var packedKids = map34(packChildren(k)(config))(v.value0.children);
+        var inputCircles = map34((function() {
           var $291 = addPadding(paddingScaled);
           return function($292) {
             return $291(nodeToCircle($292));
           };
         })())(packedKids);
         var packed = packSiblingsMap(inputCircles);
-        var circlesWithoutPadding = map33(removePadding(paddingScaled))(packed.circles);
+        var circlesWithoutPadding = map34(removePadding(paddingScaled))(packed.circles);
         var updatedKids = zipWith(updateNodePosition)(packedKids)(circlesWithoutPadding);
         var nodeWithR = {
           data_: v.value0.data_,
@@ -13867,7 +13841,7 @@
   // output/DataViz.Layout.Hierarchy.Partition/index.js
   var show7 = /* @__PURE__ */ show(showInt);
   var show12 = /* @__PURE__ */ show(showNumber);
-  var map34 = /* @__PURE__ */ map(functorArray);
+  var map35 = /* @__PURE__ */ map(functorArray);
   var add5 = /* @__PURE__ */ add(semiringNumber);
   var map115 = /* @__PURE__ */ map(functorMaybe);
   var max9 = /* @__PURE__ */ max(ordInt);
@@ -13930,7 +13904,7 @@
       y0: round(v.value0.y0),
       x1: round(v.value0.x1),
       y1: round(v.value0.y1),
-      children: map34(roundNode)(v.value0.children)
+      children: map35(roundNode)(v.value0.children)
     });
   };
   var positionChild = function(k) {
@@ -13962,8 +13936,8 @@
   var hierarchy2 = /* @__PURE__ */ (function() {
     var go2 = function(depth) {
       return function(v) {
-        var kids = fromMaybe([])(map115(map34(go2(depth + 1 | 0)))(v.children));
-        var childValues = map34(function(v1) {
+        var kids = fromMaybe([])(map115(map35(go2(depth + 1 | 0)))(v.children));
+        var childValues = map35(function(v1) {
           return v1.value0.value;
         })(kids);
         var sumChildValues = foldl2(add5)(0)(childValues);
@@ -13983,7 +13957,7 @@
           ;
           throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Partition (line 110, column 19 - line 112, column 67): " + [v.value.constructor.name]);
         })();
-        var childHeights = map34(function(v1) {
+        var childHeights = map35(function(v1) {
           return v1.value0.height;
         })(kids);
         var maxChildHeight = foldl2(max9)(0)(childHeights);
@@ -14053,7 +14027,7 @@
             var childY1 = dy * toNumber(v.value0.depth + 2 | 0) / toNumber(n);
             var childY0 = dy * toNumber(v.value0.depth + 1 | 0) / toNumber(n);
             var dicedChildren = dice(v.value0.children)(v.value0.x0)(childY0)(v.value0.x1)(childY1);
-            var recursed = map34(positionNode(config)(dy)(n))(dicedChildren);
+            var recursed = map35(positionNode(config)(dy)(n))(dicedChildren);
             return recursed;
           })();
           var v1 = (function() {
@@ -14134,9 +14108,9 @@
   };
 
   // output/DataViz.Layout.Hierarchy.Tree/index.js
-  var map35 = /* @__PURE__ */ map(functorList);
-  var fromFoldable17 = /* @__PURE__ */ fromFoldable(foldableList);
-  var fromFoldable18 = /* @__PURE__ */ fromFoldable3(foldableArray);
+  var map36 = /* @__PURE__ */ map(functorList);
+  var fromFoldable18 = /* @__PURE__ */ fromFoldable(foldableList);
+  var fromFoldable19 = /* @__PURE__ */ fromFoldable3(foldableArray);
   var fromFoldable25 = /* @__PURE__ */ fromFoldable(/* @__PURE__ */ foldableCofree(foldableList));
   var map116 = /* @__PURE__ */ map(functorArray);
   var maximum4 = /* @__PURE__ */ maximum(ordNumber)(foldableArray);
@@ -14168,8 +14142,8 @@
       var maxX = fromMaybe(1)(maximum4(allX));
       var minX = fromMaybe(0)(minimum3(allX));
       var xRange = (function() {
-        var $82 = maxX - minX === 0;
-        if ($82) {
+        var $93 = maxX - minX === 0;
+        if ($93) {
           return 1;
         }
         ;
@@ -14192,24 +14166,24 @@
           return scaledDepth / maxScaledDepth * config.size.height;
         }
         ;
-        throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 522, column 20 - line 528, column 63): " + [config.layerSeparation.constructor.name]);
+        throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 526, column 20 - line 532, column 63): " + [config.layerSeparation.constructor.name]);
       };
       var go2 = function(tr2) {
         var val = head4(tr2);
         var cs = tail2(tr2);
         return mkTree((function() {
-          var $85 = {};
-          for (var $86 in val) {
-            if ({}.hasOwnProperty.call(val, $86)) {
-              $85[$86] = val[$86];
+          var $96 = {};
+          for (var $97 in val) {
+            if ({}.hasOwnProperty.call(val, $97)) {
+              $96[$97] = val[$97];
             }
             ;
           }
           ;
-          $85.x = scaleX(val.x);
-          $85.y = scaleY(val.depth);
-          return $85;
-        })())(map35(go2)(cs));
+          $96.x = scaleX(val.x);
+          $96.y = scaleY(val.depth);
+          return $96;
+        })())(map36(go2)(cs));
       };
       return go2(inputTree);
     };
@@ -14217,14 +14191,14 @@
   var placeSiblings = function(baseSeps) {
     return function(contours) {
       var spreadBetween = function(owner) {
-        return function(index4) {
+        return function(index5) {
           return function(shift) {
             return function(positions) {
               return mapWithIndex2(function(k) {
                 return function(position2) {
-                  var $88 = k > owner;
-                  if ($88) {
-                    return position2 + shift * toNumber(k - owner | 0) / toNumber(index4 - owner | 0);
+                  var $99 = k > owner;
+                  if ($99) {
+                    return position2 + shift * toNumber(k - owner | 0) / toNumber(index5 - owner | 0);
                   }
                   ;
                   return position2;
@@ -14235,15 +14209,15 @@
         };
       };
       var clearLevel = function(baseSep) {
-        return function(index4) {
+        return function(index5) {
           return function(state3) {
             return function(v2) {
               var shift = v2.value0.x + baseSep - (state3.position + v2.value1);
-              var $93 = shift > 0;
-              if ($93) {
+              var $104 = shift > 0;
+              if ($104) {
                 return {
                   position: state3.position + shift,
-                  positions: spreadBetween(v2.value0.owner)(index4)(shift)(state3.positions)
+                  positions: spreadBetween(v2.value0.owner)(index5)(shift)(state3.positions)
                 };
               }
               ;
@@ -14255,17 +14229,17 @@
       var place2 = function(placed) {
         return function(v2) {
           var leftNeighbour = fromMaybe(0)(last(placed.positions));
-          var index4 = length(placed.positions);
-          var childRight = fromFoldable17(v2.value1.value0.right);
-          var childLeft = fromFoldable17(v2.value1.value0.left);
-          var cleared = foldl2(clearLevel(v2.value0)(index4))({
+          var index5 = length(placed.positions);
+          var childRight = fromFoldable18(v2.value1.value0.right);
+          var childLeft = fromFoldable18(v2.value1.value0.left);
+          var cleared = foldl2(clearLevel(v2.value0)(index5))({
             position: leftNeighbour + v2.value0,
             positions: placed.positions
           })(drop(1)(zip(placed.front)(childLeft)));
           var front = append8(map116(function(x2) {
             return {
               x: x2 + cleared.position,
-              owner: index4
+              owner: index5
             };
           })(childRight))(drop(length(childRight))(placed.front));
           return {
@@ -14287,12 +14261,12 @@
               x: x2,
               owner: 0
             };
-          })(fromFoldable17(v.value0.head.value0.right))
+          })(fromFoldable18(v.value0.head.value0.right))
         };
         return foldl2(place2)(start2)(zip(baseSeps)(v.value0.tail)).positions;
       }
       ;
-      throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 313, column 3 - line 322, column 70): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 317, column 3 - line 326, column 70): " + [v.constructor.name]);
     };
   };
   var petrify = function(parentX) {
@@ -14301,19 +14275,19 @@
       var nodeY = toNumber(v.value1.depth);
       var nodeX = parentX + v.value0.offset;
       var children2 = tail2(t);
-      var childrenWithCoords = map35(petrify(nodeX))(children2);
+      var childrenWithCoords = map36(petrify(nodeX))(children2);
       return mkTree((function() {
-        var $107 = {};
-        for (var $108 in v.value1) {
-          if ({}.hasOwnProperty.call(v.value1, $108)) {
-            $107[$108] = v["value1"][$108];
+        var $118 = {};
+        for (var $119 in v.value1) {
+          if ({}.hasOwnProperty.call(v.value1, $119)) {
+            $118[$119] = v["value1"][$119];
           }
           ;
         }
         ;
-        $107.x = nodeX;
-        $107.y = nodeY;
-        return $107;
+        $118.x = nodeX;
+        $118.y = nodeY;
+        return $118;
       })())(childrenWithCoords);
     };
   };
@@ -14328,7 +14302,7 @@
           return Nothing.value;
         }
         ;
-        throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 454, column 17 - line 456, column 27): " + [c.constructor.name]);
+        throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 458, column 17 - line 460, column 27): " + [c.constructor.name]);
       })(cs);
       var v = head(currentLevels);
       if (v instanceof Nothing) {
@@ -14345,13 +14319,13 @@
             return Nothing.value;
           }
           ;
-          throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 467, column 23 - line 469, column 33): " + [c.constructor.name]);
+          throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 471, column 23 - line 473, column 33): " + [c.constructor.name]);
         })(cs);
         var maxVal = fromMaybe(0)(maximum4(currentLevels));
         return new Cons(maxVal, mergeLevel(restContours));
       }
       ;
-      throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 460, column 7 - line 473, column 50): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 464, column 7 - line 477, column 50): " + [v.constructor.name]);
     };
     if (contours.length === 0) {
       return Nil.value;
@@ -14370,7 +14344,7 @@
           return Nothing.value;
         }
         ;
-        throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 421, column 17 - line 423, column 27): " + [c.constructor.name]);
+        throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 425, column 17 - line 427, column 27): " + [c.constructor.name]);
       })(cs);
       var v = head(currentLevels);
       if (v instanceof Nothing) {
@@ -14387,13 +14361,13 @@
             return Nothing.value;
           }
           ;
-          throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 434, column 23 - line 436, column 33): " + [c.constructor.name]);
+          throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 438, column 23 - line 440, column 33): " + [c.constructor.name]);
         })(cs);
         var minVal = fromMaybe(0)(minimum3(currentLevels));
         return new Cons(minVal, mergeLevel(restContours));
       }
       ;
-      throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 427, column 7 - line 440, column 50): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 431, column 7 - line 444, column 50): " + [v.constructor.name]);
     };
     if (contours.length === 0) {
       return Nil.value;
@@ -14403,17 +14377,17 @@
   };
   var spliceContours = function(offsets) {
     return function(contours) {
-      var v = fromFoldable17(zipWith2(Tuple.create)(offsets)(contours));
+      var v = fromFoldable18(zipWith2(Tuple.create)(offsets)(contours));
       if (v.length === 0) {
         return singletonContours;
       }
       ;
       if (v.length === 1) {
         return new Contours({
-          left: new Cons(0, map35(function(x2) {
+          left: new Cons(0, map36(function(x2) {
             return x2 + v[0].value0;
           })(v[0].value1.value0.left)),
-          right: new Cons(0, map35(function(x2) {
+          right: new Cons(0, map36(function(x2) {
             return x2 + v[0].value0;
           })(v[0].value1.value0.right))
         });
@@ -14421,10 +14395,10 @@
       ;
       var shiftedContours = map116(function(v1) {
         return new Contours({
-          left: map35(function(x2) {
+          left: map36(function(x2) {
             return x2 + v1.value0;
           })(v1.value1.value0.left),
-          right: map35(function(x2) {
+          right: map36(function(x2) {
             return x2 + v1.value0;
           })(v1.value1.value0.right)
         });
@@ -14469,7 +14443,7 @@
             return v.value1;
           }
           ;
-          throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 282, column 3 - line 282, column 41): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 286, column 3 - line 286, column 41): " + [v.constructor.name]);
         };
         var getSep = function(v) {
           return function(v1) {
@@ -14483,7 +14457,7 @@
                   return v.value0(v2)(v3) + v1;
                 }
                 ;
-                throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 278, column 3 - line 278, column 67): " + [v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name]);
+                throw new Error("Failed pattern match at DataViz.Layout.Hierarchy.Tree (line 282, column 3 - line 282, column 67): " + [v.constructor.name, v1.constructor.name, v2.constructor.name, v3.constructor.name]);
               };
             };
           };
@@ -14522,20 +14496,20 @@
             }, val))(Nil.value), singletonContours);
           }
           ;
-          var childResults = map35(renderWithContours)(children2);
-          var childTrees = map35(function(v2) {
+          var childResults = map36(renderWithContours)(children2);
+          var childTrees = map36(function(v2) {
             return v2.value0;
           })(childResults);
-          var childRootData = map35(getRootData)(childTrees);
-          var childContours = map35(function(v2) {
+          var childRootData = map36(getRootData)(childTrees);
+          var childContours = map36(function(v2) {
             return v2.value1;
           })(childResults);
           var baseSeparations = computeBaseSeparations(minSep)(separationFn)(childRootData);
-          var childAbsoluteOffsets = fromFoldable18(placeSiblings(fromFoldable17(baseSeparations))(fromFoldable17(childContours)));
-          var leftmostOffset = fromMaybe(0)(head(fromFoldable17(childAbsoluteOffsets)));
-          var rightmostOffset = fromMaybe(0)(last(fromFoldable17(childAbsoluteOffsets)));
+          var childAbsoluteOffsets = fromFoldable19(placeSiblings(fromFoldable18(baseSeparations))(fromFoldable18(childContours)));
+          var leftmostOffset = fromMaybe(0)(head(fromFoldable18(childAbsoluteOffsets)));
+          var rightmostOffset = fromMaybe(0)(last(fromFoldable18(childAbsoluteOffsets)));
           var parentOffset = (leftmostOffset + rightmostOffset) / 2;
-          var childRelativeOffsets = map35(function(absOffset) {
+          var childRelativeOffsets = map36(function(absOffset) {
             return absOffset - parentOffset;
           })(childAbsoluteOffsets);
           var childrenWithOffsets = zipWith2(updateOffset)(childTrees)(childRelativeOffsets);
@@ -14555,17 +14529,17 @@
       var val = head4(t);
       var children2 = tail2(t);
       return mkTree((function() {
-        var $228 = {};
-        for (var $229 in val) {
-          if ({}.hasOwnProperty.call(val, $229)) {
-            $228[$229] = val[$229];
+        var $254 = {};
+        for (var $255 in val) {
+          if ({}.hasOwnProperty.call(val, $255)) {
+            $254[$255] = val[$255];
           }
           ;
         }
         ;
-        $228.depth = currentDepth;
-        return $228;
-      })())(map35(addDepth(currentDepth + 1 | 0))(children2));
+        $254.depth = currentDepth;
+        return $254;
+      })())(map36(addDepth(currentDepth + 1 | 0))(children2));
     };
   };
   var tree = function(config) {
@@ -14579,8 +14553,8 @@
   };
 
   // output/DataViz.Layout.Hierarchy.Treemap/index.js
-  var map36 = /* @__PURE__ */ map(functorArray);
-  var foldl13 = /* @__PURE__ */ foldl(foldableArray);
+  var map37 = /* @__PURE__ */ map(functorArray);
+  var foldl12 = /* @__PURE__ */ foldl(foldableArray);
   var append18 = /* @__PURE__ */ append(semigroupArray);
   var max10 = /* @__PURE__ */ max(ordNumber);
   var min7 = /* @__PURE__ */ min(ordNumber);
@@ -14600,7 +14574,7 @@
       depth: v.value0.depth,
       height: v.value0.height,
       value: v.value0.value,
-      children: map36(toTreemapNode)(v.value0.children),
+      children: map37(toTreemapNode)(v.value0.children),
       x0: 0,
       y0: 0,
       x1: 0,
@@ -14620,7 +14594,7 @@
               ;
               return 0;
             })();
-            var positioned = foldl13(function(acc) {
+            var positioned = foldl12(function(acc) {
               return function(child) {
                 var height9 = child.value0.value * k;
                 var positionedChild = new TNode({
@@ -14765,7 +14739,7 @@
           return childX1;
         })();
         var nodeWithTiledChildren = config.tile(nodeWithPadding)(childX0$prime)(childY0$prime)(childX1$prime)(childY1$prime);
-        var finalChildren = map36(function(child) {
+        var finalChildren = map37(function(child) {
           return positionTree(config)(child)(newPaddingStack);
         })(nodeWithTiledChildren.value0.children);
         return new TNode({
@@ -14816,7 +14790,7 @@
               ;
               return 0;
             })();
-            var positioned = foldl13(function(acc) {
+            var positioned = foldl12(function(acc) {
               return function(child) {
                 var width9 = child.value0.value * k;
                 var positionedChild = new TNode({
@@ -15536,11 +15510,11 @@
     return Section2;
   })();
   var Mark = /* @__PURE__ */ (function() {
-    function Mark2() {
+    function Mark3() {
     }
     ;
-    Mark2.value = new Mark2();
-    return Mark2;
+    Mark3.value = new Mark3();
+    return Mark3;
   })();
   var Abbr = /* @__PURE__ */ (function() {
     function Abbr2() {
@@ -15933,21 +15907,13 @@
     throw new Error("Failed pattern match at Hylograph.Element.Types (line 94, column 1 - line 94, column 47): " + [v.constructor.name]);
   };
 
+  // output/Data.Exists/index.js
+  var runExists = unsafeCoerce2;
+  var mkExists = unsafeCoerce2;
+
   // output/Hylograph.HATS/index.js
-  var $runtime_lazy6 = function(name16, moduleName, init3) {
-    var state3 = 0;
-    var val;
-    return function(lineNumber) {
-      if (state3 === 2) return val;
-      if (state3 === 1) throw new ReferenceError(name16 + " was needed before it finished initializing (module " + moduleName + ", line " + lineNumber + ")", moduleName, lineNumber);
-      state3 = 1;
-      val = init3();
-      state3 = 2;
-      return val;
-    };
-  };
   var show8 = /* @__PURE__ */ show(showNumber);
-  var eq5 = /* @__PURE__ */ eq(eqElementType);
+  var map38 = /* @__PURE__ */ map(functorArray);
   var append9 = /* @__PURE__ */ append(semigroupArray);
   var DepthFirst = /* @__PURE__ */ (function() {
     function DepthFirst2() {
@@ -16076,6 +16042,13 @@
     };
     return ThunkedInput2;
   })();
+  var Constant = /* @__PURE__ */ (function() {
+    function Constant2() {
+    }
+    ;
+    Constant2.value = new Constant2();
+    return Constant2;
+  })();
   var FromArray = /* @__PURE__ */ (function() {
     function FromArray2(value0) {
       this.value0 = value0;
@@ -16096,48 +16069,21 @@
     };
     return FromTree2;
   })();
-  var WithContext = /* @__PURE__ */ (function() {
-    function WithContext2(value0) {
-      this.value0 = value0;
-    }
-    ;
-    WithContext2.create = function(value0) {
-      return new WithContext2(value0);
-    };
-    return WithContext2;
-  })();
-  var StaticAttr = /* @__PURE__ */ (function() {
-    function StaticAttr2(value0, value1) {
+  var Attr = /* @__PURE__ */ (function() {
+    function Attr2(value0, value1, value22) {
       this.value0 = value0;
       this.value1 = value1;
+      this.value2 = value22;
     }
     ;
-    StaticAttr2.create = function(value0) {
+    Attr2.create = function(value0) {
       return function(value1) {
-        return new StaticAttr2(value0, value1);
+        return function(value22) {
+          return new Attr2(value0, value1, value22);
+        };
       };
     };
-    return StaticAttr2;
-  })();
-  var ThunkedAttr = /* @__PURE__ */ (function() {
-    function ThunkedAttr2(value0, value1) {
-      this.value0 = value0;
-      this.value1 = value1;
-    }
-    ;
-    ThunkedAttr2.create = function(value0) {
-      return function(value1) {
-        return new ThunkedAttr2(value0, value1);
-      };
-    };
-    return ThunkedAttr2;
-  })();
-  var Siblings = /* @__PURE__ */ (function() {
-    function Siblings2() {
-    }
-    ;
-    Siblings2.value = new Siblings2();
-    return Siblings2;
+    return Attr2;
   })();
   var Elem = /* @__PURE__ */ (function() {
     function Elem3(value0) {
@@ -16159,6 +16105,26 @@
     };
     return MkFold2;
   })();
+  var Fragment = /* @__PURE__ */ (function() {
+    function Fragment2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Fragment2.create = function(value0) {
+      return new Fragment2(value0);
+    };
+    return Fragment2;
+  })();
+  var MkLazy = /* @__PURE__ */ (function() {
+    function MkLazy2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    MkLazy2.create = function(value0) {
+      return new MkLazy2(value0);
+    };
+    return MkLazy2;
+  })();
   var Empty2 = /* @__PURE__ */ (function() {
     function Empty4() {
     }
@@ -16168,48 +16134,42 @@
   })();
   var staticStr = function(name16) {
     return function(value13) {
-      return new StaticAttr(name16, value13);
+      return new Attr(Constant.value, name16, value13);
     };
   };
   var staticNum = function(name16) {
     return function(value13) {
-      return new StaticAttr(name16, show8(value13));
+      return new Attr(Constant.value, name16, show8(value13));
     };
   };
-  var siblings = function(trees) {
-    var $lazy_flatten = $runtime_lazy6("flatten", "Hylograph.HATS", function() {
-      return concatMap(function(t) {
-        if (t instanceof Empty2) {
-          return [];
-        }
-        ;
-        var v2 = function(v1) {
-          return [t];
-        };
-        if (t instanceof Elem) {
-          var $46 = eq5(t.value0.elemType)(Group.value);
-          if ($46) {
-            var $47 = $$null(t.value0.attrs);
-            if ($47) {
-              var $48 = $$null(t.value0.behaviors);
-              if ($48) {
-                return $lazy_flatten(327)(t.value0.children);
-              }
-              ;
-              return v2(true);
-            }
-            ;
-            return v2(true);
-          }
-          ;
-          return v2(true);
-        }
-        ;
-        return v2(true);
-      });
+  var runSomeLazy = function(v) {
+    return function(k) {
+      return v(k);
+    };
+  };
+  var runSomeFold = function(v) {
+    return function(k) {
+      return v(k);
+    };
+  };
+  var runLazy = function(someLazy) {
+    return runSomeLazy(someLazy)(function(spec) {
+      return spec["function"](spec.argument);
     });
-    var flatten = $lazy_flatten(320);
-    var v = flatten(trees);
+  };
+  var parts = function(v) {
+    if (v instanceof Empty2) {
+      return [];
+    }
+    ;
+    if (v instanceof Fragment) {
+      return concatMap(parts)(v.value0);
+    }
+    ;
+    return [v];
+  };
+  var siblings = function(trees) {
+    var v = concatMap(parts)(trees);
     if (v.length === 0) {
       return Empty2.value;
     }
@@ -16218,32 +16178,14 @@
       return v[0];
     }
     ;
-    return new Elem({
-      elemType: Group.value,
-      attrs: [],
-      children: v,
-      behaviors: []
-    });
+    return new Fragment(v);
   };
   var semigroupTree = {
-    append: function(v) {
-      return function(v1) {
-        if (v instanceof Empty2) {
-          return v1;
-        }
-        ;
-        if (v1 instanceof Empty2) {
-          return v;
-        }
-        ;
-        return siblings([v, v1]);
+    append: function(t1) {
+      return function(t2) {
+        return siblings([t1, t2]);
       };
     }
-  };
-  var runSomeFold = function(v) {
-    return function(k) {
-      return v(k);
-    };
   };
   var onCoordinatedHighlight = function(config) {
     return new ThunkedCoordinatedHighlight({
@@ -16277,9 +16219,7 @@
         return runSomeFold(v.value0)(function(spec) {
           return new MkFold(mkSomeFold({
             name: spec.name,
-            elementType: spec.elementType,
             enumerate: spec.enumerate,
-            assemble: spec.assemble,
             keyFn: spec.keyFn,
             gup: spec.gup,
             template: function(datum) {
@@ -16289,28 +16229,32 @@
         });
       }
       ;
+      if (v instanceof Fragment) {
+        return new Fragment(map38(withBehaviors(bs))(v.value0));
+      }
+      ;
+      if (v instanceof MkLazy) {
+        return withBehaviors(bs)(runLazy(v.value0));
+      }
+      ;
       if (v instanceof Empty2) {
         return Empty2.value;
       }
       ;
-      throw new Error("Failed pattern match at Hylograph.HATS (line 520, column 20 - line 525, column 17): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Hylograph.HATS (line 598, column 20 - line 605, column 17): " + [v.constructor.name]);
     };
   };
   var forEach = function(name16) {
-    return function(elementType) {
-      return function(items2) {
-        return function(keyFn) {
-          return function(template) {
-            return new MkFold(mkSomeFold({
-              name: name16,
-              elementType,
-              enumerate: new FromArray(items2),
-              assemble: Siblings.value,
-              keyFn,
-              template,
-              gup: Nothing.value
-            }));
-          };
+    return function(items2) {
+      return function(keyFn) {
+        return function(template) {
+          return new MkFold(mkSomeFold({
+            name: name16,
+            enumerate: new FromArray(items2),
+            keyFn,
+            template,
+            gup: Nothing.value
+          }));
         };
       };
     };
@@ -16326,6 +16270,12 @@
         });
       };
     };
+  };
+  var attrValue = function(v) {
+    return v.value2;
+  };
+  var attrName = function(v) {
+    return v.value1;
   };
 
   // output/Hylograph.HATS.Friendly/index.js
@@ -16362,7 +16312,127 @@
   var attrNum = staticNum;
   var attr = staticStr;
 
-  // output/Hylograph.Interaction.Pointer/foreign.js
+  // output/Hylograph.HATS.Stage/foreign.js
+  var stages = /* @__PURE__ */ new WeakMap();
+  var happenings = 0;
+  var controls = 0;
+  var readStage = (container) => () => {
+    const stage = stages.get(container);
+    if (stage === void 0) return null;
+    if (stage.scenes.length > 0 && container.childNodes && container.childNodes.length === 0) {
+      stages.delete(container);
+      return null;
+    }
+    return { scenes: stage.scenes, settled: stage.asOf === happenings && controls === 0 };
+  };
+  var happeningsSoFar = () => happenings;
+  var writeStage = (container) => (asOf) => (scenes) => () => {
+    stages.set(container, { scenes, asOf });
+  };
+  var notes = /* @__PURE__ */ new WeakMap();
+  var noteOf = (el) => {
+    let note2 = notes.get(el);
+    if (!note2) {
+      note2 = { live: /* @__PURE__ */ new Map(), moves: /* @__PURE__ */ new Map(), held: null, phase: 0, gone: false };
+      notes.set(el, note2);
+    }
+    return note2;
+  };
+  function writeAttribute(el, name16, value13) {
+    if (el.hatsWrite) {
+      el.hatsWrite(name16, value13);
+    } else if (name16 === "textContent") {
+      el.textContent = value13;
+    } else if (name16.startsWith("xlink:")) {
+      el.setAttributeNS("http://www.w3.org/1999/xlink", name16, value13);
+    } else if (name16.startsWith("xml:")) {
+      el.setAttributeNS("http://www.w3.org/XML/1998/namespace", name16, value13);
+    } else {
+      el.setAttribute(name16, value13);
+    }
+  }
+  function eraseAttribute(el, name16) {
+    if (el.hatsErase) {
+      el.hatsErase(name16);
+    } else if (name16 === "textContent") {
+      for (const node of Array.from(el.childNodes)) if (node.nodeType === 3) el.removeChild(node);
+    } else if (name16.startsWith("xlink:")) {
+      el.removeAttributeNS("http://www.w3.org/1999/xlink", name16.slice(6));
+    } else if (name16.startsWith("xml:")) {
+      el.removeAttributeNS("http://www.w3.org/XML/1998/namespace", name16.slice(4));
+    } else {
+      el.removeAttribute(name16);
+    }
+  }
+  function takeCharge(el, name16) {
+    const note2 = notes.get(el);
+    if (!note2) return;
+    note2.live.delete(name16);
+    if (note2.moves.has(name16)) note2.moves.set(name16, note2.moves.get(name16) + 1);
+  }
+  var drawAttribute = (el) => (name16) => (value13) => () => {
+    takeCharge(el, name16);
+    writeAttribute(el, name16, value13);
+    if (name16 === "value" && "value" in el) {
+      if (el.value !== value13) el.value = value13;
+      const note2 = noteOf(el);
+      if (note2.control === void 0) controls += 1;
+      note2.control = value13;
+    }
+  };
+  var undrawAttribute = (el) => (name16) => () => {
+    takeCharge(el, name16);
+    eraseAttribute(el, name16);
+    if (name16 === "value") {
+      const note2 = notes.get(el);
+      if (note2) delete note2.control;
+    }
+  };
+  var beginMoves = (el) => (phase) => (moves) => (held) => () => {
+    happenings += 1;
+    const note2 = noteOf(el);
+    const numbers = moves.map((move) => {
+      const number = (note2.moves.get(move.name) || 0) + 1;
+      note2.moves.set(move.name, number);
+      note2.live.set(move.name, move.fromText);
+      return number;
+    });
+    if (phase !== 1) note2.phase += 1;
+    note2.gone = false;
+    if (phase === 0 && held.length) {
+      note2.held = /* @__PURE__ */ new Map();
+      for (const pair of held) {
+        const number = (note2.moves.get(pair.name) || 0) + 1;
+        note2.moves.set(pair.name, number);
+        note2.held.set(pair.name, number);
+        note2.live.set(pair.name, pair.value);
+      }
+    }
+    return { numbers, phase: note2.phase };
+  };
+  var keepElement = (el) => () => {
+    const note2 = notes.get(el);
+    if (!note2) return;
+    note2.phase += 1;
+    note2.gone = false;
+  };
+  var currentOf = (el) => () => {
+    const note2 = notes.get(el);
+    if (!note2) return { values: [], gone: false };
+    const values2 = [];
+    for (const [name16, value13] of note2.live) values2.push({ name: name16, value: value13 });
+    if (note2.control !== void 0 && el.value !== note2.control) values2.push({ name: "value", value: el.value });
+    return { values: values2, gone: note2.gone };
+  };
+  var keepDatum = (el) => (datum) => () => {
+    noteOf(el).datum = datum;
+  };
+  var datumOf = (el) => {
+    const note2 = notes.get(el);
+    return note2 ? note2.datum : void 0;
+  };
+
+  // output/Hylograph.HATS.Drag/foreign.js
   function attachSimpleDrag_(element3) {
     return () => () => {
       let isDragging = false;
@@ -16438,7 +16508,7 @@
         isDragging = true;
         element3.setPointerCapture(event.pointerId);
         event.preventDefault();
-        const node = element3.__data__;
+        const node = datumOf(element3);
         if (!node) {
           console.warn("[PointerDrag] No datum on element");
           return;
@@ -16455,7 +16525,7 @@
       }
       function handlePointerMove(event) {
         if (!isDragging) return;
-        const node = element3.__data__;
+        const node = datumOf(element3);
         if (!node) return;
         const svg = element3.ownerSVGElement;
         if (svg) {
@@ -16478,7 +16548,7 @@
         if (!isDragging) return;
         isDragging = false;
         element3.releasePointerCapture(event.pointerId);
-        const node = element3.__data__;
+        const node = datumOf(element3);
         if (node) {
           node.fx = null;
           node.fy = null;
@@ -16506,7 +16576,7 @@
         isDragging = true;
         element3.setPointerCapture(event.pointerId);
         event.preventDefault();
-        const datum = element3.__data__;
+        const datum = datumOf(element3);
         const node = datum?.node;
         if (!node) {
           console.warn("[PointerDragNested] No datum.node on element");
@@ -16524,7 +16594,7 @@
       }
       function handlePointerMove(event) {
         if (!isDragging) return;
-        const datum = element3.__data__;
+        const datum = datumOf(element3);
         const node = datum?.node;
         if (!node) return;
         const svg = element3.ownerSVGElement;
@@ -16548,7 +16618,7 @@
         if (!isDragging) return;
         isDragging = false;
         element3.releasePointerCapture(event.pointerId);
-        const datum = element3.__data__;
+        const datum = datumOf(element3);
         const node = datum?.node;
         if (node) {
           node.fx = null;
@@ -16629,7 +16699,7 @@
       return `translate(${this.x},${this.y}) scale(${this.k})`;
     }
   };
-  var identity8 = new ZoomTransform(1, 0, 0);
+  var identity9 = new ZoomTransform(1, 0, 0);
   function constrain(transform2, extent, translateExtent) {
     const dx0 = transform2.invertX(extent[0][0]) - translateExtent[0][0];
     const dx1 = transform2.invertX(extent[1][0]) - translateExtent[1][0];
@@ -16671,7 +16741,7 @@
         config.initialTransform.k,
         config.initialTransform.x,
         config.initialTransform.y
-      ) : identity8;
+      ) : identity9;
       let extent = null;
       function getExtent() {
         if (!extent) {
@@ -16815,7 +16885,7 @@
         },
         // Reset to identity
         resetZoom: () => {
-          setTransform(identity8);
+          setTransform(identity9);
         },
         // Zoom to specific scale at point
         zoomTo: (k) => (point) => () => {
@@ -16866,64 +16936,49 @@
   var selectElement = (selector) => (doc) => () => {
     return doc.querySelector(selector);
   };
-  var setAttribute = (el) => (name16) => (value13) => () => {
-    if (name16 === "textContent") {
-      el.textContent = value13;
-    } else if (name16.startsWith("xlink:")) {
-      el.setAttributeNS("http://www.w3.org/1999/xlink", name16, value13);
-    } else if (name16.startsWith("xml:")) {
-      el.setAttributeNS("http://www.w3.org/XML/1998/namespace", name16, value13);
-    } else {
-      el.setAttribute(name16, value13);
-      if (name16 === "value" && "value" in el && el.value !== value13) el.value = value13;
-    }
+  var isSvgElement = (el) => () => el.namespaceURI === "http://www.w3.org/2000/svg";
+  var removeChildElements = (container) => () => {
+    for (const child of Array.from(container.children)) container.removeChild(child);
   };
-  var getAttribute = (el) => (name16) => () => {
-    if (name16 === "textContent") {
-      return el.textContent || "";
-    }
-    return el.getAttribute(name16) || "";
+  var discardElement = (el) => () => {
+    const forget = (element3) => {
+      beginBehaviors(element3)();
+      endBehaviors(element3)();
+      for (const child of element3.children) forget(child);
+    };
+    forget(el);
+    if (el.parentNode) el.parentNode.removeChild(el);
   };
-  var bindDatum = (el) => (datum) => () => {
-    el.__data__ = datum;
-  };
-  var setKey = (el) => (key) => () => {
-    el.setAttribute("data-hats-key", key);
-  };
-  var setFoldName = (el) => (foldName) => () => {
-    el.setAttribute("data-hats-fold", foldName);
-  };
-  var getKey = (el) => () => {
-    return el.getAttribute("data-hats-key") || "";
-  };
-  var getChildElements = (parent2) => () => {
-    return Array.from(parent2.children);
-  };
-  var getChildElementsForFold = (parent2) => (tagName2) => (foldName) => () => {
-    const children2 = Array.from(parent2.children);
-    return children2.filter(
-      (el) => el.tagName.toLowerCase() === tagName2 && el.getAttribute("data-hats-fold") === foldName
-    );
-  };
-  var foldAnchor = (parent2) => (existing) => (domIdx) => () => {
-    if (existing.length > 0) return existing[existing.length - 1].nextSibling;
-    return parent2.children[domIdx] || null;
-  };
-  var placeInDataOrder = (parent2) => (elements) => (anchor) => () => {
-    let next2 = anchor;
+  var orderChildren = (parent2) => (elements) => () => {
+    let next2 = null;
     for (let i2 = elements.length - 1; i2 >= 0; i2--) {
       const el = elements[i2];
-      if (el === next2 || el.parentNode !== parent2) continue;
-      if (next2 && next2.parentNode === parent2) {
-        if (!(el.compareDocumentPosition(next2) & 4)) parent2.insertBefore(el, next2);
+      if (el.parentNode !== parent2) {
+        parent2.insertBefore(el, next2);
+      } else if (next2 && el.nextSibling !== next2 && !(el.compareDocumentPosition(next2) & 4)) {
+        parent2.insertBefore(el, next2);
       }
       next2 = el;
     }
   };
-  var removeElement = (el) => () => {
-    if (el.parentNode) {
-      el.parentNode.removeChild(el);
-    }
+  var labelItem = (el) => (join4) => (key) => (datum) => () => {
+    el.setAttribute("data-hats-key", key);
+    el.setAttribute("data-hats-fold", join4);
+    keepDatum(el)(datum)();
+  };
+  var bindDatum = (el) => (datum) => () => {
+    keepDatum(el)(datum)();
+  };
+  var newBag = () => [];
+  var putInBag = (bag) => (item) => () => {
+    bag.push(item);
+  };
+  var readBag = (bag) => () => bag;
+  var warned = /* @__PURE__ */ new Set();
+  var warnOnce = (message2) => () => {
+    if (warned.has(message2)) return;
+    warned.add(message2);
+    console.warn("HATS: " + message2);
   };
   var handlersOf = (el) => el.__hatsHandlers || (el.__hatsHandlers = /* @__PURE__ */ Object.create(null));
   function addHandler(el, event, handler3) {
@@ -16939,14 +16994,15 @@
   var beginBehaviors = (el) => () => {
     const handlers = el.__hatsHandlers;
     if (handlers) for (const event in handlers) handlers[event] = [];
-    if (el.__hatsCursor) {
-      el.style.cursor = "";
-      el.__hatsCursor = false;
-    }
+    if (el.__hatsCursor) el.__hatsCursor = "stale";
     if (el.__hatsHighlight) el.__hatsHighlight.stale = true;
     if (el.__hatsInteraction) el.__hatsInteraction.stale = true;
   };
   var endBehaviors = (el) => () => {
+    if (el.__hatsCursor === "stale") {
+      el.style.cursor = "";
+      el.__hatsCursor = false;
+    }
     const highlight = el.__hatsHighlight;
     if (highlight && highlight.stale) {
       removeEntry(getHatsHighlightGroup(highlight.group), highlight);
@@ -16970,7 +17026,7 @@
     }
   };
   function pointerCursor(el) {
-    el.style.cursor = "pointer";
+    if (el.style.cursor !== "pointer") el.style.cursor = "pointer";
     el.__hatsCursor = true;
   }
   var attachMouseEnterThunked = (el) => (handler3) => () => {
@@ -17249,10 +17305,10 @@
     const selectedIds = /* @__PURE__ */ new Set();
     group4.forEach((entry) => {
       if (entry.getPosition) {
-        const pos = entry.getPosition();
+        const pos2 = entry.getPosition();
         const elementCell = entry.element.closest('g[id^="cell-"]');
         if (elementCell === sourceCell) {
-          if (pos.x >= box.x0 && pos.x <= box.x1 && pos.y >= box.y0 && pos.y <= box.y1) {
+          if (pos2.x >= box.x0 && pos2.x <= box.x1 && pos2.y >= box.y0 && pos2.y <= box.y1) {
             const id4 = entry.identifyThunk();
             selectedIds.add(id4);
           }
@@ -17415,6 +17471,1891 @@
       activeBrushes.set(group4, []);
     }
     activeBrushes.get(group4).push(handle);
+  };
+
+  // output/Hylograph.HATS.Scene/foreign.js
+  var traverseE = (f) => (items2) => () => {
+    const out = new Array(items2.length);
+    for (let i2 = 0; i2 < items2.length; i2++) out[i2] = f(items2[i2])();
+    return out;
+  };
+  var sameReference = (a2) => (b2) => a2 === b2;
+  var firstOfEachKey = (items2) => {
+    const seen = /* @__PURE__ */ new Set();
+    const out = [];
+    for (let i2 = 0; i2 < items2.length; i2++) {
+      const key = items2[i2].key;
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push(items2[i2]);
+      }
+    }
+    return out;
+  };
+
+  // output/Data.String.Regex/foreign.js
+  var regexImpl = function(left) {
+    return function(right) {
+      return function(s1) {
+        return function(s2) {
+          try {
+            return right(new RegExp(s1, s2));
+          } catch (e) {
+            return left(e.message);
+          }
+        };
+      };
+    };
+  };
+  var _match = function(just) {
+    return function(nothing) {
+      return function(r2) {
+        return function(s) {
+          var m = s.match(r2);
+          if (m == null || m.length === 0) {
+            return nothing;
+          } else {
+            for (var i2 = 0; i2 < m.length; i2++) {
+              m[i2] = m[i2] == null ? nothing : just(m[i2]);
+            }
+            return just(m);
+          }
+        };
+      };
+    };
+  };
+
+  // output/Data.String.Regex.Flags/index.js
+  var noFlags = {
+    global: false,
+    ignoreCase: false,
+    multiline: false,
+    dotAll: false,
+    sticky: false,
+    unicode: false
+  };
+
+  // output/Data.String.Regex/index.js
+  var renderFlags = function(v) {
+    return (function() {
+      if (v.global) {
+        return "g";
+      }
+      ;
+      return "";
+    })() + ((function() {
+      if (v.ignoreCase) {
+        return "i";
+      }
+      ;
+      return "";
+    })() + ((function() {
+      if (v.multiline) {
+        return "m";
+      }
+      ;
+      return "";
+    })() + ((function() {
+      if (v.dotAll) {
+        return "s";
+      }
+      ;
+      return "";
+    })() + ((function() {
+      if (v.sticky) {
+        return "y";
+      }
+      ;
+      return "";
+    })() + (function() {
+      if (v.unicode) {
+        return "u";
+      }
+      ;
+      return "";
+    })()))));
+  };
+  var regex = function(s) {
+    return function(f) {
+      return regexImpl(Left.create)(Right.create)(s)(renderFlags(f));
+    };
+  };
+  var match = /* @__PURE__ */ (function() {
+    return _match(Just.create)(Nothing.value);
+  })();
+
+  // output/Data.String.Regex.Unsafe/index.js
+  var identity10 = /* @__PURE__ */ identity(categoryFn);
+  var unsafeRegex = function(s) {
+    return function(f) {
+      return either(unsafeCrashWith)(identity10)(regex(s)(f));
+    };
+  };
+
+  // output/Hylograph.HATS.Measure/index.js
+  var bind9 = /* @__PURE__ */ bind(bindMaybe);
+  var join2 = /* @__PURE__ */ join(bindMaybe);
+  var discard3 = /* @__PURE__ */ discard(discardUnit)(bindMaybe);
+  var guard2 = /* @__PURE__ */ guard(alternativeMaybe);
+  var elem5 = /* @__PURE__ */ elem2(eqString);
+  var pure10 = /* @__PURE__ */ pure(applicativeMaybe);
+  var measurePattern = /* @__PURE__ */ unsafeRegex("^[ \\t\\n\\r\\f]*([+-]?(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)(%|[a-zA-Z]+)?[ \\t\\n\\r\\f]*$")(noFlags);
+  var knownUnits = ["%", "px", "cm", "mm", "q", "in", "pt", "pc", "em", "rem", "ex", "rex", "cap", "rcap", "ch", "rch", "ic", "ric", "lh", "rlh", "vw", "vh", "vi", "vb", "vmin", "vmax", "svw", "svh", "svi", "svb", "svmin", "svmax", "lvw", "lvh", "lvi", "lvb", "lvmin", "lvmax", "dvw", "dvh", "dvi", "dvb", "dvmin", "dvmax", "cqw", "cqh", "cqi", "cqb", "cqmin", "cqmax", "deg", "grad", "rad", "turn", "s", "ms", "hz", "khz", "dpi", "dpcm", "dppx", "x", "fr"];
+  var parseMeasure = function(text6) {
+    return bind9(match(measurePattern)(text6))(function(groups) {
+      return bind9(join2(index2(groups)(1)))(function(numberText) {
+        var unit2 = fromMaybe("")(join2(index2(groups)(2)));
+        return bind9(fromString(numberText))(function(number) {
+          return discard3(guard2(isFiniteImpl(number)))(function() {
+            return discard3(guard2(unit2 === "" || elem5(toLower(unit2))(knownUnits)))(function() {
+              return pure10({
+                number,
+                unit: unit2
+              });
+            });
+          });
+        });
+      });
+    });
+  };
+  var commonUnit = function(from3) {
+    return function(to) {
+      if (toLower(from3.unit) === toLower(to.unit)) {
+        return new Just(to.unit);
+      }
+      ;
+      if (from3.unit === "" && from3.number === 0) {
+        return new Just(to.unit);
+      }
+      ;
+      if (to.unit === "" && to.number === 0) {
+        return new Just(from3.unit);
+      }
+      ;
+      if (otherwise) {
+        return Nothing.value;
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.Measure (line 96, column 1 - line 96, column 49): " + [from3.constructor.name, to.constructor.name]);
+    };
+  };
+  var spanBetween = function(fromText) {
+    return function(toText) {
+      return bind9(parseMeasure(fromText))(function(from3) {
+        return bind9(parseMeasure(toText))(function(to) {
+          return bind9(commonUnit(from3)(to))(function(unit2) {
+            return pure10({
+              from: from3.number,
+              to: to.number,
+              unit: unit2
+            });
+          });
+        });
+      });
+    };
+  };
+
+  // output/Hylograph.HATS.Scene/index.js
+  var $runtime_lazy6 = function(name16, moduleName, init3) {
+    var state3 = 0;
+    var val;
+    return function(lineNumber) {
+      if (state3 === 2) return val;
+      if (state3 === 1) throw new ReferenceError(name16 + " was needed before it finished initializing (module " + moduleName + ", line " + lineNumber + ")", moduleName, lineNumber);
+      state3 = 1;
+      val = init3();
+      state3 = 2;
+      return val;
+    };
+  };
+  var unwrap4 = /* @__PURE__ */ unwrap();
+  var append10 = /* @__PURE__ */ append(semigroupArray);
+  var map39 = /* @__PURE__ */ map(functorArray);
+  var eq22 = /* @__PURE__ */ eq(eqElementType);
+  var all5 = /* @__PURE__ */ all(foldableArray)(heytingAlgebraBoolean);
+  var identity11 = /* @__PURE__ */ identity(categoryFn);
+  var foldl13 = /* @__PURE__ */ foldl(foldableArray);
+  var pure11 = /* @__PURE__ */ pure(applicativeEffect);
+  var mapFlipped6 = /* @__PURE__ */ mapFlipped(functorMaybe);
+  var pure12 = /* @__PURE__ */ pure(applicativeLazy);
+  var map210 = /* @__PURE__ */ map(functorEffect);
+  var insert9 = /* @__PURE__ */ insert(ordString);
+  var union5 = /* @__PURE__ */ union(ordString);
+  var lessThan2 = /* @__PURE__ */ lessThan(ordInt);
+  var nub5 = /* @__PURE__ */ nub(ordString);
+  var difference3 = /* @__PURE__ */ difference(eqString);
+  var mapFlipped1 = /* @__PURE__ */ mapFlipped(functorArray);
+  var $$void6 = /* @__PURE__ */ $$void(functorEffect);
+  var eqMaybe2 = /* @__PURE__ */ eqMaybe(eqString);
+  var notEq3 = /* @__PURE__ */ notEq(eqMaybe2);
+  var bind13 = /* @__PURE__ */ bind(bindMaybe);
+  var eq5 = /* @__PURE__ */ eq(eqMaybe2);
+  var fromFoldable20 = /* @__PURE__ */ fromFoldable2(ordString)(foldableArray);
+  var fromFoldable110 = /* @__PURE__ */ fromFoldable4(foldableArray);
+  var fromFoldable26 = /* @__PURE__ */ fromFoldable110(ordString);
+  var member5 = /* @__PURE__ */ member2(ordString);
+  var lookup10 = /* @__PURE__ */ lookup(ordString);
+  var mapAccumL3 = /* @__PURE__ */ mapAccumL(traversableArray);
+  var fromFoldable34 = /* @__PURE__ */ fromFoldable2(ordInt)(foldableArray);
+  var lookup14 = /* @__PURE__ */ lookup(ordInt);
+  var member12 = /* @__PURE__ */ member2(ordInt);
+  var insert12 = /* @__PURE__ */ insert2(ordInt);
+  var fromFoldable43 = /* @__PURE__ */ fromFoldable110(ordInt);
+  var show22 = /* @__PURE__ */ show(showInt);
+  var unless2 = /* @__PURE__ */ unless(applicativeEffect);
+  var when3 = /* @__PURE__ */ when(applicativeEffect);
+  var SharedJoinName = /* @__PURE__ */ (function() {
+    function SharedJoinName2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    SharedJoinName2.create = function(value0) {
+      return new SharedJoinName2(value0);
+    };
+    return SharedJoinName2;
+  })();
+  var DuplicateKeys = /* @__PURE__ */ (function() {
+    function DuplicateKeys2(value0, value1) {
+      this.value0 = value0;
+      this.value1 = value1;
+    }
+    ;
+    DuplicateKeys2.create = function(value0) {
+      return function(value1) {
+        return new DuplicateKeys2(value0, value1);
+      };
+    };
+    return DuplicateKeys2;
+  })();
+  var Entering = /* @__PURE__ */ (function() {
+    function Entering2() {
+    }
+    ;
+    Entering2.value = new Entering2();
+    return Entering2;
+  })();
+  var Updating = /* @__PURE__ */ (function() {
+    function Updating2() {
+    }
+    ;
+    Updating2.value = new Updating2();
+    return Updating2;
+  })();
+  var Exiting = /* @__PURE__ */ (function() {
+    function Exiting2() {
+    }
+    ;
+    Exiting2.value = new Exiting2();
+    return Exiting2;
+  })();
+  var Mark2 = /* @__PURE__ */ (function() {
+    function Mark3(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Mark3.create = function(value0) {
+      return new Mark3(value0);
+    };
+    return Mark3;
+  })();
+  var Join = /* @__PURE__ */ (function() {
+    function Join3(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Join3.create = function(value0) {
+      return new Join3(value0);
+    };
+    return Join3;
+  })();
+  var Memo = /* @__PURE__ */ (function() {
+    function Memo2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Memo2.create = function(value0) {
+      return new Memo2(value0);
+    };
+    return Memo2;
+  })();
+  var SetAttr = /* @__PURE__ */ (function() {
+    function SetAttr2(value0, value1) {
+      this.value0 = value0;
+      this.value1 = value1;
+    }
+    ;
+    SetAttr2.create = function(value0) {
+      return function(value1) {
+        return new SetAttr2(value0, value1);
+      };
+    };
+    return SetAttr2;
+  })();
+  var RemoveAttr = /* @__PURE__ */ (function() {
+    function RemoveAttr2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    RemoveAttr2.create = function(value0) {
+      return new RemoveAttr2(value0);
+    };
+    return RemoveAttr2;
+  })();
+  var MoveAttr = /* @__PURE__ */ (function() {
+    function MoveAttr2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    MoveAttr2.create = function(value0) {
+      return new MoveAttr2(value0);
+    };
+    return MoveAttr2;
+  })();
+  var PatchMark = /* @__PURE__ */ (function() {
+    function PatchMark2(value0, value1) {
+      this.value0 = value0;
+      this.value1 = value1;
+    }
+    ;
+    PatchMark2.create = function(value0) {
+      return function(value1) {
+        return new PatchMark2(value0, value1);
+      };
+    };
+    return PatchMark2;
+  })();
+  var CreateMark = /* @__PURE__ */ (function() {
+    function CreateMark2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    CreateMark2.create = function(value0) {
+      return new CreateMark2(value0);
+    };
+    return CreateMark2;
+  })();
+  var PatchJoin = /* @__PURE__ */ (function() {
+    function PatchJoin2(value0, value1) {
+      this.value0 = value0;
+      this.value1 = value1;
+    }
+    ;
+    PatchJoin2.create = function(value0) {
+      return function(value1) {
+        return new PatchJoin2(value0, value1);
+      };
+    };
+    return PatchJoin2;
+  })();
+  var CreateJoin = /* @__PURE__ */ (function() {
+    function CreateJoin2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    CreateJoin2.create = function(value0) {
+      return new CreateJoin2(value0);
+    };
+    return CreateJoin2;
+  })();
+  var KeepMemo = /* @__PURE__ */ (function() {
+    function KeepMemo2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    KeepMemo2.create = function(value0) {
+      return new KeepMemo2(value0);
+    };
+    return KeepMemo2;
+  })();
+  var PatchMemo = /* @__PURE__ */ (function() {
+    function PatchMemo2(value0, value1, value22) {
+      this.value0 = value0;
+      this.value1 = value1;
+      this.value2 = value22;
+    }
+    ;
+    PatchMemo2.create = function(value0) {
+      return function(value1) {
+        return function(value22) {
+          return new PatchMemo2(value0, value1, value22);
+        };
+      };
+    };
+    return PatchMemo2;
+  })();
+  var CreateMemo = /* @__PURE__ */ (function() {
+    function CreateMemo2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    CreateMemo2.create = function(value0) {
+      return new CreateMemo2(value0);
+    };
+    return CreateMemo2;
+  })();
+  var EnterItem = /* @__PURE__ */ (function() {
+    function EnterItem2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    EnterItem2.create = function(value0) {
+      return new EnterItem2(value0);
+    };
+    return EnterItem2;
+  })();
+  var UpdateItem = /* @__PURE__ */ (function() {
+    function UpdateItem2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    UpdateItem2.create = function(value0) {
+      return new UpdateItem2(value0);
+    };
+    return UpdateItem2;
+  })();
+  var ReplaceItem = /* @__PURE__ */ (function() {
+    function ReplaceItem2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    ReplaceItem2.create = function(value0) {
+      return new ReplaceItem2(value0);
+    };
+    return ReplaceItem2;
+  })();
+  var KeepItem = /* @__PURE__ */ (function() {
+    function KeepItem2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    KeepItem2.create = function(value0) {
+      return new KeepItem2(value0);
+    };
+    return KeepItem2;
+  })();
+  var ExitItem = /* @__PURE__ */ (function() {
+    function ExitItem2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    ExitItem2.create = function(value0) {
+      return new ExitItem2(value0);
+    };
+    return ExitItem2;
+  })();
+  var toDatum = unsafeCoerce2;
+  var timingOf = function(config) {
+    return function(index5) {
+      return {
+        duration: unwrap4(config.duration),
+        delay: maybe(0)(unwrap4)(config.delay) + fromMaybe(0)(config.staggerDelay) * toNumber(index5),
+        easing: config.easing
+      };
+    };
+  };
+  var setAttr = function(name16) {
+    return function(value13) {
+      return function(attrs) {
+        var v = findIndex(function(v1) {
+          return v1.value0 === name16;
+        })(attrs);
+        if (v instanceof Just) {
+          return fromMaybe(attrs)(updateAt(v.value0)(new Tuple(name16, value13))(attrs));
+        }
+        ;
+        if (v instanceof Nothing) {
+          return snoc(attrs)(new Tuple(name16, value13));
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 301, column 28 - line 303, column 49): " + [v.constructor.name]);
+      };
+    };
+  };
+  var samenessOf = function(someLazy) {
+    return runSomeLazy(someLazy)(function(spec) {
+      return {
+        "function": spec["function"],
+        argument: spec.argument
+      };
+    });
+  };
+  var sameKeysInOrder = function(a2) {
+    return function(b2) {
+      return length(a2) === length(b2) && all5(identity11)(zipWith(function(x2) {
+        return function(y2) {
+          return x2.key === y2.key;
+        };
+      })(a2)(b2));
+    };
+  };
+  var sameAs = function(a2) {
+    return function(b2) {
+      return sameReference(a2["function"])(b2["function"]) && sameReference(a2.argument)(b2.argument);
+    };
+  };
+  var sameTemplate = function(was) {
+    return function(item) {
+      if (was.same instanceof Just && item.same instanceof Just) {
+        return sameAs(was.same.value0)(item.same.value0);
+      }
+      ;
+      return false;
+    };
+  };
+  var runEnumeration = function(v) {
+    if (v instanceof FromArray) {
+      return v.value0;
+    }
+    ;
+    if (v instanceof FromTree) {
+      if (v.value0.order instanceof DepthFirst) {
+        var depthFirst = function(node) {
+          var children2 = v.value0.children(node);
+          var below = concatMap(depthFirst)(children2);
+          var $231 = $$null(children2) || v.value0.includeInternal;
+          if ($231) {
+            return append10([node])(below);
+          }
+          ;
+          return below;
+        };
+        return depthFirst(v.value0.root);
+      }
+      ;
+      if (v.value0.order instanceof BreadthFirst) {
+        var breadthFirst2 = function(level) {
+          if ($$null(level)) {
+            return [];
+          }
+          ;
+          if (otherwise) {
+            return append10(filter(function(node) {
+              return v.value0.includeInternal || $$null(v.value0.children(node));
+            })(level))(breadthFirst2(concatMap(v.value0.children)(level)));
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 326, column 7 - line 330, column 68): " + [level.constructor.name]);
+        };
+        return breadthFirst2([v.value0.root]);
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 315, column 20 - line 330, column 68): " + [v.value0.order.constructor.name]);
+    }
+    ;
+    throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 313, column 18 - line 330, column 68): " + [v.constructor.name]);
+  };
+  var resolveAttrs = /* @__PURE__ */ foldl13(function(attrs) {
+    return function(attr4) {
+      return setAttr(attrName(attr4))(attrValue(attr4))(attrs);
+    };
+  })([]);
+  var moveBetween = function(name16) {
+    return function(fromText) {
+      return function(target6) {
+        return function(timing) {
+          if (name16 === "textContent") {
+            return Nothing.value;
+          }
+          ;
+          if (otherwise) {
+            return mapFlipped6(spanBetween(fromText)(target6))(function(span5) {
+              return {
+                name: name16,
+                from: span5.from,
+                to: span5.to,
+                unit: span5.unit,
+                fromText,
+                target: target6,
+                duration: timing.duration,
+                delay: timing.delay,
+                easing: timing.easing
+              };
+            });
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 673, column 1 - line 673, column 66): " + [name16.constructor.name, fromText.constructor.name, target6.constructor.name, timing.constructor.name]);
+        };
+      };
+    };
+  };
+  var lookupAttr = function(name16) {
+    return function(attrs) {
+      return findMap(function(v) {
+        var $261 = v.value0 === name16;
+        if ($261) {
+          return new Just(v.value1);
+        }
+        ;
+        return Nothing.value;
+      })(attrs);
+    };
+  };
+  var itemMark = function(context) {
+    var wrapper = (function() {
+      if (context instanceof SVGContext) {
+        return Group.value;
+      }
+      ;
+      if (context instanceof HTMLContext) {
+        return Div.value;
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 291, column 13 - line 293, column 28): " + [context.constructor.name]);
+    })();
+    return function(v) {
+      if (v.length === 1 && v[0] instanceof Mark2) {
+        return v[0].value0;
+      }
+      ;
+      return {
+        handle: unit,
+        kind: wrapper,
+        attrs: [],
+        behaviors: [],
+        children: v
+      };
+    };
+  };
+  var itemHandle = function(item) {
+    return force(item.mark).handle;
+  };
+  var refresh = function(backend) {
+    var refreshMark = function(mark2) {
+      return function __do4() {
+        var now = backend.current(mark2.handle)();
+        var children2 = refresh(backend)(mark2.children)();
+        return {
+          handle: mark2.handle,
+          behaviors: mark2.behaviors,
+          kind: mark2.kind,
+          attrs: foldl13(function(attrs) {
+            return function(v1) {
+              return setAttr(v1.value0)(v1.value1)(attrs);
+            };
+          })(mark2.attrs)(now.values),
+          children: children2
+        };
+      };
+    };
+    var refreshItem = function(item) {
+      return function __do4() {
+        var now = backend.current(itemHandle(item))();
+        var $271 = item.exiting && now.gone;
+        if ($271) {
+          return Nothing.value;
+        }
+        ;
+        var mark2 = refreshMark(force(item.mark))();
+        return new Just({
+          datum: item.datum,
+          exiting: item.exiting,
+          key: item.key,
+          same: item.same,
+          mark: pure12(mark2)
+        });
+      };
+    };
+    return traverseE(function(v) {
+      if (v instanceof Mark2) {
+        return map210(Mark2.create)(refreshMark(v.value0));
+      }
+      ;
+      if (v instanceof Join) {
+        return function __do4() {
+          var items2 = map210(catMaybes)(traverseE(refreshItem)(v.value0.items))();
+          return new Join({
+            name: v.value0.name,
+            phases: v.value0.phases,
+            items: items2
+          });
+        };
+      }
+      ;
+      if (v instanceof Memo) {
+        return function __do4() {
+          var drawn = refresh(backend)(force(v.value0.drawn))();
+          return new Memo({
+            same: v.value0.same,
+            drawn: pure12(drawn)
+          });
+        };
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 911, column 29 - line 918, column 44): " + [v.constructor.name]);
+    });
+  };
+  var $lazy_selections = /* @__PURE__ */ $runtime_lazy6("selections", "Hylograph.HATS.Scene", function() {
+    var of_ = function(v) {
+      if (v instanceof Mark2) {
+        return $lazy_selections(1022)(v.value0.children);
+      }
+      ;
+      if (v instanceof Join) {
+        var live = filter(function($472) {
+          return !(function(v1) {
+            return v1.exiting;
+          })($472);
+        })(v.value0.items);
+        return insert9(v.value0.name)(map39(itemHandle)(live))(foldl13(function(found) {
+          return function(item) {
+            return union5(found)($lazy_selections(1028)(force(item.mark).children));
+          };
+        })(empty2)(live));
+      }
+      ;
+      if (v instanceof Memo) {
+        return $lazy_selections(1029)(force(v.value0.drawn));
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 1021, column 9 - line 1029, column 47): " + [v.constructor.name]);
+    };
+    return foldl13(function(found) {
+      return function(child) {
+        return union5(found)(of_(child));
+      };
+    })(empty2);
+  });
+  var selections = /* @__PURE__ */ $lazy_selections(1018);
+  var increasing = function(indices) {
+    return all5(identity11)(zipWith(lessThan2)(indices)(drop(1)(indices)));
+  };
+  var hasAttr = function(name16) {
+    var $473 = lookupAttr(name16);
+    return function($474) {
+      return isJust($473($474));
+    };
+  };
+  var $lazy_handles = /* @__PURE__ */ $runtime_lazy6("handles", "Hylograph.HATS.Scene", function() {
+    return concatMap(function(v) {
+      if (v instanceof Mark2) {
+        return [v.value0.handle];
+      }
+      ;
+      if (v instanceof Join) {
+        return map39(itemHandle)(v.value0.items);
+      }
+      ;
+      if (v instanceof Memo) {
+        return $lazy_handles(1014)(force(v.value0.drawn));
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 1011, column 27 - line 1014, column 42): " + [v.constructor.name]);
+    });
+  });
+  var handles = /* @__PURE__ */ $lazy_handles(1010);
+  var gather = function(resolved) {
+    var joinName = function(v) {
+      if (v instanceof Join) {
+        return new Just(v.value0.name);
+      }
+      ;
+      return Nothing.value;
+    };
+    var scenes = concatMap(function(v) {
+      return v.scenes;
+    })(resolved);
+    var names = mapMaybe(joinName)(scenes);
+    var shared = nub5(difference3(names)(nub5(names)));
+    return {
+      scenes,
+      problems: append10(concatMap(function(v) {
+        return v.problems;
+      })(resolved))(map39(SharedJoinName.create)(shared))
+    };
+  };
+  var resolveOne = function(context) {
+    return function(v) {
+      if (v instanceof Empty2) {
+        return {
+          scenes: [],
+          problems: []
+        };
+      }
+      ;
+      if (v instanceof Fragment) {
+        return resolveChildren(context)(v.value0);
+      }
+      ;
+      if (v instanceof MkLazy) {
+        return {
+          scenes: [new Memo({
+            same: samenessOf(v.value0),
+            drawn: defer2(function(v1) {
+              return resolveOne(context)(runLazy(v.value0)).scenes;
+            })
+          })],
+          problems: []
+        };
+      }
+      ;
+      if (v instanceof Elem) {
+        var children2 = resolveChildren(elementContext(v.value0.elemType))(v.value0.children);
+        return {
+          scenes: [new Mark2({
+            handle: unit,
+            kind: v.value0.elemType,
+            attrs: resolveAttrs(v.value0.attrs),
+            behaviors: v.value0.behaviors,
+            children: children2.scenes
+          })],
+          problems: children2.problems
+        };
+      }
+      ;
+      if (v instanceof MkFold) {
+        return runSomeFold(v.value0)(function(spec) {
+          var keyed3 = map39(function(datum) {
+            return {
+              key: spec.keyFn(datum),
+              datum
+            };
+          })(runEnumeration(spec.enumerate));
+          var distinct = firstOfEachKey(keyed3);
+          var duplicates = length(keyed3) - length(distinct) | 0;
+          var resolved = mapFlipped1(distinct)(function(v1) {
+            var v2 = spec.template(v1.datum);
+            if (v2 instanceof MkLazy) {
+              return {
+                item: {
+                  key: v1.key,
+                  exiting: false,
+                  datum: toDatum(v1.datum),
+                  same: new Just(samenessOf(v2.value0)),
+                  mark: defer2(function(v3) {
+                    return itemMark(context)(resolveOne(context)(runLazy(v2.value0)).scenes);
+                  })
+                },
+                problems: []
+              };
+            }
+            ;
+            var template = resolveOne(context)(v2);
+            return {
+              item: {
+                key: v1.key,
+                exiting: false,
+                datum: toDatum(v1.datum),
+                same: Nothing.value,
+                mark: pure12(itemMark(context)(template.scenes))
+              },
+              problems: template.problems
+            };
+          });
+          return {
+            scenes: [new Join({
+              name: spec.name,
+              items: map39(function(v1) {
+                return v1.item;
+              })(resolved),
+              phases: spec.gup
+            })],
+            problems: append10((function() {
+              var $295 = duplicates > 0;
+              if ($295) {
+                return [new DuplicateKeys(spec.name, duplicates)];
+              }
+              ;
+              return [];
+            })())(concatMap(function(v1) {
+              return v1.problems;
+            })(resolved))
+          };
+        });
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 224, column 22 - line 281, column 8): " + [v.constructor.name]);
+    };
+  };
+  var resolveChildren = function(context) {
+    return function(trees) {
+      return gather(map39(resolveOne(context))(trees));
+    };
+  };
+  var resolve = function(context) {
+    return function(tree2) {
+      return resolveChildren(context)([tree2]);
+    };
+  };
+  var forEachE = function(items2) {
+    return function(act) {
+      return $$void6(traverseE(act)(items2));
+    };
+  };
+  var exitPlan = function(phase) {
+    return function(index5) {
+      return function(current) {
+        var ending = resolveAttrs(phase.attrs);
+        var moves = (function() {
+          if (phase.transition instanceof Nothing) {
+            return [];
+          }
+          ;
+          if (phase.transition instanceof Just) {
+            return mapMaybe(function(v) {
+              return moveBetween(v.value0)(fromMaybe("")(lookupAttr(v.value0)(current)))(v.value1)(timingOf(phase.transition.value0)(index5));
+            })(ending);
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 720, column 13 - line 724, column 15): " + [phase.transition.constructor.name]);
+        })();
+        var moving = function(name16) {
+          return any2(function(move) {
+            return move.name === name16;
+          })(moves);
+        };
+        return {
+          sets: filter(function(v) {
+            return !moving(v.value0) && notEq3(lookupAttr(v.value0)(current))(new Just(v.value1));
+          })(ending),
+          moves,
+          attrs: foldl13(function(attrs) {
+            return function(v) {
+              return setAttr(v.value0)(v.value1)(attrs);
+            };
+          })(current)(ending)
+        };
+      };
+    };
+  };
+  var enterPlan = function(phases) {
+    return function(index5) {
+      return function(template) {
+        var v = bind13(phases)(function(v1) {
+          return v1.enter;
+        });
+        if (v instanceof Nothing) {
+          return {
+            initial: template,
+            moves: [],
+            held: []
+          };
+        }
+        ;
+        if (v instanceof Just) {
+          var starting = resolveAttrs(v.value0.attrs);
+          var moves = (function() {
+            if (v.value0.transition instanceof Nothing) {
+              return [];
+            }
+            ;
+            if (v.value0.transition instanceof Just) {
+              return mapMaybe(function(v1) {
+                return bind13(lookupAttr(v1.value0)(template))(function(target6) {
+                  return moveBetween(v1.value0)(v1.value1)(target6)(timingOf(v.value0.transition.value0)(index5));
+                });
+              })(starting);
+            }
+            ;
+            throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 696, column 15 - line 703, column 19): " + [v.value0.transition.constructor.name]);
+          })();
+          var startOf = function(name16) {
+            return mapFlipped6(find2(function(move) {
+              return move.name === name16;
+            })(moves))(function(v1) {
+              return v1.fromText;
+            });
+          };
+          var held = (function() {
+            var $314 = $$null(moves);
+            if ($314) {
+              return [];
+            }
+            ;
+            return filter(function(v1) {
+              return !hasAttr(v1.value0)(template);
+            })(starting);
+          })();
+          return {
+            initial: append10(map39(function(v1) {
+              return new Tuple(v1.value0, fromMaybe(v1.value1)(startOf(v1.value0)));
+            })(template))(held),
+            moves,
+            held
+          };
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 691, column 35 - line 712, column 8): " + [v.constructor.name]);
+      };
+    };
+  };
+  var matchedItem = function(timing) {
+    return function(was) {
+      return function(item) {
+        if (!was.item.exiting && sameTemplate(was.item)(item)) {
+          return new KeepItem({
+            old: was.index,
+            key: item.key,
+            datum: item.datum
+          });
+        }
+        ;
+        if (eq22(force(was.item.mark).kind)(force(item.mark).kind)) {
+          return new UpdateItem({
+            old: was.index,
+            key: item.key,
+            datum: item.datum,
+            same: item.same,
+            patch: diffMark(timing)(force(was.item.mark))(force(item.mark))
+          });
+        }
+        ;
+        if (otherwise) {
+          return new ReplaceItem({
+            old: was.index,
+            key: item.key,
+            datum: item.datum,
+            same: item.same,
+            mark: force(item.mark)
+          });
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 552, column 1 - line 552, column 104): " + [timing.constructor.name, was.constructor.name, item.constructor.name]);
+      };
+    };
+  };
+  var diffMark = function(timing) {
+    return function(old) {
+      return function($$new2) {
+        var children2 = diff(old.children)($$new2.children);
+        var change2 = function(v) {
+          var current = lookupAttr(v.value0)(old.attrs);
+          var moving = bind13(timing)(function($$with) {
+            return bind13(moveBetween(v.value0)(fromMaybe("")(current))(v.value1)($$with))(function(move) {
+              var $326 = move.from !== move.to;
+              if ($326) {
+                return new Just(move);
+              }
+              ;
+              return Nothing.value;
+            });
+          });
+          if (moving instanceof Just) {
+            return new Just(new MoveAttr(moving.value0));
+          }
+          ;
+          if (moving instanceof Nothing) {
+            var $329 = eq5(current)(new Just(v.value1));
+            if ($329) {
+              return Nothing.value;
+            }
+            ;
+            return new Just(new SetAttr(v.value0, v.value1));
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 520, column 7 - line 522, column 88): " + [moving.constructor.name]);
+        };
+        var ops = append10(mapMaybe(change2)($$new2.attrs))(mapMaybe(function(v) {
+          var $333 = hasAttr(v.value0)($$new2.attrs);
+          if ($333) {
+            return Nothing.value;
+          }
+          ;
+          return new Just(new RemoveAttr(v.value0));
+        })(old.attrs));
+        return {
+          ops,
+          attrs: $$new2.attrs,
+          behaviors: $$new2.behaviors,
+          children: children2,
+          idle: $$null(ops) && ($$null(old.behaviors) && ($$null($$new2.behaviors) && children2.idle))
+        };
+      };
+    };
+  };
+  var diffJoinInPlace = function(old) {
+    return function($$new2) {
+      var isReplaced = function(v) {
+        if (v instanceof ReplaceItem) {
+          return true;
+        }
+        ;
+        return false;
+      };
+      var timing = bind13(bind13($$new2.phases)(function(v) {
+        return v.update;
+      }))(function(phase) {
+        return phase.transition;
+      });
+      var items2 = mapWithIndex2(function(index5) {
+        return function(v) {
+          return matchedItem(mapFlipped6(timing)(function(config) {
+            return timingOf(config)(index5);
+          }))({
+            index: index5,
+            item: v.value0
+          })(v.value1);
+        };
+      })(zip(old.items)($$new2.items));
+      return {
+        name: $$new2.name,
+        phases: $$new2.phases,
+        items: items2,
+        dropped: [],
+        structural: any2(isReplaced)(items2)
+      };
+    };
+  };
+  var diffJoinByKey = function(old) {
+    return function($$new2) {
+      var keptIndex = function(v) {
+        if (v instanceof UpdateItem) {
+          return new Just(v.value0.old);
+        }
+        ;
+        if (v instanceof KeepItem) {
+          return new Just(v.value0.old);
+        }
+        ;
+        if (v instanceof ExitItem) {
+          return new Just(v.value0.old);
+        }
+        ;
+        return Nothing.value;
+      };
+      var isNew = function(v) {
+        if (v instanceof EnterItem) {
+          return true;
+        }
+        ;
+        if (v instanceof ReplaceItem) {
+          return true;
+        }
+        ;
+        return false;
+      };
+      var updateConfig = bind13(bind13($$new2.phases)(function(v) {
+        return v.update;
+      }))(function(phase) {
+        return phase.transition;
+      });
+      var oldByKey = fromFoldable20(mapWithIndex2(function(index5) {
+        return function(item) {
+          return new Tuple(item.key, {
+            index: index5,
+            item
+          });
+        };
+      })(old.items));
+      var newKeys = fromFoldable26(map39(function(v) {
+        return v.key;
+      })($$new2.items));
+      var updateOrdinal = (function() {
+        if (updateConfig instanceof Nothing) {
+          return empty2;
+        }
+        ;
+        if (updateConfig instanceof Just) {
+          return fromFoldable20(mapWithIndex2(function(ordinal) {
+            return function(item) {
+              return new Tuple(item.key, ordinal);
+            };
+          })(filter(function(item) {
+            return member5(item.key)(newKeys);
+          })(old.items)));
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 584, column 21 - line 589, column 10): " + [updateConfig.constructor.name]);
+      })();
+      var updateTiming = function(key) {
+        return mapFlipped6(updateConfig)(function(config) {
+          return timingOf(config)(fromMaybe(0)(lookup10(key)(updateOrdinal)));
+        });
+      };
+      var step3 = function(entered) {
+        return function(item) {
+          var v = lookup10(item.key)(oldByKey);
+          if (v instanceof Just) {
+            return {
+              accum: entered,
+              value: matchedItem(updateTiming(item.key))(v.value0)(item)
+            };
+          }
+          ;
+          if (v instanceof Nothing) {
+            return {
+              accum: entered + 1 | 0,
+              value: new EnterItem({
+                key: item.key,
+                datum: item.datum,
+                same: item.same,
+                index: entered,
+                mark: force(item.mark)
+              })
+            };
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 592, column 25 - line 597, column 10): " + [v.constructor.name]);
+        };
+      };
+      var live = mapAccumL3(step3)(0)($$new2.items).value;
+      var leaving = catMaybes(mapWithIndex2(function(index5) {
+        return function(item) {
+          var $352 = member5(item.key)(newKeys);
+          if ($352) {
+            return Nothing.value;
+          }
+          ;
+          return new Just({
+            index: index5,
+            item
+          });
+        };
+      })(old.items));
+      var exitPhase = bind13($$new2.phases)(function(v) {
+        return v.exit;
+      });
+      var exitsAfter = (function() {
+        if (exitPhase instanceof Nothing) {
+          return empty2;
+        }
+        ;
+        if (exitPhase instanceof Just) {
+          var anchored = mapAccumL3(function(anchor) {
+            return function(v) {
+              var $355 = member5(v.value1.key)(newKeys);
+              if ($355) {
+                return {
+                  accum: v.value0,
+                  value: Nothing.value
+                };
+              }
+              ;
+              return {
+                accum: anchor,
+                value: new Just({
+                  anchor,
+                  op: new ExitItem({
+                    old: v.value0,
+                    plan: exitPlan(exitPhase.value0)(v.value0)(force(v.value1.mark).attrs)
+                  })
+                })
+              };
+            };
+          })(-1 | 0)(mapWithIndex2(Tuple.create)(old.items)).value;
+          return fromFoldable34(map39(function(run3) {
+            return new Tuple(head2(run3).anchor, map39(function(v) {
+              return v.op;
+            })(toArray(run3)));
+          })(groupBy(function(a2) {
+            return function(b2) {
+              return a2.anchor === b2.anchor;
+            };
+          })(catMaybes(anchored))));
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 612, column 18 - line 627, column 14): " + [exitPhase.constructor.name]);
+      })();
+      var exitsFollowing = function(index5) {
+        return fromMaybe([])(lookup14(index5)(exitsAfter));
+      };
+      var items2 = (function() {
+        var $359 = isEmpty(exitsAfter);
+        if ($359) {
+          return live;
+        }
+        ;
+        return append10(exitsFollowing(-1 | 0))(concatMap(function(op) {
+          if (op instanceof UpdateItem) {
+            return append10([op])(exitsFollowing(op.value0.old));
+          }
+          ;
+          if (op instanceof ReplaceItem) {
+            return append10([op])(exitsFollowing(op.value0.old));
+          }
+          ;
+          if (op instanceof KeepItem) {
+            return append10([op])(exitsFollowing(op.value0.old));
+          }
+          ;
+          return [op];
+        })(live));
+      })();
+      var dropped = (function() {
+        if (exitPhase instanceof Nothing) {
+          return map39(function(v) {
+            return v.index;
+          })(leaving);
+        }
+        ;
+        if (exitPhase instanceof Just) {
+          return [];
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 607, column 15 - line 609, column 19): " + [exitPhase.constructor.name]);
+      })();
+      return {
+        name: $$new2.name,
+        phases: $$new2.phases,
+        items: items2,
+        dropped,
+        structural: !$$null(dropped) || (any2(isNew)(items2) || !increasing(mapMaybe(keptIndex)(items2)))
+      };
+    };
+  };
+  var diffJoin = function(old) {
+    return function($$new2) {
+      if (sameKeysInOrder(old.items)($$new2.items)) {
+        return diffJoinInPlace(old)($$new2);
+      }
+      ;
+      if (otherwise) {
+        return diffJoinByKey(old)($$new2);
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 524, column 1 - line 524, column 59): " + [old.constructor.name, $$new2.constructor.name]);
+    };
+  };
+  var diff = function(old) {
+    return function($$new2) {
+      var oldIndex = function(v) {
+        if (v instanceof PatchMark) {
+          return new Just(v.value0);
+        }
+        ;
+        if (v instanceof PatchJoin) {
+          return new Just(v.value0);
+        }
+        ;
+        if (v instanceof KeepMemo) {
+          return new Just(v.value0);
+        }
+        ;
+        if (v instanceof PatchMemo) {
+          return new Just(v.value0);
+        }
+        ;
+        return Nothing.value;
+      };
+      var childIsStructural = function(v) {
+        if (v instanceof PatchJoin) {
+          return v.value1.structural;
+        }
+        ;
+        if (v instanceof PatchMemo) {
+          return v.value2.structural;
+        }
+        ;
+        return false;
+      };
+      var childIsIdle = function(v) {
+        if (v instanceof PatchMark) {
+          return v.value1.idle;
+        }
+        ;
+        if (v instanceof KeepMemo) {
+          return true;
+        }
+        ;
+        if (v instanceof PatchMemo) {
+          return v.value2.idle;
+        }
+        ;
+        return false;
+      };
+      var oldMemos = catMaybes(mapWithIndex2(function(index5) {
+        return function(child) {
+          if (child instanceof Memo) {
+            return new Just({
+              index: index5,
+              memo: child.value0
+            });
+          }
+          ;
+          return Nothing.value;
+        };
+      })(old));
+      var oldMarks = catMaybes(mapWithIndex2(function(index5) {
+        return function(child) {
+          if (child instanceof Mark2) {
+            return new Just({
+              index: index5,
+              mark: child.value0
+            });
+          }
+          ;
+          return Nothing.value;
+        };
+      })(old));
+      var oldJoins = catMaybes(mapWithIndex2(function(index5) {
+        return function(child) {
+          if (child instanceof Join) {
+            return new Just({
+              index: index5,
+              join: child.value0
+            });
+          }
+          ;
+          return Nothing.value;
+        };
+      })(old));
+      var step3 = function(state3) {
+        return function(child) {
+          if (child instanceof Mark2) {
+            return {
+              accum: {
+                taken: state3.taken,
+                memos: state3.memos,
+                ordinal: state3.ordinal + 1 | 0
+              },
+              value: (function() {
+                var v2 = index(oldMarks)(state3.ordinal);
+                if (v2 instanceof Just && eq22(v2.value0.mark.kind)(child.value0.kind)) {
+                  return new PatchMark(v2.value0.index, diffMark(Nothing.value)(v2.value0.mark)(child.value0));
+                }
+                ;
+                return new CreateMark(child.value0);
+              })()
+            };
+          }
+          ;
+          if (child instanceof Join) {
+            var v = find2(function(was) {
+              return was.join.name === child.value0.name && !member12(was.index)(state3.taken);
+            })(oldJoins);
+            if (v instanceof Just) {
+              return {
+                accum: {
+                  ordinal: state3.ordinal,
+                  memos: state3.memos,
+                  taken: insert12(v.value0.index)(state3.taken)
+                },
+                value: new PatchJoin(v.value0.index, diffJoin(v.value0.join)(child.value0))
+              };
+            }
+            ;
+            if (v instanceof Nothing) {
+              return {
+                accum: state3,
+                value: new CreateJoin(child.value0)
+              };
+            }
+            ;
+            throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 447, column 9 - line 452, column 62): " + [v.constructor.name]);
+          }
+          ;
+          if (child instanceof Memo) {
+            return {
+              accum: {
+                ordinal: state3.ordinal,
+                taken: state3.taken,
+                memos: state3.memos + 1 | 0
+              },
+              value: (function() {
+                var v2 = index(oldMemos)(state3.memos);
+                if (v2 instanceof Just) {
+                  if (sameAs(v2.value0.memo.same)(child.value0.same)) {
+                    return new KeepMemo(v2.value0.index);
+                  }
+                  ;
+                  if (otherwise) {
+                    return new PatchMemo(v2.value0.index, child.value0.same, diff(force(v2.value0.memo.drawn))(force(child.value0.drawn)));
+                  }
+                  ;
+                }
+                ;
+                if (v2 instanceof Nothing) {
+                  return new CreateMemo(child.value0);
+                }
+                ;
+                throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 456, column 18 - line 460, column 39): " + [v2.constructor.name]);
+              })()
+            };
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 439, column 24 - line 461, column 10): " + [child.constructor.name]);
+        };
+      };
+      var children2 = mapAccumL3(step3)({
+        ordinal: 0,
+        memos: 0,
+        taken: empty3
+      })($$new2).value;
+      var kept = mapMaybe(oldIndex)(children2);
+      var keptSet = fromFoldable43(kept);
+      var removed = filter(function(index5) {
+        return !member12(index5)(keptSet);
+      })(mapWithIndex2(function(index5) {
+        return function(v) {
+          return index5;
+        };
+      })(old));
+      var structural = !($$null(removed) && (length(kept) === length(children2) && increasing(kept))) || any2(childIsStructural)(children2);
+      return {
+        children: children2,
+        removed,
+        structural,
+        idle: !structural && all5(childIsIdle)(children2)
+      };
+    };
+  };
+  var describeProblem = function(v) {
+    if (v instanceof SharedJoinName) {
+      return 'two folds named "' + (v.value0 + '" under one parent. They are matched in order, so if one comes or goes the other takes its items; give each its own name.');
+    }
+    ;
+    if (v instanceof DuplicateKeys) {
+      return 'the fold "' + (v.value0 + ('" has ' + (show22(v.value1) + " item(s) whose key another item already has. Only the first item of a key is drawn.")));
+    }
+    ;
+    throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 193, column 19 - line 197, column 142): " + [v.constructor.name]);
+  };
+  var enterItem = function(backend) {
+    return function(name16) {
+      return function(phases) {
+        return function(index5) {
+          return function(key) {
+            return function(datum) {
+              return function(same) {
+                return function(mark2) {
+                  var plan = enterPlan(phases)(index5)(mark2.attrs);
+                  return function __do4() {
+                    var created = createMark(backend)(mark2)(plan.initial)();
+                    backend.label(created.handle)({
+                      join: name16,
+                      key
+                    })(datum)();
+                    unless2($$null(plan.moves))(backend.move(created.handle)(Entering.value)(plan.moves)(plan.held))();
+                    return {
+                      key,
+                      exiting: false,
+                      datum,
+                      same,
+                      mark: pure12(created)
+                    };
+                  };
+                };
+              };
+            };
+          };
+        };
+      };
+    };
+  };
+  var createMark = function(backend) {
+    return function(mark2) {
+      return function(initial) {
+        return function __do4() {
+          var handle = backend.create(mark2.kind)();
+          forEachE(initial)(function(v) {
+            return backend.setAttr(handle)(v.value0)(v.value1);
+          })();
+          backend.setBehaviors(handle)(mark2.behaviors)();
+          var children2 = traverseE(createChild(backend))(mark2.children)();
+          unless2($$null(children2))(backend.order(handle)(handles(children2)))();
+          return {
+            handle,
+            kind: mark2.kind,
+            attrs: mark2.attrs,
+            behaviors: mark2.behaviors,
+            children: children2
+          };
+        };
+      };
+    };
+  };
+  var createJoin = function(backend) {
+    return function(join4) {
+      return function __do4() {
+        var items2 = traverseE(function(v) {
+          return enterItem(backend)(join4.name)(join4.phases)(v.value0)(v.value1.key)(v.value1.datum)(v.value1.same)(force(v.value1.mark));
+        })(mapWithIndex2(Tuple.create)(join4.items))();
+        return {
+          name: join4.name,
+          items: items2,
+          phases: join4.phases
+        };
+      };
+    };
+  };
+  var createChild = function(backend) {
+    return function(v) {
+      if (v instanceof Mark2) {
+        return map210(Mark2.create)(createMark(backend)(v.value0)(v.value0.attrs));
+      }
+      ;
+      if (v instanceof Join) {
+        return map210(Join.create)(createJoin(backend)(v.value0));
+      }
+      ;
+      if (v instanceof Memo) {
+        return function __do4() {
+          var drawn = traverseE(createChild(backend))(force(v.value0.drawn))();
+          return new Memo({
+            same: v.value0.same,
+            drawn: pure12(drawn)
+          });
+        };
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 853, column 23 - line 858, column 55): " + [v.constructor.name]);
+    };
+  };
+  var patchMarkOps = function(backend) {
+    return function(mark2) {
+      return function(markPatch) {
+        return function __do4() {
+          forEachE(markPatch.ops)(function(v) {
+            if (v instanceof SetAttr) {
+              return backend.setAttr(mark2.handle)(v.value0)(v.value1);
+            }
+            ;
+            if (v instanceof RemoveAttr) {
+              return backend.removeAttr(mark2.handle)(v.value0);
+            }
+            ;
+            if (v instanceof MoveAttr) {
+              return pure11(unit);
+            }
+            ;
+            throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 829, column 26 - line 832, column 28): " + [v.constructor.name]);
+          })();
+          var moves = mapMaybe(function(v) {
+            if (v instanceof MoveAttr) {
+              return new Just(v.value0);
+            }
+            ;
+            return Nothing.value;
+          })(markPatch.ops);
+          unless2($$null(moves))(backend.move(mark2.handle)(Updating.value)(moves)([]))();
+          backend.setBehaviors(mark2.handle)(markPatch.behaviors)();
+          var children2 = applyPatch(backend)(mark2.handle)(mark2.children)(markPatch.children)();
+          return {
+            handle: mark2.handle,
+            kind: mark2.kind,
+            attrs: markPatch.attrs,
+            behaviors: markPatch.behaviors,
+            children: children2
+          };
+        };
+      };
+    };
+  };
+  var patchMark = function(backend) {
+    return function(mark2) {
+      return function(markPatch) {
+        if (markPatch.idle) {
+          return pure11(mark2);
+        }
+        ;
+        if (otherwise) {
+          return patchMarkOps(backend)(mark2)(markPatch);
+        }
+        ;
+        throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 822, column 1 - line 822, column 79): " + [backend.constructor.name, mark2.constructor.name, markPatch.constructor.name]);
+      };
+    };
+  };
+  var patchJoin = function(backend) {
+    return function(join4) {
+      return function(joinPatch) {
+        var applyItem = function(v) {
+          if (v instanceof EnterItem) {
+            return map210(Just.create)(enterItem(backend)(joinPatch.name)(joinPatch.phases)(v.value0.index)(v.value0.key)(v.value0.datum)(v.value0.same)(v.value0.mark));
+          }
+          ;
+          if (v instanceof UpdateItem) {
+            var v1 = index(join4.items)(v.value0.old);
+            if (v1 instanceof Nothing) {
+              return pure11(Nothing.value);
+            }
+            ;
+            if (v1 instanceof Just) {
+              return function __do4() {
+                backend.keep(itemHandle(v1.value0))(v.value0.datum)();
+                var mark2 = patchMark(backend)(force(v1.value0.mark))(v.value0.patch)();
+                return new Just({
+                  key: v.value0.key,
+                  exiting: false,
+                  datum: v.value0.datum,
+                  same: v.value0.same,
+                  mark: pure12(mark2)
+                });
+              };
+            }
+            ;
+            throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 883, column 26 - line 888, column 113): " + [v1.constructor.name]);
+          }
+          ;
+          if (v instanceof KeepItem) {
+            var v1 = index(join4.items)(v.value0.old);
+            if (v1 instanceof Nothing) {
+              return pure11(Nothing.value);
+            }
+            ;
+            if (v1 instanceof Just) {
+              return function __do4() {
+                backend.keep(itemHandle(v1.value0))(v.value0.datum)();
+                return new Just({
+                  exiting: v1.value0.exiting,
+                  key: v1.value0.key,
+                  mark: v1.value0.mark,
+                  same: v1.value0.same,
+                  datum: v.value0.datum
+                });
+              };
+            }
+            ;
+            throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 889, column 22 - line 893, column 48): " + [v1.constructor.name]);
+          }
+          ;
+          if (v instanceof ReplaceItem) {
+            return function __do4() {
+              forEachE(maybe([])(function($475) {
+                return singleton2(itemHandle($475));
+              })(index(join4.items)(v.value0.old)))(backend.remove)();
+              var mark2 = createMark(backend)(v.value0.mark)(v.value0.mark.attrs)();
+              backend.label(mark2.handle)({
+                join: joinPatch.name,
+                key: v.value0.key
+              })(v.value0.datum)();
+              return new Just({
+                key: v.value0.key,
+                exiting: false,
+                datum: v.value0.datum,
+                same: v.value0.same,
+                mark: pure12(mark2)
+              });
+            };
+          }
+          ;
+          if (v instanceof ExitItem) {
+            var v1 = index(join4.items)(v.value0.old);
+            if (v1 instanceof Nothing) {
+              return pure11(Nothing.value);
+            }
+            ;
+            if (v1 instanceof Just) {
+              return function __do4() {
+                forEachE(v.value0.plan.sets)(function(v2) {
+                  return backend.setAttr(itemHandle(v1.value0))(v2.value0)(v2.value1);
+                })();
+                backend.move(itemHandle(v1.value0))(Exiting.value)(v.value0.plan.moves)([])();
+                return new Just({
+                  datum: v1.value0.datum,
+                  key: v1.value0.key,
+                  same: v1.value0.same,
+                  exiting: true,
+                  mark: pure12((function() {
+                    var v3 = force(v1.value0.mark);
+                    return {
+                      behaviors: v3.behaviors,
+                      children: v3.children,
+                      handle: v3.handle,
+                      kind: v3.kind,
+                      attrs: v.value0.plan.attrs
+                    };
+                  })())
+                });
+              };
+            }
+            ;
+            throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 899, column 22 - line 904, column 105): " + [v1.constructor.name]);
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 880, column 15 - line 904, column 105): " + [v.constructor.name]);
+        };
+        return function __do4() {
+          forEachE(joinPatch.dropped)(function(index5) {
+            return forEachE(maybe([])(function($476) {
+              return singleton2(itemHandle($476));
+            })(index(join4.items)(index5)))(backend.remove);
+          })();
+          var items2 = map210(catMaybes)(traverseE(applyItem)(joinPatch.items))();
+          return {
+            name: joinPatch.name,
+            items: items2,
+            phases: joinPatch.phases
+          };
+        };
+      };
+    };
+  };
+  var applyPatch = function(backend) {
+    return function(parent2) {
+      return function(old) {
+        return function(p2) {
+          return function __do4() {
+            var children2 = applyChildren(backend)(old)(p2)();
+            when3(p2.structural)(backend.order(parent2)(handles(children2)))();
+            return children2;
+          };
+        };
+      };
+    };
+  };
+  var applyChildren = function(backend) {
+    return function(old) {
+      return function(p2) {
+        var applyChild = function(v) {
+          if (v instanceof PatchMark) {
+            var v1 = index(old)(v.value0);
+            if (v1 instanceof Just && v1.value0 instanceof Mark2) {
+              return map210(function($477) {
+                return Just.create(Mark2.create($477));
+              })(patchMark(backend)(v1.value0.value0)(v.value1));
+            }
+            ;
+            return pure11(Nothing.value);
+          }
+          ;
+          if (v instanceof CreateMark) {
+            return map210(function($478) {
+              return Just.create(Mark2.create($478));
+            })(createMark(backend)(v.value0)(v.value0.attrs));
+          }
+          ;
+          if (v instanceof PatchJoin) {
+            var v1 = index(old)(v.value0);
+            if (v1 instanceof Just && v1.value0 instanceof Join) {
+              return map210(function($479) {
+                return Just.create(Join.create($479));
+              })(patchJoin(backend)(v1.value0.value0)(v.value1));
+            }
+            ;
+            return pure11(Nothing.value);
+          }
+          ;
+          if (v instanceof CreateJoin) {
+            return map210(function($480) {
+              return Just.create(Join.create($480));
+            })(createJoin(backend)(v.value0));
+          }
+          ;
+          if (v instanceof KeepMemo) {
+            return pure11(index(old)(v.value0));
+          }
+          ;
+          if (v instanceof PatchMemo) {
+            var v1 = index(old)(v.value0);
+            if (v1 instanceof Just && v1.value0 instanceof Memo) {
+              return function __do4() {
+                var drawn = applyChildren(backend)(force(v1.value0.value0.drawn))(v.value2)();
+                return new Just(new Memo({
+                  same: v.value1,
+                  drawn: pure12(drawn)
+                }));
+              };
+            }
+            ;
+            return pure11(Nothing.value);
+          }
+          ;
+          if (v instanceof CreateMemo) {
+            return map210(Just.create)(createChild(backend)(new Memo(v.value0)));
+          }
+          ;
+          throw new Error("Failed pattern match at Hylograph.HATS.Scene (line 805, column 16 - line 820, column 64): " + [v.constructor.name]);
+        };
+        return function __do4() {
+          forEachE(p2.removed)(function(index5) {
+            return forEachE(maybe([])(function($481) {
+              return handles(singleton2($481));
+            })(index(old)(index5)))(backend.remove);
+          })();
+          return map210(catMaybes)(traverseE(applyChild)(p2.children))();
+        };
+      };
+    };
   };
 
   // output/Hylograph.Transition.Tick/index.js
@@ -17847,6 +19788,7 @@
   })();
 
   // output/Hylograph.HATS.Transitions/index.js
+  var map40 = /* @__PURE__ */ map(functorArray);
   var toTickEasing = function(v) {
     if (v instanceof Nothing) {
       return easeOutCubic;
@@ -17985,10 +19927,65 @@
         return easeInOutBounce;
       }
       ;
-      throw new Error("Failed pattern match at Hylograph.HATS.Transitions (line 187, column 13 - line 220, column 45): " + [v.value0.constructor.name]);
+      throw new Error("Failed pattern match at Hylograph.HATS.Transitions (line 248, column 13 - line 281, column 45): " + [v.value0.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.HATS.Transitions (line 185, column 16 - line 220, column 45): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Hylograph.HATS.Transitions (line 246, column 16 - line 281, column 45): " + [v.constructor.name]);
+  };
+  var asElement = unsafeCoerce2;
+  var beginMoves2 = function(element3) {
+    return function(phase) {
+      return function(moves) {
+        return function(held) {
+          return function __do4() {
+            var begun = beginMoves(asElement(element3))((function() {
+              if (phase instanceof Entering) {
+                return 0;
+              }
+              ;
+              if (phase instanceof Updating) {
+                return 1;
+              }
+              ;
+              if (phase instanceof Exiting) {
+                return 2;
+              }
+              ;
+              throw new Error("Failed pattern match at Hylograph.HATS.Transitions (line 157, column 7 - line 160, column 21): " + [phase.constructor.name]);
+            })())(map40(function(move) {
+              return {
+                name: move.name,
+                fromText: move.fromText
+              };
+            })(moves))(map40(function(v) {
+              return {
+                name: v.value0,
+                value: v.value1
+              };
+            })(held))();
+            return {
+              element: element3,
+              phase: begun.phase,
+              attrs: zipWith(function(move) {
+                return function(number) {
+                  return {
+                    attrName: move.name,
+                    from: move.from,
+                    to: move.to,
+                    unit: move.unit,
+                    elapsed: 0,
+                    duration: move.duration,
+                    delay: move.delay,
+                    easing: toTickEasing(move.easing),
+                    number
+                  };
+                };
+              })(moves)(begun.numbers)
+            };
+          };
+        };
+      };
+    };
   };
 
   // output/Hylograph.Interaction.Coordinated/index.js
@@ -18287,108 +20284,6 @@
     };
   };
 
-  // output/Web.DOM.Element/foreign.js
-  var getProp = function(name16) {
-    return function(doctype) {
-      return doctype[name16];
-    };
-  };
-  var _namespaceURI = getProp("namespaceURI");
-  var _prefix = getProp("prefix");
-  var localName = getProp("localName");
-  var tagName = getProp("tagName");
-
-  // output/Web.DOM.ParentNode/foreign.js
-  var getEffProp2 = function(name16) {
-    return function(node) {
-      return function() {
-        return node[name16];
-      };
-    };
-  };
-  var children = getEffProp2("children");
-  var _firstElementChild = getEffProp2("firstElementChild");
-  var _lastElementChild = getEffProp2("lastElementChild");
-  var childElementCount = getEffProp2("childElementCount");
-  function _querySelector(selector) {
-    return function(node) {
-      return function() {
-        return node.querySelector(selector);
-      };
-    };
-  }
-
-  // output/Web.DOM.ParentNode/index.js
-  var map37 = /* @__PURE__ */ map(functorEffect);
-  var querySelector = function(qs) {
-    var $2 = map37(toMaybe);
-    var $3 = _querySelector(qs);
-    return function($4) {
-      return $2($3($4));
-    };
-  };
-
-  // output/Web.DOM.Element/index.js
-  var toNode = unsafeCoerce2;
-
-  // output/Web.DOM.Node/foreign.js
-  var getEffProp3 = function(name16) {
-    return function(node) {
-      return function() {
-        return node[name16];
-      };
-    };
-  };
-  var baseURI = getEffProp3("baseURI");
-  var _ownerDocument = getEffProp3("ownerDocument");
-  var _parentNode = getEffProp3("parentNode");
-  var _parentElement = getEffProp3("parentElement");
-  var childNodes = getEffProp3("childNodes");
-  var _firstChild = getEffProp3("firstChild");
-  var _lastChild = getEffProp3("lastChild");
-  var _previousSibling = getEffProp3("previousSibling");
-  var _nextSibling = getEffProp3("nextSibling");
-  var _nodeValue = getEffProp3("nodeValue");
-  var textContent = getEffProp3("textContent");
-  function insertBefore(node1) {
-    return function(node2) {
-      return function(parent2) {
-        return function() {
-          parent2.insertBefore(node1, node2);
-        };
-      };
-    };
-  }
-  function appendChild(node) {
-    return function(parent2) {
-      return function() {
-        parent2.appendChild(node);
-      };
-    };
-  }
-  function removeChild(node) {
-    return function(parent2) {
-      return function() {
-        parent2.removeChild(node);
-      };
-    };
-  }
-
-  // output/Web.DOM.Node/index.js
-  var map38 = /* @__PURE__ */ map(functorEffect);
-  var parentNode = /* @__PURE__ */ (function() {
-    var $6 = map38(toMaybe);
-    return function($7) {
-      return $6(_parentNode($7));
-    };
-  })();
-  var nextSibling = /* @__PURE__ */ (function() {
-    var $15 = map38(toMaybe);
-    return function($16) {
-      return $15(_nextSibling($16));
-    };
-  })();
-
   // output/Web.HTML/foreign.js
   var windowImpl = function() {
     return window;
@@ -18438,11 +20333,11 @@
   };
 
   // output/Web.HTML.HTMLDocument/index.js
-  var map39 = /* @__PURE__ */ map(functorEffect);
+  var map41 = /* @__PURE__ */ map(functorEffect);
   var toParentNode = unsafeCoerce2;
   var toDocument = unsafeCoerce2;
   var readyState = function(doc) {
-    return map39((function() {
+    return map41((function() {
       var $4 = fromMaybe(Loading.value);
       return function($5) {
         return $4(parse($5));
@@ -18463,7 +20358,7 @@
   }
 
   // output/Web.HTML.HTMLElement/index.js
-  var toNode2 = unsafeCoerce2;
+  var toNode = unsafeCoerce2;
   var fromElement = function(x2) {
     return _read(Nothing.value, Just.create, x2);
   };
@@ -18479,26 +20374,14 @@
   var toEventTarget = unsafeCoerce2;
 
   // output/Hylograph.HATS.InterpreterTick/index.js
-  var bind9 = /* @__PURE__ */ bind(bindEffect);
-  var append10 = /* @__PURE__ */ append(semigroupArray);
-  var map40 = /* @__PURE__ */ map(functorArray);
-  var pure10 = /* @__PURE__ */ pure(applicativeEffect);
-  var unwrap4 = /* @__PURE__ */ unwrap();
-  var map117 = /* @__PURE__ */ map(functorMaybe);
-  var map210 = /* @__PURE__ */ map(functorEffect);
-  var traverse3 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
-  var union5 = /* @__PURE__ */ union(ordString);
-  var $$void6 = /* @__PURE__ */ $$void(functorEffect);
+  var $$void7 = /* @__PURE__ */ $$void(functorEffect);
   var traverse_2 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableArray);
-  var traverseWithIndex2 = /* @__PURE__ */ traverseWithIndex(traversableWithIndexArray)(applicativeEffect);
-  var insert9 = /* @__PURE__ */ insert(ordString);
-  var foldM3 = /* @__PURE__ */ foldM(monadEffect);
-  var fromFoldable19 = /* @__PURE__ */ fromFoldable4(foldableArray)(ordString);
-  var difference4 = /* @__PURE__ */ difference2(ordString);
-  var intersection3 = /* @__PURE__ */ intersection2(ordString);
-  var member5 = /* @__PURE__ */ member2(ordString);
-  var fromFoldable110 = /* @__PURE__ */ fromFoldable2(ordString)(foldableArray);
-  var lookup10 = /* @__PURE__ */ lookup(ordString);
+  var bind10 = /* @__PURE__ */ bind(bindEffect);
+  var mapFlipped7 = /* @__PURE__ */ mapFlipped(functorEffect);
+  var map42 = /* @__PURE__ */ map(functorArray);
+  var apply7 = /* @__PURE__ */ apply(applyEffect);
+  var map117 = /* @__PURE__ */ map(functorEffect);
+  var voidLeft2 = /* @__PURE__ */ voidLeft(functorEffect);
   var tooltipTriggerToInt = function(v) {
     if (v instanceof OnHover) {
       return 0;
@@ -18512,15 +20395,7 @@
       return 2;
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 781, column 23 - line 784, column 19): " + [v.constructor.name]);
-  };
-  var removeChildrenFrom = function(el) {
-    return function(from3) {
-      return function __do4() {
-        var children2 = getChildElements(el)();
-        return foreachE(drop(from3)(children2))(removeElement)();
-      };
-    };
+    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 315, column 23 - line 318, column 19): " + [v.constructor.name]);
   };
   var interactionStateToInt = function(v) {
     if (v instanceof Primary2) {
@@ -18543,7 +20418,7 @@
       return 4;
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 788, column 25 - line 793, column 18): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 322, column 25 - line 327, column 18): " + [v.constructor.name]);
   };
   var highlightClassToInt = function(v) {
     if (v instanceof Primary) {
@@ -18570,1076 +20445,222 @@
       return 5;
     }
     ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 770, column 23 - line 776, column 21): " + [v.constructor.name]);
-  };
-  var enumerateDFS = function(root) {
-    return function(getChildren2) {
-      return function(includeInternal) {
-        var go2 = function(node) {
-          var children2 = getChildren2(node);
-          var isLeaf2 = $$null(children2);
-          var childResults = concatMap(go2)(children2);
-          var $83 = isLeaf2 || includeInternal;
-          if ($83) {
-            return append10([node])(childResults);
-          }
-          ;
-          return childResults;
-        };
-        return go2(root);
-      };
-    };
-  };
-  var enumerateBFS = function(root) {
-    return function(getChildren2) {
-      return function(includeInternal) {
-        var go2 = function(queue) {
-          var v = uncons(queue);
-          if (v instanceof Nothing) {
-            return [];
-          }
-          ;
-          if (v instanceof Just) {
-            var children2 = getChildren2(v.value0.head);
-            var isLeaf2 = $$null(children2);
-            var include = isLeaf2 || includeInternal;
-            var thisNode = (function() {
-              if (include) {
-                return [v.value0.head];
-              }
-              ;
-              return [];
-            })();
-            return append10(thisNode)(go2(append10(v.value0.tail)(children2)));
-          }
-          ;
-          throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 606, column 14 - line 613, column 43): " + [v.constructor.name]);
-        };
-        return go2([root]);
-      };
-    };
-  };
-  var runEnumeration = function(v) {
-    if (v instanceof FromArray) {
-      return v.value0;
-    }
-    ;
-    if (v instanceof FromTree) {
-      if (v.value0.order instanceof DepthFirst) {
-        return enumerateDFS(v.value0.root)(v.value0.children)(v.value0.includeInternal);
-      }
-      ;
-      if (v.value0.order instanceof BreadthFirst) {
-        return enumerateBFS(v.value0.root)(v.value0.children)(v.value0.includeInternal);
-      }
-      ;
-      throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 587, column 5 - line 589, column 80): " + [v.value0.order.constructor.name]);
-    }
-    ;
-    if (v instanceof WithContext) {
-      return map40(function(v1) {
-        return v1.datum;
-      })(v.value0);
-    }
-    ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 584, column 18 - line 590, column 41): " + [v.constructor.name]);
-  };
-  var elementTypeToTagName = function(v) {
-    if (v instanceof Circle) {
-      return "circle";
-    }
-    ;
-    if (v instanceof Rect) {
-      return "rect";
-    }
-    ;
-    if (v instanceof Path) {
-      return "path";
-    }
-    ;
-    if (v instanceof Line) {
-      return "line";
-    }
-    ;
-    if (v instanceof Polygon) {
-      return "polygon";
-    }
-    ;
-    if (v instanceof Text) {
-      return "text";
-    }
-    ;
-    if (v instanceof TSpan) {
-      return "tspan";
-    }
-    ;
-    if (v instanceof Group) {
-      return "g";
-    }
-    ;
-    if (v instanceof SVG) {
-      return "svg";
-    }
-    ;
-    if (v instanceof Defs) {
-      return "defs";
-    }
-    ;
-    if (v instanceof LinearGradient) {
-      return "linearGradient";
-    }
-    ;
-    if (v instanceof RadialGradient) {
-      return "radialGradient";
-    }
-    ;
-    if (v instanceof Stop) {
-      return "stop";
-    }
-    ;
-    if (v instanceof PatternFill) {
-      return "pattern";
-    }
-    ;
-    if (v instanceof Title) {
-      return "title";
-    }
-    ;
-    if (v instanceof Div) {
-      return "div";
-    }
-    ;
-    if (v instanceof Span) {
-      return "span";
-    }
-    ;
-    if (v instanceof Table) {
-      return "table";
-    }
-    ;
-    if (v instanceof Tr) {
-      return "tr";
-    }
-    ;
-    if (v instanceof Td) {
-      return "td";
-    }
-    ;
-    if (v instanceof Th) {
-      return "th";
-    }
-    ;
-    if (v instanceof Tbody) {
-      return "tbody";
-    }
-    ;
-    if (v instanceof Thead) {
-      return "thead";
-    }
-    ;
-    if (v instanceof Code) {
-      return "code";
-    }
-    ;
-    if (v instanceof Var) {
-      return "var";
-    }
-    ;
-    if (v instanceof Dfn) {
-      return "dfn";
-    }
-    ;
-    if (v instanceof Dl) {
-      return "dl";
-    }
-    ;
-    if (v instanceof Dt) {
-      return "dt";
-    }
-    ;
-    if (v instanceof Dd) {
-      return "dd";
-    }
-    ;
-    if (v instanceof Ol) {
-      return "ol";
-    }
-    ;
-    if (v instanceof Ul) {
-      return "ul";
-    }
-    ;
-    if (v instanceof Li) {
-      return "li";
-    }
-    ;
-    if (v instanceof Small) {
-      return "small";
-    }
-    ;
-    if (v instanceof Em) {
-      return "em";
-    }
-    ;
-    if (v instanceof Strong) {
-      return "strong";
-    }
-    ;
-    if (v instanceof Anchor) {
-      return "a";
-    }
-    ;
-    if (v instanceof P) {
-      return "p";
-    }
-    ;
-    if (v instanceof Pre) {
-      return "pre";
-    }
-    ;
-    if (v instanceof Section) {
-      return "section";
-    }
-    ;
-    if (v instanceof Mark) {
-      return "mark";
-    }
-    ;
-    if (v instanceof Abbr) {
-      return "abbr";
-    }
-    ;
-    if (v instanceof Button) {
-      return "button";
-    }
-    ;
-    if (v instanceof Input) {
-      return "input";
-    }
-    ;
-    if (v instanceof Label) {
-      return "label";
-    }
-    ;
-    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 654, column 24 - line 698, column 19): " + [v.constructor.name]);
-  };
-  var clearChildren = function(el) {
-    return removeChildrenFrom(el)(0);
+    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 304, column 23 - line 310, column 21): " + [v.constructor.name]);
   };
   var attachClickWithModifierPurs = attachClickWithModifierThunked;
-  var appendTo = function(p2) {
-    return function(child) {
+  var applyBehavior = function(el) {
+    return function(v) {
+      if (v instanceof ThunkedMouseEnter) {
+        return attachMouseEnterThunked(el)(v.value0);
+      }
+      ;
+      if (v instanceof ThunkedMouseLeave) {
+        return attachMouseLeaveThunked(el)(v.value0);
+      }
+      ;
+      if (v instanceof ThunkedClick) {
+        return attachClickThunked(el)(v.value0);
+      }
+      ;
+      if (v instanceof ThunkedClickWithModifier) {
+        return attachClickWithModifierPurs(el)(v.value0)(v.value1);
+      }
+      ;
+      if (v instanceof ThunkedDrag && v.value0 instanceof SimpleDrag) {
+        return attachOnce(el)("drag")(attachSimpleDrag(el));
+      }
+      ;
+      if (v instanceof ThunkedDrag && v.value0 instanceof SimulationDrag) {
+        return attachOnce(el)("drag")(attachSimulationDragById(el)(v.value0.value0));
+      }
+      ;
+      if (v instanceof ThunkedDrag && v.value0 instanceof SimulationDragNested) {
+        return attachOnce(el)("drag")(attachSimulationDragNestedById(el)(v.value0.value0));
+      }
+      ;
+      if (v instanceof ThunkedZoom) {
+        return attachOnce(el)("zoom")(attachZoom(el)(v.value0.scaleExtent.value0)(v.value0.scaleExtent.value1)(v.value0.targetSelector));
+      }
+      ;
+      if (v instanceof ThunkedCoordinatedHighlight) {
+        var triggerAsInt = tooltipTriggerToInt(v.value0.tooltipTrigger);
+        var classifyAsInt = function(hoveredId) {
+          return highlightClassToInt(v.value0.classify(hoveredId));
+        };
+        return attachCoordinatedHighlightThunked(el)(v.value0.identify)(classifyAsInt)(toNullable(v.value0.group))(toNullable(v.value0.tooltipContent))(triggerAsInt)(toNullable(v.value0.tooltipBorderColor));
+      }
+      ;
+      if (v instanceof ThunkedCoordinatedInteraction) {
+        var respondToHover = function(hoveredId) {
+          return interactionStateToInt(v.value0.respond(new HoverTrigger(hoveredId)));
+        };
+        var respondToClear = function(v1) {
+          return interactionStateToInt(v.value0.respond(ClearTrigger.value));
+        };
+        var respondToBrush = function(box) {
+          return interactionStateToInt(v.value0.respond(new BrushTrigger(box)));
+        };
+        return attachCoordinatedInteractionThunked(el)(v.value0.identify)(respondToHover)(respondToBrush)(respondToClear)(v.value0.position)(toNullable(v.value0.group));
+      }
+      ;
+      if (v instanceof ThunkedBrush) {
+        return attachOnce(el)("brush")($$void7(attachCoordinatedBrushThunked(el)(v.value0.extent)(toNullable(v.value0.group))));
+      }
+      ;
+      if (v instanceof ThunkedPointerDown) {
+        return attachPointerDownThunked(el)(v.value0);
+      }
+      ;
+      if (v instanceof ThunkedInput) {
+        return attachInputThunked(el)(v.value0);
+      }
+      ;
+      throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 164, column 20 - line 203, column 56): " + [v.constructor.name]);
+    };
+  };
+  var applyBehaviors = function(el) {
+    return function(behaviors) {
       return function __do4() {
-        appendChild(toNode(child))(toNode(p2))();
-        return unit;
+        beginBehaviors(el)();
+        traverse_2(applyBehavior(el))(behaviors)();
+        return endBehaviors(el)();
+      };
+    };
+  };
+  var domBackend = function(doc) {
+    return function(moving) {
+      var beginMoves3 = function(element3) {
+        return function(phase) {
+          return function(moves) {
+            return function(held) {
+              return function __do4() {
+                var transitions = beginMoves2(element3)(phase)(moves)(held)();
+                if (phase instanceof Entering) {
+                  return putInBag(moving.entering)(transitions)();
+                }
+                ;
+                if (phase instanceof Updating) {
+                  return putInBag(moving.updating)(transitions)();
+                }
+                ;
+                if (phase instanceof Exiting) {
+                  return putInBag(moving.exiting)(transitions)();
+                }
+                ;
+                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 143, column 5 - line 146, column 53): " + [phase.constructor.name]);
+              };
+            };
+          };
+        };
+      };
+      return {
+        create: function(kind2) {
+          return createElementWithNS(kind2)(doc);
+        },
+        remove: discardElement,
+        setAttr: drawAttribute,
+        removeAttr: undrawAttribute,
+        setBehaviors: applyBehaviors,
+        label: function(element3) {
+          return function(v) {
+            return function(datum) {
+              return labelItem(element3)(v.join)(v.key)(datum);
+            };
+          };
+        },
+        keep: function(element3) {
+          return function(datum) {
+            return function __do4() {
+              bindDatum(element3)(datum)();
+              return keepElement(element3)();
+            };
+          };
+        },
+        order: orderChildren,
+        move: beginMoves3,
+        current: function(element3) {
+          return mapFlipped7(currentOf(element3))(function(now) {
+            return {
+              values: map42(function(v) {
+                return new Tuple(v.name, v.value);
+              })(now.values),
+              gone: now.gone
+            };
+          });
+        }
       };
     };
   };
   var rerenderTree = function(doc) {
-    return function(parent2) {
+    return function(container) {
       return function(tree2) {
-        var mkUpdateTransition = function(el) {
-          return function(duration2) {
-            return function(delay) {
-              return function(easing) {
-                return function(v) {
-                  if (v instanceof StaticAttr) {
-                    return function __do4() {
-                      var fromStr = getAttribute(el)(v.value0)();
-                      var $96 = {
-                        from: fromString(fromStr),
-                        to: fromString(v.value1)
-                      };
-                      if ($96.from instanceof Just && ($96.to instanceof Just && $96.from.value0 !== $96.to.value0)) {
-                        return new Just({
-                          attrName: v.value0,
-                          from: $96.from.value0,
-                          to: $96.to.value0,
-                          elapsed: 0,
-                          duration: duration2,
-                          delay,
-                          easing
-                        });
-                      }
-                      ;
-                      return Nothing.value;
-                    };
-                  }
-                  ;
-                  if (v instanceof ThunkedAttr) {
-                    return function __do4() {
-                      var fromStr = getAttribute(el)(v.value0)();
-                      var toNum = fromString(v.value1(unit));
-                      var $103 = {
-                        from: fromString(fromStr),
-                        to: toNum
-                      };
-                      if ($103.from instanceof Just && ($103.to instanceof Just && $103.from.value0 !== $103.to.value0)) {
-                        return new Just({
-                          attrName: v.value0,
-                          from: $103.from.value0,
-                          to: $103.to.value0,
-                          elapsed: 0,
-                          duration: duration2,
-                          delay,
-                          easing
-                        });
-                      }
-                      ;
-                      return Nothing.value;
-                    };
-                  }
-                  ;
-                  throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 514, column 49 - line 527, column 26): " + [v.constructor.name]);
-                };
-              };
-            };
-          };
-        };
-        var mkExitTransition = function(el) {
-          return function(duration2) {
-            return function(delay) {
-              return function(easing) {
-                return function(v) {
-                  if (v instanceof StaticAttr) {
-                    return function __do4() {
-                      var fromStr = getAttribute(el)(v.value0)();
-                      var $111 = {
-                        from: fromString(fromStr),
-                        to: fromString(v.value1)
-                      };
-                      if ($111.from instanceof Just && $111.to instanceof Just) {
-                        return new Just({
-                          attrName: v.value0,
-                          from: $111.from.value0,
-                          to: $111.to.value0,
-                          elapsed: 0,
-                          duration: duration2,
-                          delay,
-                          easing
-                        });
-                      }
-                      ;
-                      return Nothing.value;
-                    };
-                  }
-                  ;
-                  if (v instanceof ThunkedAttr) {
-                    return function __do4() {
-                      var fromStr = getAttribute(el)(v.value0)();
-                      var toVal = v.value1(unit);
-                      var $118 = {
-                        from: fromString(fromStr),
-                        to: fromString(toVal)
-                      };
-                      if ($118.from instanceof Just && $118.to instanceof Just) {
-                        return new Just({
-                          attrName: v.value0,
-                          from: $118.from.value0,
-                          to: $118.to.value0,
-                          elapsed: 0,
-                          duration: duration2,
-                          delay,
-                          easing
-                        });
-                      }
-                      ;
-                      return Nothing.value;
-                    };
-                  }
-                  ;
-                  throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 547, column 47 - line 560, column 26): " + [v.constructor.name]);
-                };
-              };
-            };
-          };
-        };
-        var getAttrNum = function(targetName) {
-          return function(v) {
-            if (v instanceof StaticAttr && v.value0 === targetName) {
-              return fromString(v.value1);
-            }
-            ;
-            if (v instanceof ThunkedAttr && v.value0 === targetName) {
-              return fromString(v.value1(unit));
-            }
-            ;
-            return Nothing.value;
-          };
-        };
-        var findAttrValue = function(name16) {
-          return function(attrs) {
-            return findMap(getAttrNum(name16))(attrs);
-          };
-        };
-        var mkEnterTransition = function(duration2) {
-          return function(delay) {
-            return function(easing) {
-              return function(templateAttrs) {
-                return function(v) {
-                  if (v instanceof StaticAttr) {
-                    var toVal = findAttrValue(v.value0)(templateAttrs);
-                    var $131 = {
-                      from: fromString(v.value1),
-                      to: toVal
-                    };
-                    if ($131.from instanceof Just && $131.to instanceof Just) {
-                      return pure10(new Just({
-                        attrName: v.value0,
-                        from: $131.from.value0,
-                        to: $131.to.value0,
-                        elapsed: 0,
-                        duration: duration2,
-                        delay,
-                        easing
-                      }));
-                    }
-                    ;
-                    return pure10(Nothing.value);
-                  }
-                  ;
-                  if (v instanceof ThunkedAttr) {
-                    var fromNum = fromString(v.value1(unit));
-                    var toVal = findAttrValue(v.value0)(templateAttrs);
-                    var $138 = {
-                      from: fromNum,
-                      to: toVal
-                    };
-                    if ($138.from instanceof Just && $138.to instanceof Just) {
-                      return pure10(new Just({
-                        attrName: v.value0,
-                        from: $138.from.value0,
-                        to: $138.to.value0,
-                        elapsed: 0,
-                        duration: duration2,
-                        delay,
-                        easing
-                      }));
-                    }
-                    ;
-                    return pure10(Nothing.value);
-                  }
-                  ;
-                  throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 480, column 59 - line 493, column 26): " + [v.constructor.name]);
-                };
-              };
-            };
-          };
-        };
-        var emptyResult = {
-          selections: empty2,
-          entering: [],
-          updating: [],
-          exiting: []
-        };
-        var createUpdateTransitions = function(el) {
-          return function(templateAttrs) {
-            return function(phaseSpec) {
-              return function(idx) {
-                if (phaseSpec.transition instanceof Nothing) {
-                  return pure10([]);
-                }
-                ;
-                if (phaseSpec.transition instanceof Just) {
-                  var duration2 = unwrap4(phaseSpec.transition.value0.duration);
-                  var baseDelay = fromMaybe(0)(map117(unwrap4)(phaseSpec.transition.value0.delay));
-                  var staggerDelay = fromMaybe(0)(phaseSpec.transition.value0.staggerDelay);
-                  var delay = baseDelay + staggerDelay * toNumber(idx);
-                  var easing = toTickEasing(phaseSpec.transition.value0.easing);
-                  return map210(catMaybes)(traverse3(mkUpdateTransition(el)(duration2)(delay)(easing))(templateAttrs));
-                }
-                ;
-                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 502, column 5 - line 510, column 97): " + [phaseSpec.transition.constructor.name]);
-              };
-            };
-          };
-        };
-        var createExitTransitions = function(el) {
-          return function(phaseSpec) {
-            return function(idx) {
-              if (phaseSpec.transition instanceof Nothing) {
-                return pure10([]);
-              }
-              ;
-              if (phaseSpec.transition instanceof Just) {
-                var duration2 = unwrap4(phaseSpec.transition.value0.duration);
-                var baseDelay = fromMaybe(0)(map117(unwrap4)(phaseSpec.transition.value0.delay));
-                var staggerDelay = fromMaybe(0)(phaseSpec.transition.value0.staggerDelay);
-                var delay = baseDelay + staggerDelay * toNumber(idx);
-                var easing = toTickEasing(phaseSpec.transition.value0.easing);
-                return map210(catMaybes)(traverse3(mkExitTransition(el)(duration2)(delay)(easing))(phaseSpec.attrs));
-              }
-              ;
-              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 535, column 5 - line 543, column 97): " + [phaseSpec.transition.constructor.name]);
-            };
-          };
-        };
-        var createEnterTransitions = function(el) {
-          return function(templateAttrs) {
-            return function(phaseSpec) {
-              return function(idx) {
-                if (phaseSpec.transition instanceof Nothing) {
-                  return pure10([]);
-                }
-                ;
-                if (phaseSpec.transition instanceof Just) {
-                  var duration2 = unwrap4(phaseSpec.transition.value0.duration);
-                  var baseDelay = fromMaybe(0)(map117(unwrap4)(phaseSpec.transition.value0.delay));
-                  var staggerDelay = fromMaybe(0)(phaseSpec.transition.value0.staggerDelay);
-                  var delay = baseDelay + staggerDelay * toNumber(idx);
-                  var easing = toTickEasing(phaseSpec.transition.value0.easing);
-                  return map210(catMaybes)(traverse3(mkEnterTransition(duration2)(delay)(easing)(templateAttrs))(phaseSpec.attrs));
-                }
-                ;
-                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 468, column 5 - line 476, column 109): " + [phaseSpec.transition.constructor.name]);
-              };
-            };
-          };
-        };
-        var combineResults = function(a2) {
-          return function(b2) {
-            return {
-              selections: union5(a2.selections)(b2.selections),
-              entering: append10(a2.entering)(b2.entering),
-              updating: append10(a2.updating)(b2.updating),
-              exiting: append10(a2.exiting)(b2.exiting)
-            };
-          };
-        };
-        var applyIfNonNumeric = function(el) {
-          return function(v) {
-            if (v instanceof StaticAttr) {
-              var v1 = fromString(v.value1);
-              if (v1 instanceof Just) {
-                return pure10(unit);
-              }
-              ;
-              if (v1 instanceof Nothing) {
-                return setAttribute(el)(v.value0)(v.value1);
-              }
-              ;
-              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 391, column 7 - line 393, column 46): " + [v1.constructor.name]);
-            }
-            ;
-            if (v instanceof ThunkedAttr) {
-              var value13 = v.value1(unit);
-              var v1 = fromString(value13);
-              if (v1 instanceof Just) {
-                return pure10(unit);
-              }
-              ;
-              if (v1 instanceof Nothing) {
-                return setAttribute(el)(v.value0)(value13);
-              }
-              ;
-              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 396, column 10 - line 398, column 46): " + [v1.constructor.name]);
-            }
-            ;
-            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 389, column 26 - line 398, column 46): " + [v.constructor.name]);
-          };
-        };
-        var applyNonNumericAttrs = function(el) {
-          return function(attrs) {
-            return function __do4() {
-              traverse3(applyIfNonNumeric(el))(attrs)();
-              return unit;
-            };
-          };
-        };
-        var applyBehavior = function(el) {
-          return function(v) {
-            if (v instanceof ThunkedMouseEnter) {
-              return attachMouseEnterThunked(el)(v.value0);
-            }
-            ;
-            if (v instanceof ThunkedMouseLeave) {
-              return attachMouseLeaveThunked(el)(v.value0);
-            }
-            ;
-            if (v instanceof ThunkedClick) {
-              return attachClickThunked(el)(v.value0);
-            }
-            ;
-            if (v instanceof ThunkedClickWithModifier) {
-              return attachClickWithModifierPurs(el)(v.value0)(v.value1);
-            }
-            ;
-            if (v instanceof ThunkedDrag && v.value0 instanceof SimpleDrag) {
-              return attachOnce(el)("drag")(attachSimpleDrag(el));
-            }
-            ;
-            if (v instanceof ThunkedDrag && v.value0 instanceof SimulationDrag) {
-              return attachOnce(el)("drag")(attachSimulationDragById(el)(v.value0.value0));
-            }
-            ;
-            if (v instanceof ThunkedDrag && v.value0 instanceof SimulationDragNested) {
-              return attachOnce(el)("drag")(attachSimulationDragNestedById(el)(v.value0.value0));
-            }
-            ;
-            if (v instanceof ThunkedZoom) {
-              return attachOnce(el)("zoom")(attachZoom(el)(v.value0.scaleExtent.value0)(v.value0.scaleExtent.value1)(v.value0.targetSelector));
-            }
-            ;
-            if (v instanceof ThunkedCoordinatedHighlight) {
-              var triggerAsInt = tooltipTriggerToInt(v.value0.tooltipTrigger);
-              var classifyAsInt = function(hoveredId) {
-                return highlightClassToInt(v.value0.classify(hoveredId));
-              };
-              return attachCoordinatedHighlightThunked(el)(v.value0.identify)(classifyAsInt)(toNullable(v.value0.group))(toNullable(v.value0.tooltipContent))(triggerAsInt)(toNullable(v.value0.tooltipBorderColor));
-            }
-            ;
-            if (v instanceof ThunkedCoordinatedInteraction) {
-              var respondToHover = function(hoveredId) {
-                return interactionStateToInt(v.value0.respond(new HoverTrigger(hoveredId)));
-              };
-              var respondToClear = function(v1) {
-                return interactionStateToInt(v.value0.respond(ClearTrigger.value));
-              };
-              var respondToBrush = function(box) {
-                return interactionStateToInt(v.value0.respond(new BrushTrigger(box)));
-              };
-              return attachCoordinatedInteractionThunked(el)(v.value0.identify)(respondToHover)(respondToBrush)(respondToClear)(v.value0.position)(toNullable(v.value0.group));
-            }
-            ;
-            if (v instanceof ThunkedBrush) {
-              return attachOnce(el)("brush")($$void6(attachCoordinatedBrushThunked(el)(v.value0.extent)(toNullable(v.value0.group))));
-            }
-            ;
-            if (v instanceof ThunkedPointerDown) {
-              return attachPointerDownThunked(el)(v.value0);
-            }
-            ;
-            if (v instanceof ThunkedInput) {
-              return attachInputThunked(el)(v.value0);
-            }
-            ;
-            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 416, column 22 - line 455, column 58): " + [v.constructor.name]);
-          };
-        };
-        var applyBehaviors = function(el) {
-          return function(behaviors) {
-            return function __do4() {
-              beginBehaviors(el)();
-              traverse_2(applyBehavior(el))(behaviors)();
-              return endBehaviors(el)();
-            };
-          };
-        };
-        var applyAttr = function(el) {
-          return function(v) {
-            if (v instanceof StaticAttr) {
-              return setAttribute(el)(v.value0)(v.value1);
-            }
-            ;
-            if (v instanceof ThunkedAttr) {
-              return setAttribute(el)(v.value0)(v.value1(unit));
-            }
-            ;
-            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 379, column 18 - line 381, column 64): " + [v.constructor.name]);
-          };
-        };
-        var applyAttrs = function(el) {
-          return function(attrs) {
-            return function __do4() {
-              traverse3(applyAttr(el))(attrs)();
-              return unit;
-            };
-          };
-        };
-        var renderEnteringItem = function(p2) {
-          return function(foldName) {
-            return function(keyFn) {
-              return function(template) {
-                return function(gupSpec) {
-                  return function(idx) {
-                    return function(datum) {
-                      var itemTree = template(datum);
-                      var key = keyFn(datum);
-                      if (itemTree instanceof Elem) {
-                        return function __do4() {
-                          var el = createElementWithNS(itemTree.value0.elemType)(doc)();
-                          appendTo(p2)(el)();
-                          setKey(el)(key)();
-                          setFoldName(el)(foldName)();
-                          bindDatum(el)(datum)();
-                          applyAttrs(el)(itemTree.value0.attrs)();
-                          var transitions = (function() {
-                            if (gupSpec instanceof Just) {
-                              if (gupSpec.value0.enter instanceof Just) {
-                                var ts = createEnterTransitions(el)(itemTree.value0.attrs)(gupSpec.value0.enter.value0)(idx)();
-                                applyAttrs(el)(gupSpec.value0.enter.value0.attrs)();
-                                return new Just({
-                                  element: el,
-                                  attrs: ts
-                                });
-                              }
-                              ;
-                              if (gupSpec.value0.enter instanceof Nothing) {
-                                return Nothing.value;
-                              }
-                              ;
-                              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 321, column 22 - line 326, column 36): " + [gupSpec.value0.enter.constructor.name]);
-                            }
-                            ;
-                            if (gupSpec instanceof Nothing) {
-                              return Nothing.value;
-                            }
-                            ;
-                            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 320, column 24 - line 327, column 34): " + [gupSpec.constructor.name]);
-                          })();
-                          applyBehaviors(el)(itemTree.value0.behaviors)();
-                          var childMaps = traverse3(goWithDatum(el))(itemTree.value0.children)();
-                          return {
-                            element: el,
-                            childSelections: foldl2(union5)(empty2)(map40(function(v) {
-                              return v.selections;
-                            })(childMaps)),
-                            transitions,
-                            nested: concatMap(function(v) {
-                              return v.entering;
-                            })(childMaps)
-                          };
-                        };
-                      }
-                      ;
-                      return function __do4() {
-                        var el = createElementWithNS(Group.value)(doc)();
-                        return {
-                          element: el,
-                          childSelections: empty2,
-                          transitions: Nothing.value,
-                          nested: []
-                        };
-                      };
-                    };
-                  };
-                };
-              };
-            };
-          };
-        };
-        var goWithDatum = function(p2) {
-          return function(v) {
-            if (v instanceof Empty2) {
-              return pure10(emptyResult);
-            }
-            ;
-            if (v instanceof Elem) {
-              return function __do4() {
-                var el = createElementWithNS(v.value0.elemType)(doc)();
-                appendTo(p2)(el)();
-                applyAttrs(el)(v.value0.attrs)();
-                applyBehaviors(el)(v.value0.behaviors)();
-                var childResults = traverse3(goWithDatum(el))(v.value0.children)();
-                return foldl2(combineResults)(emptyResult)(childResults);
-              };
-            }
-            ;
-            if (v instanceof MkFold) {
-              return runSomeFold(v.value0)(function(foldSpec) {
-                var items2 = runEnumeration(foldSpec.enumerate);
-                return function __do4() {
-                  var results = traverseWithIndex2(renderEnteringItem(p2)(foldSpec.name)(foldSpec.keyFn)(foldSpec.template)(foldSpec.gup))(items2)();
-                  var elements = map40(function(v1) {
-                    return v1.element;
-                  })(results);
-                  var childMaps = foldl2(union5)(empty2)(map40(function(v1) {
-                    return v1.childSelections;
-                  })(results));
-                  return {
-                    selections: insert9(foldSpec.name)(elements)(childMaps),
-                    entering: append10([catMaybes(map40(function(v1) {
-                      return v1.transitions;
-                    })(results))])(concatMap(function(v1) {
-                      return v1.nested;
-                    })(results)),
-                    updating: [],
-                    exiting: []
-                  };
-                };
-              });
-            }
-            ;
-            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 348, column 19 - line 367, column 10): " + [v.constructor.name]);
-          };
-        };
-        var processChildren = function(p2) {
-          return function(children2) {
-            var processChild = function(v) {
-              return function(child) {
-                return function __do4() {
-                  var v1 = goWithDomIdx(p2)(v.domIdx)(child)();
-                  return {
-                    result: combineResults(v.result)(v1.result),
-                    domIdx: v.domIdx + v1.elementsCreated | 0
-                  };
-                };
-              };
-            };
-            return function __do4() {
-              var v = foldM3(processChild)({
-                result: emptyResult,
-                domIdx: 0
-              })(children2)();
-              removeChildrenFrom(p2)(v.domIdx)();
-              return v.result;
-            };
-          };
-        };
-        var goWithDomIdx = function(p2) {
-          return function(domIdx) {
-            return function(v) {
-              if (v instanceof Empty2) {
-                return pure10({
-                  result: emptyResult,
-                  elementsCreated: 0
-                });
-              }
-              ;
-              if (v instanceof Elem) {
-                return function __do4() {
-                  var existingChildren = getChildElements(p2)();
-                  var el = (function() {
-                    var v1 = index(existingChildren)(domIdx);
-                    if (v1 instanceof Just) {
-                      applyAttrs(v1.value0)(v.value0.attrs)();
-                      applyBehaviors(v1.value0)(v.value0.behaviors)();
-                      return v1.value0;
-                    }
-                    ;
-                    if (v1 instanceof Nothing) {
-                      var el2 = createElementWithNS(v.value0.elemType)(doc)();
-                      appendTo(p2)(el2)();
-                      applyAttrs(el2)(v.value0.attrs)();
-                      applyBehaviors(el2)(v.value0.behaviors)();
-                      return el2;
-                    }
-                    ;
-                    throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 144, column 13 - line 154, column 18): " + [v1.constructor.name]);
-                  })();
-                  var childResult = processChildren(el)(v.value0.children)();
-                  return {
-                    result: childResult,
-                    elementsCreated: 1
-                  };
-                };
-              }
-              ;
-              if (v instanceof MkFold) {
-                return runSomeFold(v.value0)(function(spec) {
-                  var items2 = runEnumeration(spec.enumerate);
-                  var newKeys = fromFoldable19(map40(spec.keyFn)(items2));
-                  var tagName2 = elementTypeToTagName(spec.elementType);
-                  return function __do4() {
-                    var existingEls = getChildElementsForFold(p2)(tagName2)(spec.name)();
-                    var existingKeysAndEls = traverse3(function(el) {
-                      return function __do5() {
-                        var k = getKey(el)();
-                        return {
-                          key: k,
-                          element: el
-                        };
-                      };
-                    })(existingEls)();
-                    var anchor = foldAnchor(p2)(existingEls)(domIdx)();
-                    var existingKeys = fromFoldable19(map40(function(v1) {
-                      return v1.key;
-                    })(existingKeysAndEls));
-                    var enterKeys = difference4(newKeys)(existingKeys);
-                    var updateKeys = intersection3(newKeys)(existingKeys);
-                    var exitKeys = difference4(existingKeys)(newKeys);
-                    var exitTransitions = traverseWithIndex2(function(exitIdx) {
-                      return function(v1) {
-                        var $209 = member5(v1.key)(exitKeys);
-                        if ($209) {
-                          if (spec.gup instanceof Just) {
-                            if (spec.gup.value0.exit instanceof Just) {
-                              return function __do5() {
-                                var transitions = createExitTransitions(v1.element)(spec.gup.value0.exit.value0)(exitIdx)();
-                                applyNonNumericAttrs(v1.element)(spec.gup.value0.exit.value0.attrs)();
-                                return new Just({
-                                  element: v1.element,
-                                  attrs: transitions
-                                });
-                              };
-                            }
-                            ;
-                            if (spec.gup.value0.exit instanceof Nothing) {
-                              return function __do5() {
-                                removeElement(v1.element)();
-                                return Nothing.value;
-                              };
-                            }
-                            ;
-                            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 184, column 29 - line 193, column 29): " + [spec.gup.value0.exit.constructor.name]);
-                          }
-                          ;
-                          if (spec.gup instanceof Nothing) {
-                            return function __do5() {
-                              removeElement(v1.element)();
-                              return Nothing.value;
-                            };
-                          }
-                          ;
-                          throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 183, column 16 - line 196, column 27): " + [spec.gup.constructor.name]);
-                        }
-                        ;
-                        return pure10(Nothing.value);
-                      };
-                    })(existingKeysAndEls)();
-                    var updateTransitions = traverseWithIndex2(function(updateIdx) {
-                      return function(v1) {
-                        var $217 = member5(v1.key)(updateKeys);
-                        if ($217) {
-                          var v2 = find2(function(d2) {
-                            return spec.keyFn(d2) === v1.key;
-                          })(items2);
-                          if (v2 instanceof Just) {
-                            return function __do5() {
-                              bindDatum(v1.element)(v2.value0)();
-                              var templateTree = spec.template(v2.value0);
-                              var templateAttrs = (function() {
-                                if (templateTree instanceof Elem) {
-                                  return templateTree.value0.attrs;
-                                }
-                                ;
-                                return [];
-                              })();
-                              var templateChildren = (function() {
-                                if (templateTree instanceof Elem) {
-                                  return templateTree.value0.children;
-                                }
-                                ;
-                                return [];
-                              })();
-                              (function() {
-                                if (templateTree instanceof Elem) {
-                                  return applyBehaviors(v1.element)(templateTree.value0.behaviors)();
-                                }
-                                ;
-                                return unit;
-                              })();
-                              if (spec.gup instanceof Just) {
-                                if (spec.gup.value0.update instanceof Just) {
-                                  applyNonNumericAttrs(v1.element)(templateAttrs)();
-                                  var transitions = createUpdateTransitions(v1.element)(templateAttrs)(spec.gup.value0.update.value0)(updateIdx)();
-                                  clearChildren(v1.element)();
-                                  traverse3(goWithDatum(v1.element))(templateChildren)();
-                                  return new Just({
-                                    element: v1.element,
-                                    attrs: transitions
-                                  });
-                                }
-                                ;
-                                if (spec.gup.value0.update instanceof Nothing) {
-                                  applyAttrs(v1.element)(templateAttrs)();
-                                  clearChildren(v1.element)();
-                                  traverse3(goWithDatum(v1.element))(templateChildren)();
-                                  return Nothing.value;
-                                }
-                                ;
-                                throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 221, column 33 - line 234, column 33): " + [spec.gup.value0.update.constructor.name]);
-                              }
-                              ;
-                              if (spec.gup instanceof Nothing) {
-                                applyAttrs(v1.element)(templateAttrs)();
-                                clearChildren(v1.element)();
-                                traverse3(goWithDatum(v1.element))(templateChildren)();
-                                return Nothing.value;
-                              }
-                              ;
-                              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 220, column 15 - line 240, column 31): " + [spec.gup.constructor.name]);
-                            };
-                          }
-                          ;
-                          if (v2 instanceof Nothing) {
-                            return pure10(Nothing.value);
-                          }
-                          ;
-                          throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 203, column 16 - line 241, column 36): " + [v2.constructor.name]);
-                        }
-                        ;
-                        return pure10(Nothing.value);
-                      };
-                    })(existingKeysAndEls)();
-                    var enterItems = filter(function(d2) {
-                      return member5(spec.keyFn(d2))(enterKeys);
-                    })(items2);
-                    var enterResults = traverseWithIndex2(renderEnteringItem(p2)(spec.name)(spec.keyFn)(spec.template)(spec.gup))(enterItems)();
-                    var updateKeysAndEls = filter(function(v1) {
-                      return member5(v1.key)(updateKeys);
-                    })(existingKeysAndEls);
-                    var updateElements = map40(function(v1) {
-                      return v1.element;
-                    })(updateKeysAndEls);
-                    var enterElements = map40(function(v1) {
-                      return v1.element;
-                    })(enterResults);
-                    var childMaps = foldl2(union5)(empty2)(map40(function(v1) {
-                      return v1.childSelections;
-                    })(enterResults));
-                    var elementByKey = fromFoldable110(append10(map40(function(v1) {
-                      return new Tuple(v1.key, v1.element);
-                    })(updateKeysAndEls))(zipWith(function(d2) {
-                      return function(r2) {
-                        return new Tuple(spec.keyFn(d2), r2.element);
-                      };
-                    })(enterItems)(enterResults)));
-                    var inDataOrder = mapMaybe(function(d2) {
-                      return lookup10(spec.keyFn(d2))(elementByKey);
-                    })(items2);
-                    placeInDataOrder(p2)(inDataOrder)(anchor)();
-                    var lingering = length(catMaybes(exitTransitions));
-                    var liveElements = length(updateElements) + length(enterElements) | 0;
-                    var totalElements = liveElements + lingering | 0;
-                    var selected2 = (function() {
-                      var $237 = length(inDataOrder) === liveElements;
-                      if ($237) {
-                        return inDataOrder;
-                      }
-                      ;
-                      return append10(updateElements)(enterElements);
-                    })();
-                    var selections = insert9(spec.name)(selected2)(childMaps);
-                    return {
-                      result: {
-                        selections,
-                        entering: append10([catMaybes(map40(function(v1) {
-                          return v1.transitions;
-                        })(enterResults))])(concatMap(function(v1) {
-                          return v1.nested;
-                        })(enterResults)),
-                        updating: [catMaybes(updateTransitions)],
-                        exiting: [catMaybes(exitTransitions)]
-                      },
-                      elementsCreated: totalElements
-                    };
-                  };
-                });
-              }
-              ;
-              throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 139, column 27 - line 287, column 10): " + [v.constructor.name]);
-            };
-          };
-        };
         return function __do4() {
-          var v = goWithDomIdx(parent2)(0)(tree2)();
-          var allEntering = concat(v.result.entering);
-          var allUpdating = concat(v.result.updating);
-          var allExiting = concat(v.result.exiting);
-          var hasTransitions = !($$null(allEntering) && ($$null(allUpdating) && $$null(allExiting)));
-          return {
-            selections: v.result.selections,
-            transitions: (function() {
-              if (hasTransitions) {
-                return new Just({
-                  entering: allEntering,
-                  updating: allUpdating,
-                  exiting: allExiting
-                });
+          var moving = apply7(apply7(map117(function(v) {
+            return function(v1) {
+              return function(v2) {
+                return {
+                  entering: v,
+                  updating: v1,
+                  exiting: v2
+                };
+              };
+            };
+          })(newBag))(newBag))(newBag)();
+          var backend = domBackend(doc)(moving);
+          var drawn = readStage(container)();
+          var old = (function() {
+            var v = toMaybe(drawn);
+            if (v instanceof Nothing) {
+              return voidLeft2(removeChildElements(container))([])();
+            }
+            ;
+            if (v instanceof Just) {
+              if (v.value0.settled) {
+                return v.value0.scenes;
               }
               ;
-              return Nothing.value;
+              if (otherwise) {
+                return refresh(backend)(v.value0.scenes)();
+              }
+              ;
+            }
+            ;
+            throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 89, column 10 - line 94, column 56): " + [v.constructor.name]);
+          })();
+          var asOf = happeningsSoFar();
+          var context = mapFlipped7(isSvgElement(container))(function(v) {
+            if (v) {
+              return SVGContext.value;
+            }
+            ;
+            return HTMLContext.value;
+          })();
+          var resolved = resolve(context)(tree2);
+          traverse_2(function($70) {
+            return warnOnce(describeProblem($70));
+          })(resolved.problems)();
+          var now = applyPatch(backend)(container)(old)(diff(old)(resolved.scenes))();
+          writeStage(container)(asOf)(now)();
+          var moves = apply7(apply7(map117(function(v) {
+            return function(v1) {
+              return function(v2) {
+                return {
+                  entering: v,
+                  updating: v1,
+                  exiting: v2
+                };
+              };
+            };
+          })(readBag(moving.entering)))(readBag(moving.updating)))(readBag(moving.exiting))();
+          return {
+            selections: selections(now),
+            transitions: (function() {
+              var $65 = $$null(moves.entering) && ($$null(moves.updating) && $$null(moves.exiting));
+              if ($65) {
+                return Nothing.value;
+              }
+              ;
+              return new Just(moves);
             })()
           };
         };
@@ -19650,8 +20671,8 @@
     return function(tree2) {
       return function __do4() {
         var doc = (function __do5() {
-          var $246 = bind9(windowImpl)(document2)();
-          return toDocument($246);
+          var $71 = bind10(windowImpl)(document2)();
+          return toDocument($71);
         })();
         var container = selectElement(selector)(doc)();
         return rerenderTree(doc)(container)(tree2)();
@@ -19660,27 +20681,27 @@
   };
 
   // output/Gallery.RenderHATS/index.js
-  var map41 = /* @__PURE__ */ map(functorArray);
+  var map43 = /* @__PURE__ */ map(functorArray);
   var foldl14 = /* @__PURE__ */ foldl(foldableArray);
   var max16 = /* @__PURE__ */ max(ordInt);
-  var mapFlipped6 = /* @__PURE__ */ mapFlipped(functorArray);
+  var mapFlipped8 = /* @__PURE__ */ mapFlipped(functorArray);
   var map118 = /* @__PURE__ */ map(functorMaybe);
   var mod6 = /* @__PURE__ */ mod(euclideanRingInt);
-  var bind10 = /* @__PURE__ */ bind(bindArray);
+  var bind11 = /* @__PURE__ */ bind(bindArray);
   var append19 = /* @__PURE__ */ append(semigroupArray);
-  var fromFoldable20 = /* @__PURE__ */ fromFoldable(foldableList);
+  var fromFoldable21 = /* @__PURE__ */ fromFoldable(foldableList);
   var show10 = /* @__PURE__ */ show(showNumber);
   var append22 = /* @__PURE__ */ append(semigroupTree);
   var bind22 = /* @__PURE__ */ bind(bindMaybe);
-  var pure12 = /* @__PURE__ */ pure(applicativeMaybe);
-  var eq22 = /* @__PURE__ */ eq(/* @__PURE__ */ eqMaybe(eqString));
+  var pure13 = /* @__PURE__ */ pure(applicativeMaybe);
+  var eq23 = /* @__PURE__ */ eq(/* @__PURE__ */ eqMaybe(eqString));
   var show13 = /* @__PURE__ */ show(showInt);
   var computeLayout3 = /* @__PURE__ */ computeLayout2(ordString);
   var fromFoldable111 = /* @__PURE__ */ fromFoldable2(ordString)(foldableArray);
   var lookup11 = /* @__PURE__ */ lookup(ordString);
   var sankeyLinksLayer = function(groupName) {
     return function(links) {
-      return forEach(groupName)(Path.value)(links)(function(l) {
+      return forEach(groupName)(links)(function(l) {
         return l.sourceName + ("-" + l.targetName);
       })(function(link3) {
         var linkIdentity = link3.sourceName + ("-" + link3.targetName);
@@ -19721,7 +20742,7 @@
           }
           ;
           if (v.children instanceof Just) {
-            return map41(go2(depth + 1 | 0))(v.children.value0);
+            return map43(go2(depth + 1 | 0))(v.children.value0);
           }
           ;
           throw new Error("Failed pattern match at Gallery.RenderHATS (line 632, column 14 - line 634, column 55): " + [v.children.constructor.name]);
@@ -19747,7 +20768,7 @@
           ;
           throw new Error("Failed pattern match at Gallery.RenderHATS (line 636, column 15 - line 638, column 64): " + [v.value.constructor.name]);
         })();
-        var childHeights = map41(function(v1) {
+        var childHeights = map43(function(v1) {
           return v1.value0.height;
         })(kids);
         var maxChildHeight = foldl14(max16)(0)(childHeights);
@@ -19790,7 +20811,7 @@
   var toLinkFlats = function(nodeFlats) {
     return function(nodes) {
       return function(links) {
-        return mapFlipped6(links)(function(link3) {
+        return mapFlipped8(links)(function(link3) {
           var sourceName = fromMaybe("")(map118(function(v) {
             return v.name;
           })(findNode(nodes)(link3.sourceIndex)));
@@ -19865,7 +20886,7 @@
       depth: v.value0.depth,
       isLeaf: $$null(v.value0.children)
     };
-    var childNodes2 = bind10(v.value0.children)(flattenTreemapNodes);
+    var childNodes2 = bind11(v.value0.children)(flattenTreemapNodes);
     return append19([thisNode])(childNodes2);
   };
   var flattenPartitionNodes = function(v) {
@@ -19877,7 +20898,7 @@
       y1: v.value0.y1,
       depth: v.value0.depth
     };
-    var childNodes2 = bind10(v.value0.children)(flattenPartitionNodes);
+    var childNodes2 = bind11(v.value0.children)(flattenPartitionNodes);
     return append19([thisNode])(childNodes2);
   };
   var flattenPackNodes = function(v) {
@@ -19889,20 +20910,20 @@
       depth: v.value0.depth,
       isLeaf: $$null(v.value0.children)
     };
-    var childNodes2 = bind10(v.value0.children)(flattenPackNodes);
+    var childNodes2 = bind11(v.value0.children)(flattenPackNodes);
     return append19([thisNode])(childNodes2);
   };
   var flattenNodes = function(tree2) {
     var node = head4(tree2);
-    var children2 = fromFoldable20(tail2(tree2));
-    var childNodes2 = bind10(children2)(flattenNodes);
+    var children2 = fromFoldable21(tail2(tree2));
+    var childNodes2 = bind11(children2)(flattenNodes);
     return append19([node])(childNodes2);
   };
   var extractLinks = function(tree2) {
     var node = head4(tree2);
-    var children2 = fromFoldable20(tail2(tree2));
-    var grandchildLinks = bind10(children2)(extractLinks);
-    var childLinks = mapFlipped6(children2)(function(child) {
+    var children2 = fromFoldable21(tail2(tree2));
+    var grandchildLinks = bind11(children2)(extractLinks);
+    var childLinks = mapFlipped8(children2)(function(child) {
       var childNode = head4(child);
       return {
         sourcePath: node.path,
@@ -19916,16 +20937,16 @@
     return append19(childLinks)(grandchildLinks);
   };
   var describeRibbon = function(radius) {
-    return function(source2) {
+    return function(source3) {
       return function(target6) {
         var ty2 = sin(target6.endAngle) * radius;
         var ty1 = sin(target6.startAngle) * radius;
         var tx2 = cos(target6.endAngle) * radius;
         var tx1 = cos(target6.startAngle) * radius;
-        var sy2 = sin(source2.endAngle) * radius;
-        var sy1 = sin(source2.startAngle) * radius;
-        var sx2 = cos(source2.endAngle) * radius;
-        var sx1 = cos(source2.startAngle) * radius;
+        var sy2 = sin(source3.endAngle) * radius;
+        var sy1 = sin(source3.startAngle) * radius;
+        var sx2 = cos(source3.endAngle) * radius;
+        var sx1 = cos(source3.startAngle) * radius;
         return "M" + (fmt(sx1) + ("," + (fmt(sy1) + (" Q 0,0 " + (fmt(tx1) + ("," + (fmt(ty1) + (" A" + (fmt(radius) + ("," + (fmt(radius) + (" 0 0 1 " + (fmt(tx2) + ("," + (fmt(ty2) + (" Q 0,0 " + (fmt(sx2) + ("," + (fmt(sy2) + (" A" + (fmt(radius) + ("," + (fmt(radius) + (" 0 0 1 " + (fmt(sx1) + ("," + (fmt(sy1) + " Z")))))))))))))))))))))))))));
       };
     };
@@ -19962,7 +20983,7 @@
         return elem4(Group.value)([])([]);
       }
       ;
-      return forEach(groupName)(Path.value)(edges2)(function(l) {
+      return forEach(groupName)(edges2)(function(l) {
         return groupName + ("-" + (l.sourceName + ("-" + l.targetName)));
       })(function(link3) {
         var linkId = groupName + ("-" + (link3.sourceName + ("-" + link3.targetName)));
@@ -20011,7 +21032,7 @@
   };
   var sankeyNodesLayer = function(groupName) {
     return function(nodes) {
-      return forEach(groupName)(Rect.value)(nodes)(function(v) {
+      return forEach(groupName)(nodes)(function(v) {
         return v.name;
       })(function(node) {
         var nodeW = node.x1 - node.x0;
@@ -20062,7 +21083,7 @@
       ;
       return "#e0a2c0";
     };
-    return elem4(SVG.value)([viewBox(0)(0)(400)(400), preserveAspectRatio("xMidYMid meet")])([elem4(Group.value)([transform("translate(10,10)")])([forEach("rects")(Rect.value)(nodes)(function(v) {
+    return elem4(SVG.value)([viewBox(0)(0)(400)(400), preserveAspectRatio("xMidYMid meet")])([elem4(Group.value)([transform("translate(10,10)")])([forEach("rects")(nodes)(function(v) {
       return v.path;
     })(function(node) {
       var w = node.x1 - node.x0;
@@ -20114,7 +21135,7 @@
       return function(color) {
         return function(nodes) {
           return function(links) {
-            var nodesLayer = forEach("nodes")(Group.value)(nodes)(function(v) {
+            var nodesLayer = forEach("nodes")(nodes)(function(v) {
               return v.path;
             })(function(node) {
               var nodeRadius = (function() {
@@ -20131,7 +21152,7 @@
                 group: Nothing.value
               })])(elem4(Group.value)([class_("node"), transform("translate(" + (show10(node.x) + ("," + (show10(node.y) + ")"))))])([elem4(Circle.value)([r(nodeRadius), fill(color), stroke("#fff"), strokeWidth(1.5), style("cursor: pointer")])([])]));
             });
-            var linksLayer = forEach("links")(Path.value)(links)(function(v) {
+            var linksLayer = forEach("links")(links)(function(v) {
               return v.targetPath;
             })(function(link3) {
               var pathD = linkBezierVertical(link3.sourceX)(link3.sourceY)(link3.targetX)(link3.targetY);
@@ -20191,10 +21212,10 @@
   var buildTreeRadial = function(color) {
     return function(nodes) {
       return function(links) {
-        var nodesLayer = forEach("nodes")(Circle.value)(nodes)(function(v) {
+        var nodesLayer = forEach("nodes")(nodes)(function(v) {
           return v.path;
         })(function(node) {
-          var pos = polarToCartesian(node.x)(node.y);
+          var pos2 = polarToCartesian(node.x)(node.y);
           var nodeRadius = (function() {
             var $127 = node.height === 0;
             if ($127) {
@@ -20207,9 +21228,9 @@
             identify: node.path,
             classify: classifyHierarchical(node.path),
             group: Nothing.value
-          })])(elem4(Circle.value)([cx(pos.x), cy(pos.y), r(nodeRadius), fill(color), class_("node"), style("cursor: pointer")])([]));
+          })])(elem4(Circle.value)([cx(pos2.x), cy(pos2.y), r(nodeRadius), fill(color), class_("node"), style("cursor: pointer")])([]));
         });
-        var linksLayer = forEach("links")(Path.value)(links)(function(v) {
+        var linksLayer = forEach("links")(links)(function(v) {
           return v.targetPath;
         })(function(link3) {
           var targetPos = polarToCartesian(link3.targetX)(link3.targetY);
@@ -20271,7 +21292,7 @@
       return function(color) {
         return function(nodes) {
           return function(links) {
-            var nodesLayer = forEach("nodes")(Group.value)(nodes)(function(v) {
+            var nodesLayer = forEach("nodes")(nodes)(function(v) {
               return v.path;
             })(function(node) {
               var nodeRadius = (function() {
@@ -20288,7 +21309,7 @@
                 group: Nothing.value
               })])(elem4(Group.value)([class_("node"), transform("translate(" + (show10(node.y) + ("," + (show10(node.x) + ")"))))])([elem4(Circle.value)([r(nodeRadius), fill(color), stroke("#fff"), strokeWidth(1.5), style("cursor: pointer")])([])]));
             });
-            var linksLayer = forEach("links")(Path.value)(links)(function(v) {
+            var linksLayer = forEach("links")(links)(function(v) {
               return v.targetPath;
             })(function(link3) {
               var pathD = linkBezierHorizontal(link3.sourceY)(link3.sourceX)(link3.targetY)(link3.targetX);
@@ -20363,7 +21384,7 @@
         ;
         return "#f2e6b3";
       };
-      return elem4(SVG.value)([viewBox(0)(0)(400)(400), preserveAspectRatio("xMidYMid meet")])([elem4(Group.value)([transform("translate(200,200)")])([forEach("arcs")(Path.value)(nodes)(function(v) {
+      return elem4(SVG.value)([viewBox(0)(0)(400)(400), preserveAspectRatio("xMidYMid meet")])([elem4(Group.value)([transform("translate(200,200)")])([forEach("arcs")(nodes)(function(v) {
         return v.path;
       })(function(node) {
         var fillColor = sunburstColor(node.depth);
@@ -20398,7 +21419,7 @@
   };
   var buildSankey = function(nodes) {
     return function(links) {
-      var nodesLayer = forEach("sankey-nodes")(Rect.value)(nodes)(function(v) {
+      var nodesLayer = forEach("sankey-nodes")(nodes)(function(v) {
         return v.name;
       })(function(node) {
         var w = node.x1 - node.x0;
@@ -20409,7 +21430,7 @@
           group: Nothing.value
         })])(elem4(Rect.value)([x(node.x0), y(node.y0), width(w), height(nodeH), fill(mutedFlow(0)), class_("sankey-node"), style("cursor: pointer")])([]));
       });
-      var linksLayer = forEach("sankey-links")(Path.value)(links)(function(l) {
+      var linksLayer = forEach("sankey-links")(links)(function(l) {
         return l.sourceName + ("-" + l.targetName);
       })(function(link3) {
         var linkIdentity = link3.sourceName + ("-" + link3.targetName);
@@ -20437,7 +21458,7 @@
   var renderSankey = function(selector) {
     return function(sankeyData) {
       var layoutResult = computeLayout(sankeyData.links)(380)(380);
-      var linkFlats = mapFlipped6(layoutResult.links)(function(link3) {
+      var linkFlats = mapFlipped8(layoutResult.links)(function(link3) {
         return {
           pathD: generateLinkPath(layoutResult.nodes)(link3),
           sourceName: fromMaybe("")(map118(function(v) {
@@ -20449,7 +21470,7 @@
           color: "rgba(168, 159, 145, 0.3)"
         };
       });
-      var nodeFlats = mapFlipped6(layoutResult.nodes)(function(n) {
+      var nodeFlats = mapFlipped8(layoutResult.nodes)(function(n) {
         return {
           name: n.name,
           x0: n.x0,
@@ -20483,7 +21504,7 @@
       ;
       return "#f5d4cf";
     };
-    return elem4(SVG.value)([viewBox(0)(0)(400)(400), preserveAspectRatio("xMidYMid meet")])([elem4(Group.value)([transform("translate(10,10)")])([forEach("circles")(Circle.value)(nodes)(function(v) {
+    return elem4(SVG.value)([viewBox(0)(0)(400)(400), preserveAspectRatio("xMidYMid meet")])([elem4(Group.value)([transform("translate(10,10)")])([forEach("circles")(nodes)(function(v) {
       return v.path;
     })(function(node) {
       var fillOpacityVal = (function() {
@@ -20525,20 +21546,20 @@
     return function(nodes) {
       return function(copyOffset) {
         return function(link3) {
-          return bind22(findNode(nodes)(link3.sourceIndex))(function(source2) {
+          return bind22(findNode(nodes)(link3.sourceIndex))(function(source3) {
             return bind22(findNode(nodes)(link3.targetIndex))(function(target6) {
               var ty = (target6.y0 + target6.y1) / 2;
-              var sy = (source2.y0 + source2.y1) / 2;
-              var sx = source2.x1 - copyOffset;
+              var sy = (source3.y0 + source3.y1) / 2;
+              var sx = source3.x1 - copyOffset;
               var xi = (sx + target6.x0) / 2;
               var n = toStringWith(fixed(1));
               var hw = link3.width / 2;
               var pathD = "M" + (n(sx) + ("," + (n(sy - hw) + (" C" + (n(xi) + ("," + (n(sy - hw) + (" " + (n(xi) + ("," + (n(ty - hw) + (" " + (n(target6.x0) + ("," + (n(ty - hw) + (" L" + (n(target6.x0) + ("," + (n(ty + hw) + (" C" + (n(xi) + ("," + (n(ty + hw) + (" " + (n(xi) + ("," + (n(sy + hw) + (" " + (n(sx) + ("," + (n(sy + hw) + " Z")))))))))))))))))))))))))))))));
-              return pure12({
+              return pure13({
                 pathD,
-                sourceName: source2.name,
+                sourceName: source3.name,
                 targetName: target6.name,
-                color: nodeColorMap(nodeFlats)(source2.name)
+                color: nodeColorMap(nodeFlats)(source3.name)
               });
             });
           });
@@ -20563,7 +21584,7 @@
       ;
       return "#f2e6b3";
     };
-    return elem4(SVG.value)([viewBox(0)(0)(400)(400), preserveAspectRatio("xMidYMid meet")])([elem4(Group.value)([transform("translate(10,10)")])([forEach("rects")(Rect.value)(nodes)(function(v) {
+    return elem4(SVG.value)([viewBox(0)(0)(400)(400), preserveAspectRatio("xMidYMid meet")])([elem4(Group.value)([transform("translate(10,10)")])([forEach("rects")(nodes)(function(v) {
       return v.path;
     })(function(node) {
       var w = node.x1 - node.x0;
@@ -20626,7 +21647,7 @@
   };
   var buildEdgeBundle = function(nodes) {
     return function(links) {
-      var nodesLayer = forEach("bundle-nodes")(Circle.value)(nodes)(function(v) {
+      var nodesLayer = forEach("bundle-nodes")(nodes)(function(v) {
         return v.fullName;
       })(function(node) {
         return withBehaviors([onCoordinatedHighlight({
@@ -20635,7 +21656,7 @@
           group: Nothing.value
         })])(elem4(Circle.value)([cx(node.cartX), cy(node.cartY), r(3), fill(mutedFlow(0)), class_("bundle-node"), style("cursor: pointer")])([]));
       });
-      var linksLayer = forEach("bundle-links")(Path.value)(links)(function(l) {
+      var linksLayer = forEach("bundle-links")(links)(function(l) {
         return l.source + ("-" + l.target);
       })(function(link3) {
         var linkId = link3.source + ("-" + link3.target);
@@ -20674,14 +21695,14 @@
         outerRadius: 180
       };
       var result = edgeBundle(config)(bundleData.nodes);
-      var linkFlats = mapFlipped6(result.links)(function(l) {
+      var linkFlats = mapFlipped8(result.links)(function(l) {
         return {
           source: l.source,
           target: l.target,
           pathD: l.path
         };
       });
-      var nodeFlats = mapFlipped6(filter(function(v) {
+      var nodeFlats = mapFlipped8(filter(function(v) {
         return v.isLeaf;
       })(result.nodes))(function(n) {
         return {
@@ -20700,7 +21721,7 @@
   };
   var buildChord = function(arcs) {
     return function(ribbons) {
-      var ribbonsLayer = forEach("chord-ribbons")(Path.value)(ribbons)(function(r2) {
+      var ribbonsLayer = forEach("chord-ribbons")(ribbons)(function(r2) {
         return r2.sourceName + ("-" + r2.targetName);
       })(function(ribbon) {
         var ribbonId = ribbon.sourceName + ("-" + ribbon.targetName);
@@ -20722,7 +21743,7 @@
           group: Nothing.value
         })])(elem4(Path.value)([d(ribbon.ribbonPath), fill("rgba(168, 159, 145, 0.3)"), class_("chord-ribbon")])([]));
       });
-      var arcsLayer = forEach("chord-arcs")(Path.value)(arcs)(function(v) {
+      var arcsLayer = forEach("chord-arcs")(arcs)(function(v) {
         return v.name;
       })(function(arc) {
         return withBehaviors([onCoordinatedHighlight({
@@ -20737,14 +21758,14 @@
   var renderChord = function(selector) {
     return function(matrixData) {
       var layoutResult = layout(matrixData.matrix);
-      var ribbons = mapFlipped6(layoutResult.chords)(function(chord) {
+      var ribbons = mapFlipped8(layoutResult.chords)(function(chord) {
         return {
           sourceName: fromMaybe("")(index(matrixData.names)(chord.source.index)),
           targetName: fromMaybe("")(index(matrixData.names)(chord.target.index)),
           ribbonPath: describeRibbon(150)(chord.source)(chord.target)
         };
       });
-      var arcs = mapFlipped6(layoutResult.groups)(function(g) {
+      var arcs = mapFlipped8(layoutResult.groups)(function(g) {
         return {
           name: fromMaybe("")(index(matrixData.names)(g.index)),
           index: g.index,
@@ -20762,20 +21783,20 @@
     return function(nodes) {
       return function(copyOffset) {
         return function(link3) {
-          return bind22(findNode(nodes)(link3.sourceIndex))(function(source2) {
+          return bind22(findNode(nodes)(link3.sourceIndex))(function(source3) {
             return bind22(findNode(nodes)(link3.targetIndex))(function(target6) {
               var ty = (target6.y0 + target6.y1) / 2;
               var tx = target6.x0 + copyOffset;
-              var sy = (source2.y0 + source2.y1) / 2;
-              var xi = (source2.x1 + tx) / 2;
+              var sy = (source3.y0 + source3.y1) / 2;
+              var xi = (source3.x1 + tx) / 2;
               var n = toStringWith(fixed(1));
               var hw = link3.width / 2;
-              var pathD = "M" + (n(source2.x1) + ("," + (n(sy - hw) + (" C" + (n(xi) + ("," + (n(sy - hw) + (" " + (n(xi) + ("," + (n(ty - hw) + (" " + (n(tx) + ("," + (n(ty - hw) + (" L" + (n(tx) + ("," + (n(ty + hw) + (" C" + (n(xi) + ("," + (n(ty + hw) + (" " + (n(xi) + ("," + (n(sy + hw) + (" " + (n(source2.x1) + ("," + (n(sy + hw) + " Z")))))))))))))))))))))))))))))));
-              return pure12({
+              var pathD = "M" + (n(source3.x1) + ("," + (n(sy - hw) + (" C" + (n(xi) + ("," + (n(sy - hw) + (" " + (n(xi) + ("," + (n(ty - hw) + (" " + (n(tx) + ("," + (n(ty - hw) + (" L" + (n(tx) + ("," + (n(ty + hw) + (" C" + (n(xi) + ("," + (n(ty + hw) + (" " + (n(xi) + ("," + (n(sy + hw) + (" " + (n(source3.x1) + ("," + (n(sy + hw) + " Z")))))))))))))))))))))))))))))));
+              return pure13({
                 pathD,
-                sourceName: source2.name,
+                sourceName: source3.name,
                 targetName: target6.name,
-                color: nodeColorMap(nodeFlats)(source2.name)
+                color: nodeColorMap(nodeFlats)(source3.name)
               });
             });
           });
@@ -20794,10 +21815,10 @@
               var ghostW = w * 0.35;
               var gap = w * 0.06;
               var copyOffset = w + gap;
-              var inboundEdges = catMaybes(mapFlipped6(endCycles)(function(link3) {
+              var inboundEdges = catMaybes(mapFlipped8(endCycles)(function(link3) {
                 return buildInboundBackEdge(nodeFlats)(nodes)(copyOffset)(link3);
               }));
-              var outboundEdges = catMaybes(mapFlipped6(endCycles)(function(link3) {
+              var outboundEdges = catMaybes(mapFlipped8(endCycles)(function(link3) {
                 return buildBackEdgeRibbon(nodeFlats)(nodes)(copyOffset)(link3);
               }));
               var tree2 = buildEndCyclicTree(w)(h)(ghostW)(copyOffset)(nodeFlats)(linkFlats)(outboundEdges)(inboundEdges);
@@ -20815,7 +21836,7 @@
     return function(cells2) {
       return function(rowLabels) {
         return function(colLabels) {
-          var rowLabelsLayer = forEach("row-labels")(Text.value)(rowLabels)(function(v) {
+          var rowLabelsLayer = forEach("row-labels")(rowLabels)(function(v) {
             return v.name;
           })(function(label5) {
             var txform = (function() {
@@ -20832,7 +21853,7 @@
               group: Nothing.value
             })])(elem4(Text.value)([x(label5.x), y(label5.y), textAnchor(label5.anchor), fontSize("8"), fill(colorInkSepia), fontWeight("normal"), transform(txform), class_("adjacency-label row-label"), style("cursor: pointer")])([]));
           });
-          var colLabelsLayer = forEach("col-labels")(Text.value)(colLabels)(function(v) {
+          var colLabelsLayer = forEach("col-labels")(colLabels)(function(v) {
             return v.name;
           })(function(label5) {
             var txform = (function() {
@@ -20849,7 +21870,7 @@
               group: Nothing.value
             })])(elem4(Text.value)([x(label5.x), y(label5.y), textAnchor(label5.anchor), fontSize("8"), fill(colorInkSepia), fontWeight("normal"), transform(txform), class_("adjacency-label col-label"), style("cursor: pointer")])([]));
           });
-          var cellsLayer = forEach("adj-cells")(Rect.value)(cells2)(function(c) {
+          var cellsLayer = forEach("adj-cells")(cells2)(function(c) {
             return c.rowName + ("-" + c.colName);
           })(function(cell) {
             var intensity = min2(1)(cell.value / 50);
@@ -20891,7 +21912,7 @@
         matrix: matrixData.matrix,
         names: matrixData.names
       });
-      var rowLabels = mapFlipped6(layoutResult.rowLabels)(function(l) {
+      var rowLabels = mapFlipped8(layoutResult.rowLabels)(function(l) {
         return {
           name: l.name,
           displayName: l.displayName,
@@ -20902,7 +21923,7 @@
         };
       });
       var scale = 380 / layoutResult.totalWidth;
-      var colLabels = mapFlipped6(layoutResult.colLabels)(function(l) {
+      var colLabels = mapFlipped8(layoutResult.colLabels)(function(l) {
         return {
           name: l.name,
           displayName: l.displayName,
@@ -20912,7 +21933,7 @@
           anchor: l.position.anchor
         };
       });
-      var cells2 = mapFlipped6(layoutResult.cells)(function(c) {
+      var cells2 = mapFlipped8(layoutResult.cells)(function(c) {
         return {
           rowName: c.rowName,
           colName: c.colName,
@@ -20976,7 +21997,7 @@
       return function(wires) {
         return function(labels9) {
           return function(returns) {
-            var wiresLayer = forEach("abacus-wires")(Path.value)(wires)(function(wire) {
+            var wiresLayer = forEach("abacus-wires")(wires)(function(wire) {
               return wire.sourceName + ("-" + wire.targetName);
             })(function(wire) {
               var wireIdentity = wire.sourceName + ("-" + wire.targetName);
@@ -21004,7 +22025,7 @@
                 return "none";
               })()), class_("abacus-wire")])([]));
             });
-            var unitsLayer = forEach("abacus-units")(Rect.value)(units)(function(v) {
+            var unitsLayer = forEach("abacus-units")(units)(function(v) {
               return v.key;
             })(function(unit2) {
               return withBehaviors([onCoordinatedHighlight({
@@ -21015,7 +22036,7 @@
                     return Primary.value;
                   }
                   ;
-                  var $150 = eq22(new Just(hoveredId))(unit2.cameFrom);
+                  var $150 = eq23(new Just(hoveredId))(unit2.cameFrom);
                   if ($150) {
                     return Related.value;
                   }
@@ -21025,13 +22046,13 @@
                 group: Nothing.value
               })])(elem4(Rect.value)([x(unit2.x), y(unit2.y), width(unit2.size), height(unit2.size), attrNum("rx")(unit2.corner), fill(unit2.fill), stroke(unit2.stroke), strokeWidth(0.9), class_("abacus-unit")])([]));
             });
-            var returnsLayer = forEach("abacus-returns")(Path.value)(returns)(function(v) {
+            var returnsLayer = forEach("abacus-returns")(returns)(function(v) {
               return v.name;
             })(function(mark2) {
               return elem4(Path.value)([d(mark2.pathD), fill("none"), stroke(colorInkSepia), strokeWidth(1.1), class_("abacus-return")])([]);
             });
             var w = extent.x1 - extent.x0 + 2 * 18;
-            var labelsLayer = forEach("abacus-labels")(Text.value)(labels9)(function(v) {
+            var labelsLayer = forEach("abacus-labels")(labels9)(function(v) {
               return v.name;
             })(function(label5) {
               return withBehaviors([onCoordinatedHighlight({
@@ -21171,7 +22192,7 @@
     return function(choice) {
       return function(rows4) {
         var laid = computeLayout3(abacusLinks(rows4))(abacusConfig(choice));
-        var returns = mapFlipped6(filter(function(v) {
+        var returns = mapFlipped8(filter(function(v) {
           return v.returnsToItself;
         })(laid.nodes))(function(node) {
           return {
@@ -21179,7 +22200,7 @@
             pathD: abacusReturnPath(node.x1)((node.y0 + node.y1) / 2)
           };
         });
-        var labels9 = mapFlipped6(laid.nodes)(function(node) {
+        var labels9 = mapFlipped8(laid.nodes)(function(node) {
           return {
             name: node.name,
             words: abacusLabel(node.name),
@@ -21195,10 +22216,10 @@
         var colourOf = function(name16) {
           return fromMaybe("#999")(lookup11(name16)(colours));
         };
-        var units = bind10(laid.nodes)(function(node) {
+        var units = bind11(laid.nodes)(function(node) {
           return mapWithIndex2(abacusUnitFlat(colourOf)(node.name))(node.units);
         });
-        var wires = mapFlipped6(laid.wires)(function(wire) {
+        var wires = mapFlipped8(laid.wires)(function(wire) {
           return {
             pathD: wirePath(wire),
             sourceName: wire.source,
@@ -21215,10 +22236,6 @@
       };
     };
   };
-
-  // output/Data.Exists/index.js
-  var runExists = unsafeCoerce2;
-  var mkExists = unsafeCoerce2;
 
   // output/Data.Coyoneda/index.js
   var CoyonedaF = /* @__PURE__ */ (function() {
@@ -21300,8 +22317,8 @@
   // output/Halogen.Data.Slot/index.js
   var ordTuple3 = /* @__PURE__ */ ordTuple(ordString)(ordOrdBox);
   var pop1 = /* @__PURE__ */ pop(ordTuple3);
-  var lookup14 = /* @__PURE__ */ lookup(ordTuple3);
-  var insert12 = /* @__PURE__ */ insert(ordTuple3);
+  var lookup15 = /* @__PURE__ */ lookup(ordTuple3);
+  var insert13 = /* @__PURE__ */ insert(ordTuple3);
   var pop2 = function() {
     return function(dictIsSymbol) {
       var reflectSymbol2 = reflectSymbol(dictIsSymbol);
@@ -21317,7 +22334,7 @@
       };
     };
   };
-  var lookup15 = function() {
+  var lookup16 = function() {
     return function(dictIsSymbol) {
       var reflectSymbol2 = reflectSymbol(dictIsSymbol);
       return function(dictOrd) {
@@ -21325,7 +22342,7 @@
         return function(sym) {
           return function(key) {
             return function(v) {
-              return lookup14(new Tuple(reflectSymbol2(sym), mkOrdBox2(key)))(v);
+              return lookup15(new Tuple(reflectSymbol2(sym), mkOrdBox2(key)))(v);
             };
           };
         };
@@ -21341,7 +22358,7 @@
           return function(key) {
             return function(val) {
               return function(v) {
-                return insert12(new Tuple(reflectSymbol2(sym), mkOrdBox2(key)))(val)(v);
+                return insert13(new Tuple(reflectSymbol2(sym), mkOrdBox2(key)))(val)(v);
               };
             };
           };
@@ -21419,7 +22436,7 @@
   });
 
   // output/Halogen.VDom.Types/index.js
-  var map42 = /* @__PURE__ */ map(functorArray);
+  var map44 = /* @__PURE__ */ map(functorArray);
   var map119 = /* @__PURE__ */ map(functorTuple);
   var Text2 = /* @__PURE__ */ (function() {
     function Text3(value0) {
@@ -21532,11 +22549,11 @@
       }
       ;
       if (v2 instanceof Elem2) {
-        return new Elem2(v2.value0, v2.value1, v.value0(v2.value2), map42(go2)(v2.value3));
+        return new Elem2(v2.value0, v2.value1, v.value0(v2.value2), map44(go2)(v2.value3));
       }
       ;
       if (v2 instanceof Keyed) {
-        return new Keyed(v2.value0, v2.value1, v.value0(v2.value2), map42(map119(go2))(v2.value3));
+        return new Keyed(v2.value0, v2.value1, v.value0(v2.value2), map44(map119(go2))(v2.value3));
       }
       ;
       if (v2 instanceof Widget) {
@@ -21569,7 +22586,7 @@
     }
     return b2;
   }
-  function forEachE(a2, f) {
+  function forEachE2(a2, f) {
     for (var i2 = 0; i2 < a2.length; i2++) {
       f(a2[i2]);
     }
@@ -21636,7 +22653,7 @@
   function createTextNode2(s, doc) {
     return doc.createTextNode(s);
   }
-  function setTextContent2(s, n) {
+  function setTextContent(s, n) {
     n.textContent = s;
   }
   function createElement2(ns, name16, doc) {
@@ -21652,29 +22669,29 @@
       b2.insertBefore(a2, n);
     }
   }
-  function removeChild2(a2, b2) {
+  function removeChild(a2, b2) {
     if (b2 && a2.parentNode === b2) {
       b2.removeChild(a2);
     }
   }
-  function parentNode2(a2) {
+  function parentNode(a2) {
     return a2.parentNode;
   }
-  function setAttribute4(ns, attr4, val, el) {
+  function setAttribute(ns, attr4, val, el) {
     if (ns != null) {
       el.setAttributeNS(ns, attr4, val);
     } else {
       el.setAttribute(attr4, val);
     }
   }
-  function removeAttribute2(ns, attr4, el) {
+  function removeAttribute(ns, attr4, el) {
     if (ns != null) {
       el.removeAttributeNS(ns, attr4);
     } else {
       el.removeAttribute(attr4);
     }
   }
-  function hasAttribute2(ns, attr4, el) {
+  function hasAttribute(ns, attr4, el) {
     if (ns != null) {
       return el.hasAttributeNS(ns, attr4);
     } else {
@@ -21694,6 +22711,50 @@
   var unsafeFreeze2 = unsafeCoerce2;
   var pokeMutMap = unsafeSetAny;
   var newMutMap = newImpl;
+
+  // output/Web.DOM.Element/foreign.js
+  var getProp = function(name16) {
+    return function(doctype) {
+      return doctype[name16];
+    };
+  };
+  var _namespaceURI = getProp("namespaceURI");
+  var _prefix = getProp("prefix");
+  var localName = getProp("localName");
+  var tagName = getProp("tagName");
+
+  // output/Web.DOM.ParentNode/foreign.js
+  var getEffProp2 = function(name16) {
+    return function(node) {
+      return function() {
+        return node[name16];
+      };
+    };
+  };
+  var children = getEffProp2("children");
+  var _firstElementChild = getEffProp2("firstElementChild");
+  var _lastElementChild = getEffProp2("lastElementChild");
+  var childElementCount = getEffProp2("childElementCount");
+  function _querySelector(selector) {
+    return function(node) {
+      return function() {
+        return node.querySelector(selector);
+      };
+    };
+  }
+
+  // output/Web.DOM.ParentNode/index.js
+  var map45 = /* @__PURE__ */ map(functorEffect);
+  var querySelector = function(qs) {
+    var $2 = map45(toMaybe);
+    var $3 = _querySelector(qs);
+    return function($4) {
+      return $2($3($4));
+    };
+  };
+
+  // output/Web.DOM.Element/index.js
+  var toNode2 = unsafeCoerce2;
 
   // output/Halogen.VDom.DOM/index.js
   var $runtime_lazy7 = function(name16, moduleName, init3) {
@@ -21734,8 +22795,8 @@
   });
   var patchWidget = /* @__PURE__ */ $lazy_patchWidget(286);
   var haltText = function(v) {
-    var parent2 = parentNode2(v.node);
-    return removeChild2(v.node, parent2);
+    var parent2 = parentNode(v.node);
+    return removeChild(v.node, parent2);
   };
   var $lazy_patchText = /* @__PURE__ */ $runtime_lazy7("patchText", "Halogen.VDom.DOM", function() {
     return function(state3, vdom) {
@@ -21754,7 +22815,7 @@
             node: state3.node,
             value: vdom.value0
           };
-          setTextContent2(vdom.value0, state3.node);
+          setTextContent(vdom.value0, state3.node);
           return mkStep(new Step(state3.node, nextState, $lazy_patchText(89), haltText));
         }
         ;
@@ -21766,17 +22827,17 @@
   });
   var patchText = /* @__PURE__ */ $lazy_patchText(77);
   var haltKeyed = function(v) {
-    var parent2 = parentNode2(v.node);
-    removeChild2(v.node, parent2);
+    var parent2 = parentNode(v.node);
+    removeChild(v.node, parent2);
     forInE(v.children, function(v1, s) {
       return halt(s);
     });
     return halt(v.attrs);
   };
   var haltElem = function(v) {
-    var parent2 = parentNode2(v.node);
-    removeChild2(v.node, parent2);
-    forEachE(v.children, halt);
+    var parent2 = parentNode(v.node);
+    removeChild(v.node, parent2);
+    forEachE2(v.children, halt);
     return halt(v.attrs);
   };
   var eqElemSpec = function(ns1, v, ns2, v1) {
@@ -21923,7 +22984,7 @@
   };
   var buildKeyed = function(v, build, ns1, name1, as1, ch1) {
     var el = createElement2(toNullable(ns1), name1, v.document);
-    var node = toNode(el);
+    var node = toNode2(el);
     var onChild = function(v1, ix, v2) {
       var res = build(v2.value1);
       insertChildIx(ix, extract2(res), node);
@@ -21944,7 +23005,7 @@
   };
   var buildElem = function(v, build, ns1, name1, as1, ch1) {
     var el = createElement2(toNullable(ns1), name1, v.document);
-    var node = toNode(el);
+    var node = toNode2(el);
     var onChild = function(ix, child) {
       var res = build(child);
       insertChildIx(ix, extract2(res), node);
@@ -22111,9 +23172,9 @@
   var unsafeGetProperty = unsafeGetAny;
   var setProperty = unsafeSetAny;
   var removeProperty = function(key, el) {
-    var v = hasAttribute2(nullImpl, key, el);
+    var v = hasAttribute(nullImpl, key, el);
     if (v) {
-      return removeAttribute2(nullImpl, key, el);
+      return removeAttribute(nullImpl, key, el);
     }
     ;
     var v1 = typeOf(unsafeGetAny(key, el));
@@ -22160,7 +23221,7 @@
       var removeProp = function(prevEvents) {
         return function(v, v1) {
           if (v1 instanceof Attribute) {
-            return removeAttribute2(toNullable(v1.value0), v1.value1, el);
+            return removeAttribute(toNullable(v1.value0), v1.value1, el);
           }
           ;
           if (v1 instanceof Property) {
@@ -22202,7 +23263,7 @@
               return v2;
             }
             ;
-            setAttribute4(toNullable(v2.value0), v2.value1, v2.value2, el);
+            setAttribute(toNullable(v2.value0), v2.value1, v2.value2, el);
             return v2;
           }
           ;
@@ -22240,7 +23301,7 @@
       var applyProp = function(events) {
         return function(v, v1, v2) {
           if (v2 instanceof Attribute) {
-            setAttribute4(toNullable(v2.value0), v2.value1, v2.value2, el);
+            setAttribute(toNullable(v2.value0), v2.value1, v2.value2, el);
             return v2;
           }
           ;
@@ -22348,7 +23409,7 @@
   };
 
   // output/Control.Applicative.Free/index.js
-  var identity9 = /* @__PURE__ */ identity(categoryFn);
+  var identity12 = /* @__PURE__ */ identity(categoryFn);
   var Pure = /* @__PURE__ */ (function() {
     function Pure2(value0) {
       this.value0 = value0;
@@ -22391,7 +23452,7 @@
     return Lift.create;
   })();
   var goLeft = function(dictApplicative) {
-    var pure25 = pure(dictApplicative);
+    var pure26 = pure(dictApplicative);
     return function(fStack) {
       return function(valStack) {
         return function(nat) {
@@ -22399,7 +23460,7 @@
             return function(count) {
               if (func instanceof Pure) {
                 return new Tuple(new Cons({
-                  func: pure25(func.value0),
+                  func: pure26(func.value0),
                   count
                 }, fStack), valStack);
               }
@@ -22423,7 +23484,7 @@
     };
   };
   var goApply = function(dictApplicative) {
-    var apply7 = apply(dictApplicative.Apply0());
+    var apply8 = apply(dictApplicative.Apply0());
     return function(fStack) {
       return function(vals) {
         return function(gVal) {
@@ -22432,7 +23493,7 @@
           }
           ;
           if (fStack instanceof Cons) {
-            var gRes = apply7(fStack.value0.func)(gVal);
+            var gRes = apply8(fStack.value0.func)(gVal);
             var $31 = fStack.value0.count === 1;
             if ($31) {
               if (fStack.value1 instanceof Nil) {
@@ -22470,7 +23531,7 @@
   };
   var foldFreeAp = function(dictApplicative) {
     var goApply1 = goApply(dictApplicative);
-    var pure25 = pure(dictApplicative);
+    var pure26 = pure(dictApplicative);
     var goLeft1 = goLeft(dictApplicative);
     return function(nat) {
       return function(z) {
@@ -22479,7 +23540,7 @@
           var $tco_result;
           function $tco_loop(v) {
             if (v.value1.value0 instanceof Pure) {
-              var v1 = goApply1(v.value0)(v.value1.value1)(pure25(v.value1.value0.value0));
+              var v1 = goApply1(v.value0)(v.value1.value1)(pure26(v.value1.value0.value0));
               if (v1 instanceof Left) {
                 $tco_done = true;
                 return v1.value0;
@@ -22528,7 +23589,7 @@
     };
   };
   var retractFreeAp = function(dictApplicative) {
-    return foldFreeAp(dictApplicative)(identity9);
+    return foldFreeAp(dictApplicative)(identity12);
   };
   var applyFreeAp = {
     apply: function(fba) {
@@ -22569,8 +23630,8 @@
   var unsafeRefEq = reallyUnsafeRefEq;
 
   // output/Halogen.Subscription/index.js
-  var $$void7 = /* @__PURE__ */ $$void(functorEffect);
-  var bind11 = /* @__PURE__ */ bind(bindEffect);
+  var $$void8 = /* @__PURE__ */ $$void(functorEffect);
+  var bind14 = /* @__PURE__ */ bind(bindEffect);
   var append11 = /* @__PURE__ */ append(semigroupArray);
   var traverse_3 = /* @__PURE__ */ traverse_(applicativeEffect);
   var traverse_1 = /* @__PURE__ */ traverse_3(foldableArray);
@@ -22580,7 +23641,7 @@
   var subscribe = function(v) {
     return function(k) {
       return v(function($76) {
-        return $$void7(k($76));
+        return $$void8(k($76));
       });
     };
   };
@@ -22601,7 +23662,7 @@
         };
       },
       listener: function(a2) {
-        return bind11(read(subscribers))(traverse_1(function(k) {
+        return bind14(read(subscribers))(traverse_1(function(k) {
           return k(a2);
         }));
       }
@@ -22707,18 +23768,18 @@
     };
     return Fork2;
   })();
-  var Join = /* @__PURE__ */ (function() {
-    function Join2(value0, value1) {
+  var Join2 = /* @__PURE__ */ (function() {
+    function Join3(value0, value1) {
       this.value0 = value0;
       this.value1 = value1;
     }
     ;
-    Join2.create = function(value0) {
+    Join3.create = function(value0) {
       return function(value1) {
-        return new Join2(value0, value1);
+        return new Join3(value0, value1);
       };
     };
-    return Join2;
+    return Join3;
   })();
   var Kill = /* @__PURE__ */ (function() {
     function Kill2(value0, value1) {
@@ -22903,11 +23964,11 @@
   };
 
   // output/Halogen.Component/index.js
-  var voidLeft2 = /* @__PURE__ */ voidLeft(functorHalogenM);
+  var voidLeft3 = /* @__PURE__ */ voidLeft(functorHalogenM);
   var traverse_4 = /* @__PURE__ */ traverse_(applicativeHalogenM)(foldableMaybe);
-  var map43 = /* @__PURE__ */ map(functorHalogenM);
-  var pure11 = /* @__PURE__ */ pure(applicativeHalogenM);
-  var lookup16 = /* @__PURE__ */ lookup15();
+  var map46 = /* @__PURE__ */ map(functorHalogenM);
+  var pure14 = /* @__PURE__ */ pure(applicativeHalogenM);
+  var lookup17 = /* @__PURE__ */ lookup16();
   var pop3 = /* @__PURE__ */ pop2();
   var insert11 = /* @__PURE__ */ insert10();
   var ComponentSlot = /* @__PURE__ */ (function() {
@@ -22935,24 +23996,24 @@
   var mkEval = function(args) {
     return function(v) {
       if (v instanceof Initialize) {
-        return voidLeft2(traverse_4(args.handleAction)(args.initialize))(v.value0);
+        return voidLeft3(traverse_4(args.handleAction)(args.initialize))(v.value0);
       }
       ;
       if (v instanceof Finalize) {
-        return voidLeft2(traverse_4(args.handleAction)(args.finalize))(v.value0);
+        return voidLeft3(traverse_4(args.handleAction)(args.finalize))(v.value0);
       }
       ;
       if (v instanceof Receive) {
-        return voidLeft2(traverse_4(args.handleAction)(args.receive(v.value0)))(v.value1);
+        return voidLeft3(traverse_4(args.handleAction)(args.receive(v.value0)))(v.value1);
       }
       ;
       if (v instanceof Action2) {
-        return voidLeft2(args.handleAction(v.value0))(v.value1);
+        return voidLeft3(args.handleAction(v.value0))(v.value1);
       }
       ;
       if (v instanceof Query) {
         return unCoyoneda(function(g) {
-          var $45 = map43(maybe(v.value1(unit))(g));
+          var $45 = map46(maybe(v.value1(unit))(g));
           return function($46) {
             return $45(args.handleQuery($46));
           };
@@ -22966,8 +24027,8 @@
   var mkComponent = unsafeCoerce2;
   var defaultEval = /* @__PURE__ */ (function() {
     return {
-      handleAction: $$const(pure11(unit)),
-      handleQuery: $$const(pure11(Nothing.value)),
+      handleAction: $$const(pure14(unit)),
+      handleQuery: $$const(pure14(Nothing.value)),
       receive: $$const(Nothing.value),
       initialize: Nothing.value,
       finalize: Nothing.value
@@ -22975,13 +24036,13 @@
   })();
   var componentSlot = function() {
     return function(dictIsSymbol) {
-      var lookup19 = lookup16(dictIsSymbol);
+      var lookup110 = lookup17(dictIsSymbol);
       var pop12 = pop3(dictIsSymbol);
-      var insert15 = insert11(dictIsSymbol);
+      var insert16 = insert11(dictIsSymbol);
       return function(dictOrd) {
-        var lookup26 = lookup19(dictOrd);
+        var lookup26 = lookup110(dictOrd);
         var pop22 = pop12(dictOrd);
-        var insert23 = insert15(dictOrd);
+        var insert23 = insert16(dictOrd);
         return function(label5) {
           return function(p2) {
             return function(comp) {
@@ -23005,9 +24066,9 @@
   };
 
   // output/Halogen.HTML.Elements/index.js
-  var pure13 = /* @__PURE__ */ pure(applicativeMaybe);
+  var pure15 = /* @__PURE__ */ pure(applicativeMaybe);
   var elementNS = function($15) {
-    return element(pure13($15));
+    return element(pure15($15));
   };
   var element2 = /* @__PURE__ */ (function() {
     return element(Nothing.value);
@@ -23075,18 +24136,18 @@
   })();
 
   // output/Gallery.FlowPage/index.js
-  var nub5 = /* @__PURE__ */ nub(ordUnitWorth);
-  var map44 = /* @__PURE__ */ map(functorArray);
+  var nub6 = /* @__PURE__ */ nub(ordUnitWorth);
+  var map47 = /* @__PURE__ */ map(functorArray);
   var niceWorthFor2 = /* @__PURE__ */ niceWorthFor(ordString);
   var append20 = /* @__PURE__ */ append(semigroupArray);
-  var mapFlipped7 = /* @__PURE__ */ mapFlipped(functorMaybe);
-  var bind13 = /* @__PURE__ */ bind(bindMaybe);
-  var pure14 = /* @__PURE__ */ pure(applicativeEffect);
+  var mapFlipped9 = /* @__PURE__ */ mapFlipped(functorMaybe);
+  var bind15 = /* @__PURE__ */ bind(bindMaybe);
+  var pure16 = /* @__PURE__ */ pure(applicativeEffect);
   var map120 = /* @__PURE__ */ map(functorMaybe);
-  var discard3 = /* @__PURE__ */ discard(discardUnit);
-  var bind14 = /* @__PURE__ */ bind(bindHalogenM);
-  var pure15 = /* @__PURE__ */ pure(applicativeHalogenM);
-  var discard22 = /* @__PURE__ */ discard3(bindHalogenM);
+  var discard4 = /* @__PURE__ */ discard(discardUnit);
+  var bind16 = /* @__PURE__ */ bind(bindHalogenM);
+  var pure17 = /* @__PURE__ */ pure(applicativeHalogenM);
+  var discard22 = /* @__PURE__ */ discard4(bindHalogenM);
   var modify_4 = /* @__PURE__ */ modify_2(monadStateHalogenM);
   var get5 = /* @__PURE__ */ get(monadStateHalogenM);
   var EnergyPicture = /* @__PURE__ */ (function() {
@@ -23141,7 +24202,7 @@
     return SetWorthStep2;
   })();
   var worthSteps = function(rows4) {
-    return nub5(map44(function(most) {
+    return nub6(map47(function(most) {
       return niceWorthFor2(most)(abacusLinks(rows4));
     })([20, 60, 150, 400]));
   };
@@ -23223,7 +24284,7 @@
   }];
   var choiceAt = function(step3) {
     return function(rows4) {
-      return mapFlipped7(index(worthSteps(rows4))(step3))(function(worth) {
+      return mapFlipped9(index(worthSteps(rows4))(step3))(function(worth) {
         return {
           worth,
           tally: (function() {
@@ -23246,8 +24307,8 @@
       var draw = function(selector) {
         return function(step3) {
           return function(rows4) {
-            var v = bind13(rows4)(function(known) {
-              return mapFlipped7(choiceAt(step3)(known))(function(choice) {
+            var v = bind15(rows4)(function(known) {
+              return mapFlipped9(choiceAt(step3)(known))(function(choice) {
                 return renderAbacus(selector)(choice)(known);
               });
             });
@@ -23256,7 +24317,7 @@
             }
             ;
             if (v instanceof Nothing) {
-              return pure14(unit);
+              return pure16(unit);
             }
             ;
             throw new Error("Failed pattern match at Gallery.FlowPage (line 362, column 29 - line 364, column 25): " + [v.constructor.name]);
@@ -23299,14 +24360,14 @@
     var liftEffect8 = liftEffect(monadEffectHalogenM(dictMonadAff.MonadEffect0()));
     return function(v) {
       if (v instanceof Initialize2) {
-        return bind14(liftAff2(loadSankeyData))(function(sankeyResult) {
+        return bind16(liftAff2(loadSankeyData))(function(sankeyResult) {
           return handleAction(dictMonadAff)(new SankeyLoaded(sankeyResult));
         });
       }
       ;
       if (v instanceof SankeyLoaded) {
         if (v.value0 instanceof Left) {
-          return pure15(unit);
+          return pure17(unit);
         }
         ;
         if (v.value0 instanceof Right) {
@@ -23331,7 +24392,7 @@
       }
       ;
       if (v instanceof RenderLayouts) {
-        return bind14(get5)(function(state3) {
+        return bind16(get5)(function(state3) {
           return liftEffect8(renderFlowLayouts(state3));
         });
       }
@@ -23370,7 +24431,7 @@
           ;
           throw new Error("Failed pattern match at Gallery.FlowPage (line 339, column 5 - line 341, column 53): " + [v.value0.constructor.name]);
         })())(function() {
-          return bind14(get5)(function(state3) {
+          return bind16(get5)(function(state3) {
             return liftEffect8(renderAbacus2(v.value0)(state3));
           });
         });
@@ -23380,7 +24441,7 @@
     };
   };
   var worthLine = function(card) {
-    var v = bind13(card.rows)(choiceAt(card.step));
+    var v = bind15(card.rows)(choiceAt(card.step));
     if (v instanceof Nothing) {
       return "";
     }
@@ -23402,7 +24463,7 @@
     throw new Error("Failed pattern match at Gallery.FlowPage (line 269, column 18 - line 276, column 91): " + [v.constructor.name]);
   };
   var renderAbacusCard = function(card) {
-    return div4([class_2("ribbon-card")])(append20([div4([class_2("ribbon-card-header")])([h3_([text5(card.title)]), span4([class_2("ribbon-topology-badge topology-" + card.badge)])([text5(card.badge)])])])(append20(map44(function(words) {
+    return div4([class_2("ribbon-card")])(append20([div4([class_2("ribbon-card-header")])([h3_([text5(card.title)]), span4([class_2("ribbon-topology-badge topology-" + card.badge)])([text5(card.badge)])])])(append20(map47(function(words) {
       return p([class_2("ribbon-card-description")])([text5(words)]);
     })(card.description))([p([class_2("abacus-worth")])([text5(worthLine(card))]), div4([class_2("masonry-controls abacus-controls")])(append20([span4([class_2("masonry-label")])([text5("One unit is:")])])(mapWithIndex2(worthButton(card))(fromMaybe([])(map120(worthSteps)(card.rows))))), div4([class_2("ribbon-viewport abacus-viewport"), id3(card.viewportId)])([])])));
   };
@@ -23450,16 +24511,16 @@
   var getChildren_ = (node) => node.children || null;
 
   // output/Gallery.Data/index.js
-  var pure16 = /* @__PURE__ */ pure(applicativeAff);
-  var fromFoldable21 = /* @__PURE__ */ fromFoldable3(foldableArray);
-  var map45 = /* @__PURE__ */ map(functorArray);
+  var pure18 = /* @__PURE__ */ pure(applicativeAff);
+  var fromFoldable27 = /* @__PURE__ */ fromFoldable3(foldableArray);
+  var map48 = /* @__PURE__ */ map(functorArray);
   var loadFlareData = /* @__PURE__ */ bind(bindAff)(/* @__PURE__ */ get4(string)("./data/flare-2.json"))(function(response) {
     if (response instanceof Left) {
-      return pure16(new Left("Failed to load flare data: " + printError(response.value0)));
+      return pure18(new Left("Failed to load flare data: " + printError(response.value0)));
     }
     ;
     if (response instanceof Right) {
-      return pure16(new Right(parseFlareJson(response.value0.body)));
+      return pure18(new Right(parseFlareJson(response.value0.body)));
     }
     ;
     throw new Error("Failed pattern match at Gallery.Data (line 49, column 3 - line 51, column 57): " + [response.constructor.name]);
@@ -23487,7 +24548,7 @@
           }
           ;
           if (childrenMaybe instanceof Just) {
-            return fromFoldable21(map45(go2(path))(childrenMaybe.value0));
+            return fromFoldable27(map48(go2(path))(childrenMaybe.value0));
           }
           ;
           throw new Error("Failed pattern match at Gallery.Data (line 66, column 22 - line 68, column 73): " + [childrenMaybe.constructor.name]);
@@ -23525,7 +24586,7 @@
           }
           ;
           if (childrenMaybe instanceof Just) {
-            return new Just(map45(go2(path))(childrenMaybe.value0));
+            return new Just(map48(go2(path))(childrenMaybe.value0));
           }
           ;
           throw new Error("Failed pattern match at Gallery.Data (line 106, column 14 - line 108, column 65): " + [childrenMaybe.constructor.name]);
@@ -23569,7 +24630,7 @@
           }
           ;
           if (childrenMaybe instanceof Just) {
-            return new Just(map45(go2(path))(childrenMaybe.value0));
+            return new Just(map48(go2(path))(childrenMaybe.value0));
           }
           ;
           throw new Error("Failed pattern match at Gallery.Data (line 84, column 14 - line 86, column 65): " + [childrenMaybe.constructor.name]);
@@ -23796,12 +24857,12 @@
   };
 
   // output/Gallery.HierarchyPage/index.js
-  var pure17 = /* @__PURE__ */ pure(applicativeEffect);
-  var discard4 = /* @__PURE__ */ discard(discardUnit);
-  var mapFlipped8 = /* @__PURE__ */ mapFlipped(functorArray);
-  var bind15 = /* @__PURE__ */ bind(bindHalogenM);
+  var pure19 = /* @__PURE__ */ pure(applicativeEffect);
+  var discard5 = /* @__PURE__ */ discard(discardUnit);
+  var mapFlipped10 = /* @__PURE__ */ mapFlipped(functorArray);
+  var bind17 = /* @__PURE__ */ bind(bindHalogenM);
   var modify_5 = /* @__PURE__ */ modify_2(monadStateHalogenM);
-  var discard23 = /* @__PURE__ */ discard4(bindHalogenM);
+  var discard23 = /* @__PURE__ */ discard5(bindHalogenM);
   var get6 = /* @__PURE__ */ get(monadStateHalogenM);
   var Initialize3 = /* @__PURE__ */ (function() {
     function Initialize16() {
@@ -23887,7 +24948,7 @@
   };
   var renderHATSLayouts = function(state3) {
     if (state3.flareData instanceof Nothing) {
-      return pure17(unit);
+      return pure19(unit);
     }
     ;
     if (state3.flareData instanceof Just) {
@@ -23912,14 +24973,14 @@
     return div4([class_2("layout-card"), attr3("data-layout")(layoutTypeAttr(layoutType))])([div4([class_2("circle-viewport"), id3(hatsContainerId(layoutType))])([]), div4([class_2("layout-label")])([h3_([text5(info2.name)]), p_([text5(info2.description)])])]);
   };
   var render4 = function(_state) {
-    return div4([class_2("gallery-container")])([renderHeader2, div4([class_2("gallery-grid hierarchy-grid")])(mapFlipped8(hierarchyLayouts)(renderLayoutCard)), renderFooter2]);
+    return div4([class_2("gallery-container")])([renderHeader2, div4([class_2("gallery-grid hierarchy-grid")])(mapFlipped10(hierarchyLayouts)(renderLayoutCard)), renderFooter2]);
   };
   var handleAction2 = function(dictMonadAff) {
     var liftAff2 = liftAff(monadAffHalogenM(dictMonadAff));
     var liftEffect8 = liftEffect(monadEffectHalogenM(dictMonadAff.MonadEffect0()));
     return function(v) {
       if (v instanceof Initialize3) {
-        return bind15(liftAff2(loadFlareData))(function(flareResult) {
+        return bind17(liftAff2(loadFlareData))(function(flareResult) {
           return handleAction2(dictMonadAff)(new DataLoaded(flareResult));
         });
       }
@@ -23968,7 +25029,7 @@
       }
       ;
       if (v instanceof RenderLayouts2) {
-        return bind15(get6)(function(state3) {
+        return bind17(get6)(function(state3) {
           return liftEffect8(renderHATSLayouts(state3));
         });
       }
@@ -24023,14 +25084,14 @@
   var max18 = /* @__PURE__ */ max(ordInt);
   var div12 = /* @__PURE__ */ div(euclideanRingInt);
   var mod7 = /* @__PURE__ */ mod(euclideanRingInt);
-  var map46 = /* @__PURE__ */ map(functorArray);
+  var map49 = /* @__PURE__ */ map(functorArray);
   var min12 = /* @__PURE__ */ min(ordInt);
   var sum4 = /* @__PURE__ */ sum(foldableArray)(semiringNumber);
   var map121 = /* @__PURE__ */ map(functorMaybe);
   var sortWith5 = /* @__PURE__ */ sortWith(ordInt);
   var compare7 = /* @__PURE__ */ compare(ordNumber);
-  var bind16 = /* @__PURE__ */ bind(bindMaybe);
-  var pure18 = /* @__PURE__ */ pure(applicativeMaybe);
+  var bind18 = /* @__PURE__ */ bind(bindMaybe);
+  var pure20 = /* @__PURE__ */ pure(applicativeMaybe);
   var sortWith13 = /* @__PURE__ */ sortWith(ordNumber);
   var waterfall = function(barWidth) {
     return function(gap) {
@@ -24132,7 +25193,7 @@
           var area2 = usableArea(vp);
           var actualLanes = max18(1)(numLanes);
           var laneHeight = (area2.height - gap * toNumber(max18(0)(actualLanes - 1 | 0))) / toNumber(actualLanes);
-          return map46(function(item) {
+          return map49(function(item) {
             var x2 = area2.x + item.start * area2.width;
             var w = (item.end - item.start) * area2.width;
             var lane = max18(0)(min12(actualLanes - 1 | 0)(item.lane));
@@ -24410,7 +25471,7 @@
     return function(gap) {
       return function(vp) {
         return function(widths) {
-          return shelf(gap)(vp)(map46(function(w) {
+          return shelf(gap)(vp)(map49(function(w) {
             return {
               width: w,
               height: itemHeight
@@ -24613,7 +25674,7 @@
           var sorted = sortWith5(function(v) {
             return v.index;
           })(laidOut2.rects);
-          return map46(function(v) {
+          return map49(function(v) {
             return v.rect;
           })(sorted);
         };
@@ -24743,7 +25804,7 @@
               return function(ph) {
                 var newY = py + ph;
                 var itemRight = px + pw;
-                var updated = concat(map46(function(seg) {
+                var updated = concat(map49(function(seg) {
                   var segRight = seg.x + seg.segWidth;
                   var overlaps = seg.x < itemRight && segRight > px;
                   if (overlaps) {
@@ -24784,8 +25845,8 @@
                   return function(seg) {
                     var v = last(acc);
                     if (v instanceof Just && (v.value0.y === seg.y && v.value0.x + v.value0.segWidth === seg.x)) {
-                      return fromMaybe(acc)(bind16(init(acc))(function(init3) {
-                        return pure18(append21(init3)([{
+                      return fromMaybe(acc)(bind18(init(acc))(function(init3) {
+                        return pure20(append21(init3)([{
                           y: v.value0.y,
                           x: v.value0.x,
                           segWidth: v.value0.segWidth + seg.segWidth
@@ -24856,17 +25917,17 @@
       var reordered = sortWith5(function(v) {
         return v.origIdx;
       })(packResult.placed);
-      return map46(function(v) {
+      return map49(function(v) {
         return v.rect;
       })(reordered);
     };
   };
 
   // output/Gallery.LandingPage/index.js
-  var discard5 = /* @__PURE__ */ discard(discardUnit);
-  var bind17 = /* @__PURE__ */ bind(bindHalogenM);
-  var discard24 = /* @__PURE__ */ discard5(bindHalogenM);
-  var pure19 = /* @__PURE__ */ pure(applicativeHalogenM);
+  var discard6 = /* @__PURE__ */ discard(discardUnit);
+  var bind19 = /* @__PURE__ */ bind(bindHalogenM);
+  var discard24 = /* @__PURE__ */ discard6(bindHalogenM);
+  var pure110 = /* @__PURE__ */ pure(applicativeHalogenM);
   var modify_6 = /* @__PURE__ */ modify_2(monadStateHalogenM);
   var get7 = /* @__PURE__ */ get(monadStateHalogenM);
   var mod8 = /* @__PURE__ */ mod(euclideanRingInt);
@@ -25022,11 +26083,11 @@
     var liftEffect8 = liftEffect(monadEffectHalogenM(dictMonadAff.MonadEffect0()));
     return function(v) {
       if (v instanceof Initialize4) {
-        return bind17(liftAff2(loadFlareData))(function(flareResult) {
+        return bind19(liftAff2(loadFlareData))(function(flareResult) {
           return discard24(handleAction3(dictMonadAff)(new FlareLoaded(flareResult)))(function() {
-            return bind17(liftAff2(loadSankeyData))(function(sankeyResult) {
+            return bind19(liftAff2(loadSankeyData))(function(sankeyResult) {
               return discard24(handleAction3(dictMonadAff)(new SankeyLoaded2(sankeyResult)))(function() {
-                return bind17(liftAff2(loadMatrixData))(function(matrixResult) {
+                return bind19(liftAff2(loadMatrixData))(function(matrixResult) {
                   return handleAction3(dictMonadAff)(new MatrixLoaded(matrixResult));
                 });
               });
@@ -25037,7 +26098,7 @@
       ;
       if (v instanceof FlareLoaded) {
         if (v.value0 instanceof Left) {
-          return pure19(unit);
+          return pure110(unit);
         }
         ;
         if (v.value0 instanceof Right) {
@@ -25062,7 +26123,7 @@
       ;
       if (v instanceof SankeyLoaded2) {
         if (v.value0 instanceof Left) {
-          return pure19(unit);
+          return pure110(unit);
         }
         ;
         if (v.value0 instanceof Right) {
@@ -25087,7 +26148,7 @@
       ;
       if (v instanceof MatrixLoaded) {
         if (v.value0 instanceof Left) {
-          return pure19(unit);
+          return pure110(unit);
         }
         ;
         if (v.value0 instanceof Right) {
@@ -25111,7 +26172,7 @@
       }
       ;
       if (v instanceof RenderPreviews) {
-        return bind17(get7)(function(state3) {
+        return bind19(get7)(function(state3) {
           return liftEffect8(renderPreviews(state3));
         });
       }
@@ -25161,8 +26222,8 @@
   var random = Math.random;
 
   // output/Gallery.BinPackDemo/index.js
-  var traverse4 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
-  var bind18 = /* @__PURE__ */ bind(bindHalogenM);
+  var traverse3 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
+  var bind110 = /* @__PURE__ */ bind(bindHalogenM);
   var modify_7 = /* @__PURE__ */ modify_2(monadStateHalogenM);
   var mod9 = /* @__PURE__ */ mod(euclideanRingInt);
   var show14 = /* @__PURE__ */ show(showNumber);
@@ -25198,7 +26259,7 @@
     };
   };
   var generateItems = function(n) {
-    return traverse4(function(v) {
+    return traverse3(function(v) {
       return function __do4() {
         var rw = random();
         var rh = random();
@@ -25210,7 +26271,7 @@
     })(replicate(n)(unit));
   };
   var generateLayout = function(dictMonadEffect) {
-    return bind18(liftEffect(monadEffectHalogenM(dictMonadEffect))(generateItems(18)))(function(items2) {
+    return bind110(liftEffect(monadEffectHalogenM(dictMonadEffect))(generateItems(18)))(function(items2) {
       var vp = viewport(600)(600);
       var rects = binPack(vp)(items2);
       return modify_7(function(v) {
@@ -25295,12 +26356,12 @@
   // output/Gallery.CalendarGridDemo/index.js
   var show15 = /* @__PURE__ */ show(showNumber);
   var show16 = /* @__PURE__ */ show(showInt);
-  var bind19 = /* @__PURE__ */ bind(bindHalogenM);
+  var bind20 = /* @__PURE__ */ bind(bindHalogenM);
   var get8 = /* @__PURE__ */ get(monadStateHalogenM);
   var modify_8 = /* @__PURE__ */ modify_2(monadStateHalogenM);
-  var discard6 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
+  var discard7 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
   var append23 = /* @__PURE__ */ append(semigroupArray);
-  var mapFlipped9 = /* @__PURE__ */ mapFlipped(functorArray);
+  var mapFlipped11 = /* @__PURE__ */ mapFlipped(functorArray);
   var Initialize6 = /* @__PURE__ */ (function() {
     function Initialize16() {
     }
@@ -25352,7 +26413,7 @@
     };
   };
   var generateLayout2 = function(dictMonadEffect) {
-    return bind19(get8)(function(state3) {
+    return bind20(get8)(function(state3) {
       var vp = viewport(700)(500);
       var rects = calendarGrid(state3.offset)(state3.numDays)(4)(vp);
       return modify_8(function(v) {
@@ -25377,7 +26438,7 @@
       }
       ;
       if (v instanceof SetOffset) {
-        return discard6(modify_8(function(v1) {
+        return discard7(modify_8(function(v1) {
           var $30 = {};
           for (var $31 in v1) {
             if ({}.hasOwnProperty.call(v1, $31)) {
@@ -25394,7 +26455,7 @@
       }
       ;
       if (v instanceof SetDays) {
-        return discard6(modify_8(function(v1) {
+        return discard7(modify_8(function(v1) {
           var $34 = {};
           for (var $35 in v1) {
             if ({}.hasOwnProperty.call(v1, $35)) {
@@ -25428,7 +26489,7 @@
     };
   };
   var renderControls2 = function(state3) {
-    return div4([class_2("masonry-controls")])(append23([span4([class_2("masonry-label")])([text5("Starts on:")])])(append23(mapFlipped9(range2(0)(6))(function(d2) {
+    return div4([class_2("masonry-controls")])(append23([span4([class_2("masonry-label")])([text5("Starts on:")])])(append23(mapFlipped11(range2(0)(6))(function(d2) {
       return button([classes(append23(["masonry-btn"])((function() {
         var $39 = d2 === state3.offset;
         if ($39) {
@@ -25472,11 +26533,11 @@
   // output/Gallery.JustifiedDemo/index.js
   var append24 = /* @__PURE__ */ append(semigroupArray);
   var show17 = /* @__PURE__ */ show(showNumber);
-  var traverse5 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
-  var bind110 = /* @__PURE__ */ bind(bindHalogenM);
+  var traverse4 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
+  var bind111 = /* @__PURE__ */ bind(bindHalogenM);
   var get9 = /* @__PURE__ */ get(monadStateHalogenM);
   var modify_9 = /* @__PURE__ */ modify_2(monadStateHalogenM);
-  var discard7 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
+  var discard8 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
   var mod10 = /* @__PURE__ */ mod(euclideanRingInt);
   var foldl17 = /* @__PURE__ */ foldl(foldableArray);
   var max20 = /* @__PURE__ */ max(ordNumber);
@@ -25537,7 +26598,7 @@
     })])([text5("Regenerate")])]);
   };
   var generateAspectRatios = function(n) {
-    return traverse5(function(v) {
+    return traverse4(function(v) {
       return function __do4() {
         var r2 = random();
         return 0.5 + r2 * 2;
@@ -25546,8 +26607,8 @@
   };
   var generateLayout3 = function(dictMonadEffect) {
     var liftEffect8 = liftEffect(monadEffectHalogenM(dictMonadEffect));
-    return bind110(get9)(function(state3) {
-      return bind110(liftEffect8(generateAspectRatios(15)))(function(aspects) {
+    return bind111(get9)(function(state3) {
+      return bind111(liftEffect8(generateAspectRatios(15)))(function(aspects) {
         var vp = viewport(800)(600);
         var rects = justified(state3.targetHeight)(6)(vp)(aspects);
         return modify_9(function(v) {
@@ -25577,7 +26638,7 @@
       }
       ;
       if (v instanceof SetTargetHeight) {
-        return discard7(modify_9(function(v1) {
+        return discard8(modify_9(function(v1) {
           var $39 = {};
           for (var $40 in v1) {
             if ({}.hasOwnProperty.call(v1, $40)) {
@@ -25648,17 +26709,17 @@
   };
 
   // output/Gallery.MasonryDemo/index.js
-  var traverse6 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
-  var map47 = /* @__PURE__ */ map(functorArray);
-  var bind111 = /* @__PURE__ */ bind(bindHalogenM);
+  var traverse5 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
+  var map50 = /* @__PURE__ */ map(functorArray);
+  var bind112 = /* @__PURE__ */ bind(bindHalogenM);
   var get10 = /* @__PURE__ */ get(monadStateHalogenM);
   var modify_10 = /* @__PURE__ */ modify_2(monadStateHalogenM);
-  var discard8 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
+  var discard9 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
   var mod11 = /* @__PURE__ */ mod(euclideanRingInt);
   var show18 = /* @__PURE__ */ show(showNumber);
   var foldl18 = /* @__PURE__ */ foldl(foldableArray);
   var max21 = /* @__PURE__ */ max(ordNumber);
-  var mapFlipped10 = /* @__PURE__ */ mapFlipped(functorArray);
+  var mapFlipped12 = /* @__PURE__ */ mapFlipped(functorArray);
   var append110 = /* @__PURE__ */ append(semigroupArray);
   var show19 = /* @__PURE__ */ show(showInt);
   var Initialize8 = /* @__PURE__ */ (function() {
@@ -25700,18 +26761,18 @@
   };
   var generateHeights = function(n) {
     return function __do4() {
-      var randoms = traverse6(function(v) {
+      var randoms = traverse5(function(v) {
         return random;
       })(replicate(n)(unit))();
-      return map47(function(r2) {
+      return map50(function(r2) {
         return 40 + r2 * 160;
       })(randoms);
     };
   };
   var generateLayout4 = function(dictMonadEffect) {
     var liftEffect8 = liftEffect(monadEffectHalogenM(dictMonadEffect));
-    return bind111(get10)(function(state3) {
-      return bind111(liftEffect8(generateHeights(25)))(function(heights) {
+    return bind112(get10)(function(state3) {
+      return bind112(liftEffect8(generateHeights(25)))(function(heights) {
         var vp = viewport(800)(600);
         var rects = masonry(state3.columns)(8)(vp)(heights);
         return modify_10(function(v) {
@@ -25741,7 +26802,7 @@
       }
       ;
       if (v instanceof SetColumns) {
-        return discard8(modify_10(function(v1) {
+        return discard9(modify_10(function(v1) {
           var $41 = {};
           for (var $42 in v1) {
             if ({}.hasOwnProperty.call(v1, $42)) {
@@ -25795,7 +26856,7 @@
     return div4([class_2("masonry-viewport")])([svgElem5([attr3("viewBox")(vb), attr3("preserveAspectRatio")("xMidYMin meet"), attr3("width")("100%")])(mapWithIndex2(renderRect3)(state3.rects))]);
   };
   var colButtons = function(currentCols) {
-    return mapFlipped10(range2(2)(5))(function(n) {
+    return mapFlipped12(range2(2)(5))(function(n) {
       return button([classes(append110(["masonry-btn"])((function() {
         var $47 = n === currentCols;
         if ($47) {
@@ -25832,11 +26893,11 @@
 
   // output/Gallery.ShelfDemo/index.js
   var append25 = /* @__PURE__ */ append(semigroupArray);
-  var traverse7 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
-  var bind112 = /* @__PURE__ */ bind(bindHalogenM);
+  var traverse6 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
+  var bind113 = /* @__PURE__ */ bind(bindHalogenM);
   var get11 = /* @__PURE__ */ get(monadStateHalogenM);
   var modify_11 = /* @__PURE__ */ modify_2(monadStateHalogenM);
-  var discard9 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
+  var discard10 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
   var mod12 = /* @__PURE__ */ mod(euclideanRingInt);
   var show20 = /* @__PURE__ */ show(showNumber);
   var foldl19 = /* @__PURE__ */ foldl(foldableArray);
@@ -25927,7 +26988,7 @@
     };
   };
   var generateWidths = function(n) {
-    return traverse7(function(v) {
+    return traverse6(function(v) {
       return function __do4() {
         var r2 = random();
         return 60 + r2 * 140;
@@ -25935,7 +26996,7 @@
     })(replicate(n)(unit));
   };
   var generateSizedItems = function(n) {
-    return traverse7(function(v) {
+    return traverse6(function(v) {
       return function __do4() {
         var rw = random();
         var rh = random();
@@ -25948,9 +27009,9 @@
   };
   var generateLayout5 = function(dictMonadEffect) {
     var liftEffect8 = liftEffect(monadEffectHalogenM(dictMonadEffect));
-    return bind112(get11)(function(state3) {
+    return bind113(get11)(function(state3) {
       var vp = viewport(800)(600);
-      return bind112(liftEffect8((function() {
+      return bind113(liftEffect8((function() {
         if (state3.mode instanceof VariedSizes) {
           return function __do4() {
             var items2 = generateSizedItems(20)();
@@ -25994,7 +27055,7 @@
       }
       ;
       if (v instanceof SetMode) {
-        return discard9(modify_11(function(v1) {
+        return discard10(modify_11(function(v1) {
           var $44 = {};
           for (var $45 in v1) {
             if ({}.hasOwnProperty.call(v1, $45)) {
@@ -26070,11 +27131,11 @@
   var show21 = /* @__PURE__ */ show(showNumber);
   var foldl20 = /* @__PURE__ */ foldl(foldableArray);
   var max23 = /* @__PURE__ */ max(ordNumber);
-  var map48 = /* @__PURE__ */ map(functorArray);
-  var bind20 = /* @__PURE__ */ bind(bindHalogenM);
+  var map51 = /* @__PURE__ */ map(functorArray);
+  var bind21 = /* @__PURE__ */ bind(bindHalogenM);
   var get12 = /* @__PURE__ */ get(monadStateHalogenM);
   var modify_12 = /* @__PURE__ */ modify_2(monadStateHalogenM);
-  var discard10 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
+  var discard11 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
   var Vertical = /* @__PURE__ */ (function() {
     function Vertical2() {
     }
@@ -26190,7 +27251,7 @@
     var svgH = max23(100)(bounds.maxY);
     var svgW = max23(100)(bounds.maxX);
     var vb = "0 0 " + (show21(svgW) + (" " + show21(svgH)));
-    return div4([class_2("masonry-viewport")])([svgElem7([attr3("viewBox")(vb), attr3("preserveAspectRatio")("xMidYMin meet"), attr3("width")("100%")])(concat(map48(mapWithIndex2(renderRect5))(state3.groups)))]);
+    return div4([class_2("masonry-viewport")])([svgElem7([attr3("viewBox")(vb), attr3("preserveAspectRatio")("xMidYMin meet"), attr3("width")("100%")])(concat(map51(mapWithIndex2(renderRect5))(state3.groups)))]);
   };
   var render11 = function(state3) {
     return div4([class_2("pattern-demo")])([renderHeader9, renderControls6(state3.variant), renderViewport6(state3)]);
@@ -26205,7 +27266,7 @@
     return [[20, -10, 15, -5], [-15, 30, -10, 8], [10, -25, 20, -12], [-8, 15, -20, 25]];
   })();
   var generateLayout6 = function(dictMonadEffect) {
-    return bind20(get12)(function(state3) {
+    return bind21(get12)(function(state3) {
       var vp = viewport(800)(400);
       var groups = (function() {
         if (state3.variant instanceof Vertical) {
@@ -26244,7 +27305,7 @@
       }
       ;
       if (v instanceof SetVariant) {
-        return discard10(modify_12(function(v2) {
+        return discard11(modify_12(function(v2) {
           var $38 = {};
           for (var $39 in v2) {
             if ({}.hasOwnProperty.call(v2, $39)) {
@@ -26279,16 +27340,16 @@
 
   // output/Gallery.SwimlaneDemo/index.js
   var append27 = /* @__PURE__ */ append(semigroupArray);
-  var mapFlipped11 = /* @__PURE__ */ mapFlipped(functorArray);
-  var show22 = /* @__PURE__ */ show(showInt);
-  var traverse8 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
+  var mapFlipped13 = /* @__PURE__ */ mapFlipped(functorArray);
+  var show23 = /* @__PURE__ */ show(showInt);
+  var traverse7 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
   var min11 = /* @__PURE__ */ min(ordInt);
   var max24 = /* @__PURE__ */ max(ordInt);
   var min13 = /* @__PURE__ */ min(ordNumber);
-  var bind113 = /* @__PURE__ */ bind(bindHalogenM);
+  var bind114 = /* @__PURE__ */ bind(bindHalogenM);
   var get13 = /* @__PURE__ */ get(monadStateHalogenM);
   var modify_13 = /* @__PURE__ */ modify_2(monadStateHalogenM);
-  var discard11 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
+  var discard12 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
   var mod14 = /* @__PURE__ */ mod(euclideanRingInt);
   var show110 = /* @__PURE__ */ show(showNumber);
   var foldl21 = /* @__PURE__ */ foldl(foldableArray);
@@ -26321,7 +27382,7 @@
   var svgElem8 = /* @__PURE__ */ elementNS(svgNS8)("svg");
   var renderHeader10 = /* @__PURE__ */ div4([/* @__PURE__ */ class_2("gallery-header")])([/* @__PURE__ */ h1_([/* @__PURE__ */ text5("Swimlane Layout")]), /* @__PURE__ */ p([/* @__PURE__ */ class_2("subtitle")])([/* @__PURE__ */ text5("Horizontal lanes with positioned items \u2014 for timelines and Gantt charts")]), /* @__PURE__ */ p([/* @__PURE__ */ class_2("hint")])([/* @__PURE__ */ a([/* @__PURE__ */ href4("#pattern")])([/* @__PURE__ */ text5("\u2190 Back to Pattern")])])]);
   var renderControls7 = function(currentLanes) {
-    return div4([class_2("masonry-controls")])(append27([span4([class_2("masonry-label")])([text5("Lanes:")])])(append27(mapFlipped11(range2(2)(6))(function(n) {
+    return div4([class_2("masonry-controls")])(append27([span4([class_2("masonry-label")])([text5("Lanes:")])])(append27(mapFlipped13(range2(2)(6))(function(n) {
       return button([classes(append27(["masonry-btn"])((function() {
         var $40 = n === currentLanes;
         if ($40) {
@@ -26331,7 +27392,7 @@
         return [];
       })())), onClick(function(v) {
         return new SetLanes(n);
-      })])([text5(show22(n))]);
+      })])([text5(show23(n))]);
     }))([button([classes(["masonry-btn", "masonry-btn-regen"]), onClick(function(v) {
       return Regenerate5.value;
     })])([text5("Regenerate")])])));
@@ -26348,7 +27409,7 @@
   };
   var generateItems2 = function(numLanes) {
     return function(n) {
-      return traverse8(function(v) {
+      return traverse7(function(v) {
         return function __do4() {
           var rl = random();
           var rs = random();
@@ -26368,8 +27429,8 @@
   };
   var generateLayout7 = function(dictMonadEffect) {
     var liftEffect8 = liftEffect(monadEffectHalogenM(dictMonadEffect));
-    return bind113(get13)(function(state3) {
-      return bind113(liftEffect8(generateItems2(state3.numLanes)(12)))(function(items2) {
+    return bind114(get13)(function(state3) {
+      return bind114(liftEffect8(generateItems2(state3.numLanes)(12)))(function(items2) {
         var vp = viewport(800)(400);
         var rects = swimlane(state3.numLanes)(6)(vp)(items2);
         return modify_13(function(v) {
@@ -26399,7 +27460,7 @@
       }
       ;
       if (v instanceof SetLanes) {
-        return discard11(modify_13(function(v1) {
+        return discard12(modify_13(function(v1) {
           var $45 = {};
           for (var $46 in v1) {
             if ({}.hasOwnProperty.call(v1, $46)) {
@@ -26471,16 +27532,16 @@
 
   // output/Gallery.WaffleDemo/index.js
   var append28 = /* @__PURE__ */ append(semigroupArray);
-  var mapFlipped12 = /* @__PURE__ */ mapFlipped(functorArray);
-  var show23 = /* @__PURE__ */ show(showInt);
-  var bind21 = /* @__PURE__ */ bind(bindHalogenM);
+  var mapFlipped14 = /* @__PURE__ */ mapFlipped(functorArray);
+  var show24 = /* @__PURE__ */ show(showInt);
+  var bind23 = /* @__PURE__ */ bind(bindHalogenM);
   var get14 = /* @__PURE__ */ get(monadStateHalogenM);
   var modify_14 = /* @__PURE__ */ modify_2(monadStateHalogenM);
-  var discard12 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
+  var discard13 = /* @__PURE__ */ discard(discardUnit)(bindHalogenM);
   var mod15 = /* @__PURE__ */ mod(euclideanRingInt);
   var show111 = /* @__PURE__ */ show(showNumber);
   var max25 = /* @__PURE__ */ max(ordNumber);
-  var map49 = /* @__PURE__ */ map(functorArray);
+  var map52 = /* @__PURE__ */ map(functorArray);
   var Initialize12 = /* @__PURE__ */ (function() {
     function Initialize16() {
     }
@@ -26503,7 +27564,7 @@
   var sampleCounts = [35, 25, 20, 12, 8];
   var renderHeader11 = /* @__PURE__ */ div4([/* @__PURE__ */ class_2("gallery-header")])([/* @__PURE__ */ h1_([/* @__PURE__ */ text5("Waffle Chart")]), /* @__PURE__ */ p([/* @__PURE__ */ class_2("subtitle")])([/* @__PURE__ */ text5("Proportional unit grid \u2014 each cell represents one unit")]), /* @__PURE__ */ p([/* @__PURE__ */ class_2("hint")])([/* @__PURE__ */ a([/* @__PURE__ */ href4("#pattern")])([/* @__PURE__ */ text5("\u2190 Back to Pattern")])])]);
   var renderControls8 = function(currentSize) {
-    return div4([class_2("masonry-controls")])(append28([span4([class_2("masonry-label")])([text5("Grid:")])])(mapFlipped12(range2(5)(3))(function(n) {
+    return div4([class_2("masonry-controls")])(append28([span4([class_2("masonry-label")])([text5("Grid:")])])(mapFlipped14(range2(5)(3))(function(n) {
       var size6 = n * 2 | 0;
       return button([classes(append28(["masonry-btn"])((function() {
         var $29 = size6 === currentSize;
@@ -26514,7 +27575,7 @@
         return [];
       })())), onClick(function(v) {
         return new SetGridSize(size6);
-      })])([text5(show23(size6) + ("\xD7" + show23(size6)))]);
+      })])([text5(show24(size6) + ("\xD7" + show24(size6)))]);
     })));
   };
   var rectElem9 = function(props) {
@@ -26527,7 +27588,7 @@
     };
   };
   var generateLayout8 = function(dictMonadEffect) {
-    return bind21(get14)(function(state3) {
+    return bind23(get14)(function(state3) {
       var vp = viewport(400)(400);
       var cells2 = waffle(state3.gridSize)(state3.gridSize)(vp)(sampleCounts);
       return modify_14(function(v) {
@@ -26552,7 +27613,7 @@
       }
       ;
       if (v instanceof SetGridSize) {
-        return discard12(modify_14(function(v1) {
+        return discard13(modify_14(function(v1) {
           var $34 = {};
           for (var $35 in v1) {
             if ({}.hasOwnProperty.call(v1, $35)) {
@@ -26589,7 +27650,7 @@
     return rectElem9([attr3("x")(show111(wc.rect.x + 1)), attr3("y")(show111(wc.rect.y + 1)), attr3("width")(show111(max25(0)(wc.rect.width - 2))), attr3("height")(show111(max25(0)(wc.rect.height - 2))), attr3("rx")("3"), attr3("ry")("3"), attr3("fill")(colorForCategory(wc.category)), attr3("opacity")("0.85")]);
   };
   var renderViewport8 = function(state3) {
-    return div4([class_2("masonry-viewport")])([svgElem9([attr3("viewBox")("0 0 400 400"), attr3("preserveAspectRatio")("xMidYMid meet"), attr3("width")("100%")])(map49(renderCell)(state3.cells))]);
+    return div4([class_2("masonry-viewport")])([svgElem9([attr3("viewBox")("0 0 400 400"), attr3("preserveAspectRatio")("xMidYMid meet"), attr3("width")("100%")])(map52(renderCell)(state3.cells))]);
   };
   var renderLegend = /* @__PURE__ */ div4([/* @__PURE__ */ class_2("waffle-legend")])(/* @__PURE__ */ mapWithIndex2(function(i2) {
     return function(label5) {
@@ -26614,11 +27675,11 @@
   };
 
   // output/Gallery.WaterfallDemo/index.js
-  var show24 = /* @__PURE__ */ show(showNumber);
+  var show25 = /* @__PURE__ */ show(showNumber);
   var foldl22 = /* @__PURE__ */ foldl(foldableArray);
   var max26 = /* @__PURE__ */ max(ordNumber);
-  var traverse9 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
-  var bind114 = /* @__PURE__ */ bind(bindHalogenM);
+  var traverse8 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
+  var bind115 = /* @__PURE__ */ bind(bindHalogenM);
   var modify_15 = /* @__PURE__ */ modify_2(monadStateHalogenM);
   var Initialize13 = /* @__PURE__ */ (function() {
     function Initialize16() {
@@ -26647,7 +27708,7 @@
     return function(i2) {
       return function(r2) {
         var delta = fromMaybe(0)(index(deltas)(i2));
-        return rectElem10([attr3("x")(show24(r2.x)), attr3("y")(show24(r2.y)), attr3("width")(show24(r2.width)), attr3("height")(show24(r2.height)), attr3("rx")("2"), attr3("ry")("2"), attr3("fill")((function() {
+        return rectElem10([attr3("x")(show25(r2.x)), attr3("y")(show25(r2.y)), attr3("width")(show25(r2.width)), attr3("height")(show25(r2.height)), attr3("rx")("2"), attr3("ry")("2"), attr3("fill")((function() {
           var $27 = delta >= 0;
           if ($27) {
             return "#2d5a27";
@@ -26672,7 +27733,7 @@
     })(state3.rects);
     var svgH = max26(100)(bounds.maxY);
     var svgW = max26(100)(bounds.maxX);
-    var vb = "0 0 " + (show24(svgW) + (" " + show24(svgH)));
+    var vb = "0 0 " + (show25(svgW) + (" " + show25(svgH)));
     return div4([class_2("masonry-viewport")])([svgElem10([attr3("viewBox")(vb), attr3("preserveAspectRatio")("xMidYMin meet"), attr3("width")("100%")])(mapWithIndex2(renderBar(state3.deltas))(state3.rects))]);
   };
   var render14 = function(state3) {
@@ -26685,7 +27746,7 @@
     };
   };
   var generateDeltas = function(n) {
-    return traverse9(function(v) {
+    return traverse8(function(v) {
       return function __do4() {
         var r2 = random();
         return r2 * 200 - 80;
@@ -26693,7 +27754,7 @@
     })(replicate(n)(unit));
   };
   var generateLayout9 = function(dictMonadEffect) {
-    return bind114(liftEffect(monadEffectHalogenM(dictMonadEffect))(generateDeltas(12)))(function(deltas) {
+    return bind115(liftEffect(monadEffectHalogenM(dictMonadEffect))(generateDeltas(12)))(function(deltas) {
       var vp = viewport(800)(400);
       var rects = waterfall(45)(8)(vp)(deltas);
       return modify_15(function(v) {
@@ -26859,11 +27920,11 @@
   };
 
   // output/Gallery.RelationalPage/index.js
-  var discard13 = /* @__PURE__ */ discard(discardUnit);
-  var mapFlipped13 = /* @__PURE__ */ mapFlipped(functorArray);
-  var bind23 = /* @__PURE__ */ bind(bindHalogenM);
-  var discard25 = /* @__PURE__ */ discard13(bindHalogenM);
-  var pure110 = /* @__PURE__ */ pure(applicativeHalogenM);
+  var discard14 = /* @__PURE__ */ discard(discardUnit);
+  var mapFlipped15 = /* @__PURE__ */ mapFlipped(functorArray);
+  var bind24 = /* @__PURE__ */ bind(bindHalogenM);
+  var discard25 = /* @__PURE__ */ discard14(bindHalogenM);
+  var pure111 = /* @__PURE__ */ pure(applicativeHalogenM);
   var modify_16 = /* @__PURE__ */ modify_2(monadStateHalogenM);
   var get15 = /* @__PURE__ */ get(monadStateHalogenM);
   var Initialize14 = /* @__PURE__ */ (function() {
@@ -26963,16 +28024,16 @@
     return div4([class_2("layout-card"), attr3("data-layout")(layoutTypeAttr2(layoutType))])([div4([class_2("circle-viewport"), id3(hatsContainerId2(layoutType))])([]), div4([class_2("layout-label")])([h3_([text5(info2.name)]), p_([text5(info2.description)])])]);
   };
   var render16 = function(_state) {
-    return div4([class_2("gallery-container")])([renderHeader14, div4([class_2("gallery-grid flow-grid")])(mapFlipped13(relationalLayouts)(renderLayoutCard2)), renderFooter5]);
+    return div4([class_2("gallery-container")])([renderHeader14, div4([class_2("gallery-grid flow-grid")])(mapFlipped15(relationalLayouts)(renderLayoutCard2)), renderFooter5]);
   };
   var handleAction13 = function(dictMonadAff) {
     var liftAff2 = liftAff(monadAffHalogenM(dictMonadAff));
     var liftEffect8 = liftEffect(monadEffectHalogenM(dictMonadAff.MonadEffect0()));
     return function(v) {
       if (v instanceof Initialize14) {
-        return bind23(liftAff2(loadMatrixData))(function(matrixResult) {
+        return bind24(liftAff2(loadMatrixData))(function(matrixResult) {
           return discard25(handleAction13(dictMonadAff)(new MatrixLoaded2(matrixResult)))(function() {
-            return bind23(liftAff2(loadEdgeBundleData))(function(edgeBundleResult) {
+            return bind24(liftAff2(loadEdgeBundleData))(function(edgeBundleResult) {
               return handleAction13(dictMonadAff)(new EdgeBundleLoaded(edgeBundleResult));
             });
           });
@@ -26981,7 +28042,7 @@
       ;
       if (v instanceof MatrixLoaded2) {
         if (v.value0 instanceof Left) {
-          return pure110(unit);
+          return pure111(unit);
         }
         ;
         if (v.value0 instanceof Right) {
@@ -27018,7 +28079,7 @@
       ;
       if (v instanceof EdgeBundleLoaded) {
         if (v.value0 instanceof Left) {
-          return pure110(unit);
+          return pure111(unit);
         }
         ;
         if (v.value0 instanceof Right) {
@@ -27053,7 +28114,7 @@
       }
       ;
       if (v instanceof RenderLayouts3) {
-        return bind23(get15)(function(state3) {
+        return bind24(get15)(function(state3) {
           return liftEffect8(renderHATSLayouts2(state3));
         });
       }
@@ -27076,9 +28137,9 @@
   };
 
   // output/Gallery.RibbonPage/index.js
-  var mapFlipped14 = /* @__PURE__ */ mapFlipped(functorArray);
-  var discard14 = /* @__PURE__ */ discard(discardUnit);
-  var discard26 = /* @__PURE__ */ discard14(bindHalogenM);
+  var mapFlipped16 = /* @__PURE__ */ mapFlipped(functorArray);
+  var discard15 = /* @__PURE__ */ discard(discardUnit);
+  var discard26 = /* @__PURE__ */ discard15(bindHalogenM);
   var modify_17 = /* @__PURE__ */ modify_2(monadStateHalogenM);
   var Initialize15 = /* @__PURE__ */ (function() {
     function Initialize16() {
@@ -27316,7 +28377,7 @@
     containerId: "ribbon-mixed-cyclic"
   }];
   var render17 = function(_state) {
-    return div4([class_2("gallery-container")])([renderHeader15, div4([class_2("ribbon-grid")])(mapFlipped14(diagrams)(renderDiagramCard)), renderFooter6]);
+    return div4([class_2("gallery-container")])([renderHeader15, div4([class_2("ribbon-grid")])(mapFlipped16(diagrams)(renderDiagramCard)), renderFooter6]);
   };
   var renderAllDiagrams = function __do2() {
     renderSankeyWide("#ribbon-acyclic")(acyclicData)(800)(300)();
@@ -27362,32 +28423,32 @@
   };
 
   // output/Halogen.Aff.Util/index.js
-  var bind24 = /* @__PURE__ */ bind(bindAff);
+  var bind25 = /* @__PURE__ */ bind(bindAff);
   var liftEffect3 = /* @__PURE__ */ liftEffect(monadEffectAff);
   var bindFlipped5 = /* @__PURE__ */ bindFlipped(bindEffect);
   var composeKleisliFlipped3 = /* @__PURE__ */ composeKleisliFlipped(bindEffect);
-  var pure20 = /* @__PURE__ */ pure(applicativeAff);
+  var pure21 = /* @__PURE__ */ pure(applicativeAff);
   var bindFlipped1 = /* @__PURE__ */ bindFlipped(bindMaybe);
-  var pure111 = /* @__PURE__ */ pure(applicativeEffect);
-  var map51 = /* @__PURE__ */ map(functorEffect);
-  var discard15 = /* @__PURE__ */ discard(discardUnit);
+  var pure112 = /* @__PURE__ */ pure(applicativeEffect);
+  var map54 = /* @__PURE__ */ map(functorEffect);
+  var discard16 = /* @__PURE__ */ discard(discardUnit);
   var throwError2 = /* @__PURE__ */ throwError(monadThrowAff);
   var selectElement2 = function(query2) {
-    return bind24(liftEffect3(bindFlipped5(composeKleisliFlipped3((function() {
+    return bind25(liftEffect3(bindFlipped5(composeKleisliFlipped3((function() {
       var $16 = querySelector(query2);
       return function($17) {
         return $16(toParentNode($17));
       };
     })())(document2))(windowImpl)))(function(mel) {
-      return pure20(bindFlipped1(fromElement)(mel));
+      return pure21(bindFlipped1(fromElement)(mel));
     });
   };
-  var runHalogenAff = /* @__PURE__ */ runAff_(/* @__PURE__ */ either(throwException)(/* @__PURE__ */ $$const(/* @__PURE__ */ pure111(unit))));
+  var runHalogenAff = /* @__PURE__ */ runAff_(/* @__PURE__ */ either(throwException)(/* @__PURE__ */ $$const(/* @__PURE__ */ pure112(unit))));
   var awaitLoad = /* @__PURE__ */ makeAff(function(callback) {
     return function __do4() {
       var rs = bindFlipped5(readyState)(bindFlipped5(document2)(windowImpl))();
       if (rs instanceof Loading) {
-        var et = map51(toEventTarget)(windowImpl)();
+        var et = map54(toEventTarget)(windowImpl)();
         var listener = eventListener(function(v) {
           return callback(new Right(unit));
         })();
@@ -27399,9 +28460,9 @@
       return nonCanceler;
     };
   });
-  var awaitBody = /* @__PURE__ */ discard15(bindAff)(awaitLoad)(function() {
-    return bind24(selectElement2("body"))(function(body2) {
-      return maybe(throwError2(error("Could not find body")))(pure20)(body2);
+  var awaitBody = /* @__PURE__ */ discard16(bindAff)(awaitLoad)(function() {
+    return bind25(selectElement2("body"))(function(body2) {
+      return maybe(throwError2(error("Could not find body")))(pure21)(body2);
     });
   });
 
@@ -27497,28 +28558,28 @@
   // output/Halogen.Aff.Driver.Eval/index.js
   var traverse_5 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableMaybe);
   var bindFlipped6 = /* @__PURE__ */ bindFlipped(bindMaybe);
-  var lookup17 = /* @__PURE__ */ lookup(ordSubscriptionId);
-  var bind115 = /* @__PURE__ */ bind(bindAff);
+  var lookup18 = /* @__PURE__ */ lookup(ordSubscriptionId);
+  var bind116 = /* @__PURE__ */ bind(bindAff);
   var liftEffect4 = /* @__PURE__ */ liftEffect(monadEffectAff);
-  var discard16 = /* @__PURE__ */ discard(discardUnit);
-  var discard1 = /* @__PURE__ */ discard16(bindAff);
+  var discard17 = /* @__PURE__ */ discard(discardUnit);
+  var discard1 = /* @__PURE__ */ discard17(bindAff);
   var traverse_12 = /* @__PURE__ */ traverse_(applicativeAff);
   var traverse_22 = /* @__PURE__ */ traverse_12(foldableList);
   var fork3 = /* @__PURE__ */ fork(monadForkAff);
   var parSequence_2 = /* @__PURE__ */ parSequence_(parallelAff)(applicativeParAff)(foldableList);
-  var pure21 = /* @__PURE__ */ pure(applicativeAff);
-  var map52 = /* @__PURE__ */ map(functorCoyoneda);
+  var pure23 = /* @__PURE__ */ pure(applicativeAff);
+  var map55 = /* @__PURE__ */ map(functorCoyoneda);
   var parallel3 = /* @__PURE__ */ parallel(parallelAff);
   var map122 = /* @__PURE__ */ map(functorAff);
   var sequential2 = /* @__PURE__ */ sequential(parallelAff);
   var map211 = /* @__PURE__ */ map(functorMaybe);
-  var insert13 = /* @__PURE__ */ insert(ordSubscriptionId);
+  var insert14 = /* @__PURE__ */ insert(ordSubscriptionId);
   var retractFreeAp2 = /* @__PURE__ */ retractFreeAp(applicativeParAff);
-  var $$delete5 = /* @__PURE__ */ $$delete(ordForkId);
+  var $$delete5 = /* @__PURE__ */ $$delete2(ordForkId);
   var unlessM2 = /* @__PURE__ */ unlessM(monadEffect);
-  var insert14 = /* @__PURE__ */ insert(ordForkId);
+  var insert15 = /* @__PURE__ */ insert(ordForkId);
   var traverse_32 = /* @__PURE__ */ traverse_12(foldableMaybe);
-  var lookup18 = /* @__PURE__ */ lookup(ordForkId);
+  var lookup19 = /* @__PURE__ */ lookup(ordForkId);
   var lookup25 = /* @__PURE__ */ lookup(ordString);
   var foldFree2 = /* @__PURE__ */ foldFree(monadRecAff);
   var alter2 = /* @__PURE__ */ alter(ordString);
@@ -27527,13 +28588,13 @@
       return function __do4() {
         var v = read(ref2)();
         var subs = read(v.subscriptions)();
-        return traverse_5(unsubscribe)(bindFlipped6(lookup17(sid))(subs))();
+        return traverse_5(unsubscribe)(bindFlipped6(lookup18(sid))(subs))();
       };
     };
   };
   var queueOrRun = function(ref2) {
     return function(au) {
-      return bind115(liftEffect4(read(ref2)))(function(v) {
+      return bind116(liftEffect4(read(ref2)))(function(v) {
         if (v instanceof Nothing) {
           return au;
         }
@@ -27552,11 +28613,11 @@
         initializers: Nil.value,
         finalizers: Nil.value
       })(lchs)))(function() {
-        return bind115(liftEffect4(f))(function(result) {
-          return bind115(liftEffect4(read(lchs)))(function(v) {
+        return bind116(liftEffect4(f))(function(result) {
+          return bind116(liftEffect4(read(lchs)))(function(v) {
             return discard1(traverse_22(fork3)(v.finalizers))(function() {
               return discard1(parSequence_2(v.initializers))(function() {
-                return pure21(result);
+                return pure23(result);
               });
             });
           });
@@ -27567,7 +28628,7 @@
   var handleAff = /* @__PURE__ */ runAff_(/* @__PURE__ */ either(throwException)(/* @__PURE__ */ $$const(/* @__PURE__ */ pure(applicativeEffect)(unit))));
   var fresh = function(f) {
     return function(ref2) {
-      return bind115(liftEffect4(read(ref2)))(function(v) {
+      return bind116(liftEffect4(read(ref2)))(function(v) {
         return liftEffect4(modify$prime(function(i2) {
           return {
             state: i2 + 1 | 0,
@@ -27580,8 +28641,8 @@
   var evalQ = function(render18) {
     return function(ref2) {
       return function(q2) {
-        return bind115(liftEffect4(read(ref2)))(function(v) {
-          return evalM(render18)(ref2)(v["component"]["eval"](new Query(map52(Just.create)(liftCoyoneda(q2)), $$const(Nothing.value))));
+        return bind116(liftEffect4(read(ref2)))(function(v) {
+          return evalM(render18)(ref2)(v["component"]["eval"](new Query(map55(Just.create)(liftCoyoneda(q2)), $$const(Nothing.value))));
         });
       };
     };
@@ -27591,10 +28652,10 @@
       return function(v) {
         var evalChildQuery = function(ref2) {
           return function(cqb) {
-            return bind115(liftEffect4(read(ref2)))(function(v1) {
+            return bind116(liftEffect4(read(ref2)))(function(v1) {
               return unChildQueryBox(function(v2) {
                 var evalChild = function(v3) {
-                  return parallel3(bind115(liftEffect4(read(v3)))(function(dsx) {
+                  return parallel3(bind116(liftEffect4(read(v3)))(function(dsx) {
                     return unDriverStateX(function(ds) {
                       return evalQ(render18)(ds.selfRef)(v2.value1);
                     })(dsx);
@@ -27608,10 +28669,10 @@
         var go2 = function(ref2) {
           return function(v1) {
             if (v1 instanceof State) {
-              return bind115(liftEffect4(read(ref2)))(function(v2) {
+              return bind116(liftEffect4(read(ref2)))(function(v2) {
                 var v3 = v1.value0(v2.state);
                 if (unsafeRefEq(v2.state)(v3.value1)) {
-                  return pure21(v3.value0);
+                  return pure23(v3.value0);
                 }
                 ;
                 if (otherwise) {
@@ -27634,7 +28695,7 @@
                     state: v3.value1
                   })(ref2)))(function() {
                     return discard1(handleLifecycle(v2.lifecycleHandlers)(render18(v2.lifecycleHandlers)(ref2)))(function() {
-                      return pure21(v3.value0);
+                      return pure23(v3.value0);
                     });
                   });
                 }
@@ -27644,13 +28705,13 @@
             }
             ;
             if (v1 instanceof Subscribe) {
-              return bind115(fresh(SubscriptionId)(ref2))(function(sid) {
-                return bind115(liftEffect4(subscribe(v1.value0(sid))(function(act) {
+              return bind116(fresh(SubscriptionId)(ref2))(function(sid) {
+                return bind116(liftEffect4(subscribe(v1.value0(sid))(function(act) {
                   return handleAff(evalF(render18)(ref2)(new Action(act)));
                 })))(function(finalize) {
-                  return bind115(liftEffect4(read(ref2)))(function(v2) {
-                    return discard1(liftEffect4(modify_(map211(insert13(sid)(finalize)))(v2.subscriptions)))(function() {
-                      return pure21(v1.value1(sid));
+                  return bind116(liftEffect4(read(ref2)))(function(v2) {
+                    return discard1(liftEffect4(modify_(map211(insert14(sid)(finalize)))(v2.subscriptions)))(function() {
+                      return pure23(v1.value1(sid));
                     });
                   });
                 });
@@ -27659,7 +28720,7 @@
             ;
             if (v1 instanceof Unsubscribe) {
               return discard1(liftEffect4(unsubscribe3(v1.value0)(ref2)))(function() {
-                return pure21(v1.value1);
+                return pure23(v1.value1);
               });
             }
             ;
@@ -27672,10 +28733,10 @@
             }
             ;
             if (v1 instanceof Raise) {
-              return bind115(liftEffect4(read(ref2)))(function(v2) {
-                return bind115(liftEffect4(read(v2.handlerRef)))(function(handler3) {
+              return bind116(liftEffect4(read(ref2)))(function(v2) {
+                return bind116(liftEffect4(read(v2.handlerRef)))(function(handler3) {
                   return discard1(queueOrRun(v2.pendingOuts)(handler3(v1.value0)))(function() {
-                    return pure21(v1.value1);
+                    return pure23(v1.value1);
                   });
                 });
               });
@@ -27691,15 +28752,15 @@
             }
             ;
             if (v1 instanceof Fork) {
-              return bind115(fresh(ForkId)(ref2))(function(fid) {
-                return bind115(liftEffect4(read(ref2)))(function(v2) {
-                  return bind115(liftEffect4($$new(false)))(function(doneRef) {
-                    return bind115(fork3($$finally(liftEffect4(function __do4() {
+              return bind116(fresh(ForkId)(ref2))(function(fid) {
+                return bind116(liftEffect4(read(ref2)))(function(v2) {
+                  return bind116(liftEffect4($$new(false)))(function(doneRef) {
+                    return bind116(fork3($$finally(liftEffect4(function __do4() {
                       modify_($$delete5(fid))(v2.forks)();
                       return write(true)(doneRef)();
                     }))(evalM(render18)(ref2)(v1.value0))))(function(fiber) {
-                      return discard1(liftEffect4(unlessM2(read(doneRef))(modify_(insert14(fid)(fiber))(v2.forks))))(function() {
-                        return pure21(v1.value1(fid));
+                      return discard1(liftEffect4(unlessM2(read(doneRef))(modify_(insert15(fid)(fiber))(v2.forks))))(function() {
+                        return pure23(v1.value1(fid));
                       });
                     });
                   });
@@ -27707,29 +28768,29 @@
               });
             }
             ;
-            if (v1 instanceof Join) {
-              return bind115(liftEffect4(read(ref2)))(function(v2) {
-                return bind115(liftEffect4(read(v2.forks)))(function(forkMap) {
-                  return discard1(traverse_32(joinFiber)(lookup18(v1.value0)(forkMap)))(function() {
-                    return pure21(v1.value1);
+            if (v1 instanceof Join2) {
+              return bind116(liftEffect4(read(ref2)))(function(v2) {
+                return bind116(liftEffect4(read(v2.forks)))(function(forkMap) {
+                  return discard1(traverse_32(joinFiber)(lookup19(v1.value0)(forkMap)))(function() {
+                    return pure23(v1.value1);
                   });
                 });
               });
             }
             ;
             if (v1 instanceof Kill) {
-              return bind115(liftEffect4(read(ref2)))(function(v2) {
-                return bind115(liftEffect4(read(v2.forks)))(function(forkMap) {
-                  return discard1(traverse_32(killFiber(error("Cancelled")))(lookup18(v1.value0)(forkMap)))(function() {
-                    return pure21(v1.value1);
+              return bind116(liftEffect4(read(ref2)))(function(v2) {
+                return bind116(liftEffect4(read(v2.forks)))(function(forkMap) {
+                  return discard1(traverse_32(killFiber(error("Cancelled")))(lookup19(v1.value0)(forkMap)))(function() {
+                    return pure23(v1.value1);
                   });
                 });
               });
             }
             ;
             if (v1 instanceof GetRef) {
-              return bind115(liftEffect4(read(ref2)))(function(v2) {
-                return pure21(v1.value1(lookup25(v1.value0)(v2.refs)));
+              return bind116(liftEffect4(read(ref2)))(function(v2) {
+                return pure23(v1.value1(lookup25(v1.value0)(v2.refs)));
               });
             }
             ;
@@ -27767,7 +28828,7 @@
         }
         ;
         if (v instanceof Action) {
-          return bind115(liftEffect4(read(ref2)))(function(v1) {
+          return bind116(liftEffect4(read(ref2)))(function(v1) {
             return evalM(render18)(ref2)(v1["component"]["eval"](new Action2(v.value0, unit)));
           });
         }
@@ -27778,8 +28839,8 @@
   };
 
   // output/Halogen.Aff.Driver/index.js
-  var bind25 = /* @__PURE__ */ bind(bindEffect);
-  var discard17 = /* @__PURE__ */ discard(discardUnit);
+  var bind26 = /* @__PURE__ */ bind(bindEffect);
+  var discard18 = /* @__PURE__ */ discard(discardUnit);
   var for_2 = /* @__PURE__ */ for_(applicativeEffect)(foldableMaybe);
   var traverse_6 = /* @__PURE__ */ traverse_(applicativeAff)(foldableList);
   var fork4 = /* @__PURE__ */ fork(monadForkAff);
@@ -27787,20 +28848,20 @@
   var traverse_13 = /* @__PURE__ */ traverse_(applicativeEffect);
   var traverse_23 = /* @__PURE__ */ traverse_13(foldableMaybe);
   var traverse_33 = /* @__PURE__ */ traverse_13(foldableMap);
-  var discard27 = /* @__PURE__ */ discard17(bindAff);
+  var discard27 = /* @__PURE__ */ discard18(bindAff);
   var parSequence_3 = /* @__PURE__ */ parSequence_(parallelAff)(applicativeParAff)(foldableList);
   var liftEffect5 = /* @__PURE__ */ liftEffect(monadEffectAff);
-  var pure23 = /* @__PURE__ */ pure(applicativeEffect);
-  var map53 = /* @__PURE__ */ map(functorEffect);
-  var pure112 = /* @__PURE__ */ pure(applicativeAff);
-  var when3 = /* @__PURE__ */ when(applicativeEffect);
+  var pure24 = /* @__PURE__ */ pure(applicativeEffect);
+  var map56 = /* @__PURE__ */ map(functorEffect);
+  var pure113 = /* @__PURE__ */ pure(applicativeAff);
+  var when4 = /* @__PURE__ */ when(applicativeEffect);
   var renderStateX2 = /* @__PURE__ */ renderStateX(functorEffect);
-  var $$void8 = /* @__PURE__ */ $$void(functorAff);
+  var $$void9 = /* @__PURE__ */ $$void(functorAff);
   var foreachSlot2 = /* @__PURE__ */ foreachSlot(applicativeEffect);
   var renderStateX_2 = /* @__PURE__ */ renderStateX_(applicativeEffect);
   var tailRecM3 = /* @__PURE__ */ tailRecM(monadRecEffect);
-  var voidLeft3 = /* @__PURE__ */ voidLeft(functorEffect);
-  var bind116 = /* @__PURE__ */ bind(bindAff);
+  var voidLeft4 = /* @__PURE__ */ voidLeft(functorEffect);
+  var bind117 = /* @__PURE__ */ bind(bindAff);
   var liftEffect1 = /* @__PURE__ */ liftEffect(monadEffectEffect);
   var newLifecycleHandlers = /* @__PURE__ */ (function() {
     return $$new({
@@ -27889,7 +28950,7 @@
               return function(childrenOutRef) {
                 return unComponentSlot(function(slot10) {
                   return function __do4() {
-                    var childrenIn = map53(slot10.pop)(read(childrenInRef))();
+                    var childrenIn = map56(slot10.pop)(read(childrenInRef))();
                     var $$var2 = (function() {
                       if (childrenIn instanceof Just) {
                         write(childrenIn.value0.value1)(childrenInRef)();
@@ -27897,7 +28958,7 @@
                         unDriverStateX(function(st) {
                           return function __do5() {
                             flip(write)(st.handlerRef)((function() {
-                              var $65 = maybe(pure112(unit))(handler3);
+                              var $65 = maybe(pure113(unit))(handler3);
                               return function($66) {
                                 return $65(slot10.output($66));
                               };
@@ -27910,7 +28971,7 @@
                       ;
                       if (childrenIn instanceof Nothing) {
                         return runComponent(lchs)((function() {
-                          var $67 = maybe(pure112(unit))(handler3);
+                          var $67 = maybe(pure113(unit))(handler3);
                           return function($68) {
                             return $67(slot10.output($68));
                           };
@@ -27919,18 +28980,18 @@
                       ;
                       throw new Error("Failed pattern match at Halogen.Aff.Driver (line 213, column 14 - line 222, column 98): " + [childrenIn.constructor.name]);
                     })();
-                    var isDuplicate = map53(function($69) {
+                    var isDuplicate = map56(function($69) {
                       return isJust(slot10.get($69));
                     })(read(childrenOutRef))();
-                    when3(isDuplicate)(warn("Halogen: Duplicate slot address was detected during rendering, unexpected results may occur"))();
+                    when4(isDuplicate)(warn("Halogen: Duplicate slot address was detected during rendering, unexpected results may occur"))();
                     modify_(slot10.set($$var2))(childrenOutRef)();
-                    return bind25(read($$var2))(renderStateX2(function(v) {
+                    return bind26(read($$var2))(renderStateX2(function(v) {
                       if (v instanceof Nothing) {
                         return $$throw("Halogen internal error: child was not initialized in renderChild");
                       }
                       ;
                       if (v instanceof Just) {
-                        return pure23(renderSpec2.renderChild(v.value0));
+                        return pure24(renderSpec2.renderChild(v.value0));
                       }
                       ;
                       throw new Error("Failed pattern match at Halogen.Aff.Driver (line 227, column 37 - line 229, column 50): " + [v.constructor.name]);
@@ -27945,15 +29006,15 @@
           return function($$var2) {
             return function __do4() {
               var v = read($$var2)();
-              var shouldProcessHandlers = map53(isNothing)(read(v.pendingHandlers))();
-              when3(shouldProcessHandlers)(write(new Just(Nil.value))(v.pendingHandlers))();
+              var shouldProcessHandlers = map56(isNothing)(read(v.pendingHandlers))();
+              when4(shouldProcessHandlers)(write(new Just(Nil.value))(v.pendingHandlers))();
               write(empty8)(v.childrenOut)();
               write(v.children)(v.childrenIn)();
               var handler3 = (function() {
                 var $70 = queueOrRun(v.pendingHandlers);
                 var $71 = evalF(render18)(v.selfRef);
                 return function($72) {
-                  return $70($$void8($71($72)));
+                  return $70($$void9($71($72)));
                 };
               })();
               var childHandler = (function() {
@@ -27994,7 +29055,7 @@
                   children: children2
                 };
               }))();
-              return when3(shouldProcessHandlers)(flip(tailRecM3)(unit)(function(v1) {
+              return when4(shouldProcessHandlers)(flip(tailRecM3)(unit)(function(v1) {
                 return function __do5() {
                   var handlers = read(v.pendingHandlers)();
                   write(new Just(Nil.value))(v.pendingHandlers)();
@@ -28007,7 +29068,7 @@
                   var mmore = read(v.pendingHandlers)();
                   var $52 = maybe(false)($$null2)(mmore);
                   if ($52) {
-                    return voidLeft3(write(Nothing.value)(v.pendingHandlers))(new Done(unit))();
+                    return voidLeft4(write(Nothing.value)(v.pendingHandlers))(new Done(unit))();
                   }
                   ;
                   return new Loop(unit);
@@ -28039,9 +29100,9 @@
         var evalDriver = function(disposed) {
           return function(ref2) {
             return function(q2) {
-              return bind116(liftEffect5(read(disposed)))(function(v) {
+              return bind117(liftEffect5(read(disposed)))(function(v) {
                 if (v) {
-                  return pure112(Nothing.value);
+                  return pure113(Nothing.value);
                 }
                 ;
                 return evalQ(render18)(ref2)(q2);
@@ -28070,8 +29131,8 @@
             };
           };
         };
-        return bind116(liftEffect5(newLifecycleHandlers))(function(lchs) {
-          return bind116(liftEffect5($$new(false)))(function(disposed) {
+        return bind117(liftEffect5(newLifecycleHandlers))(function(lchs) {
+          return bind117(liftEffect5($$new(false)))(function(disposed) {
             return handleLifecycle(lchs)(function __do4() {
               var sio = create3();
               var dsx = bindFlipped7(read)(runComponent(lchs)((function() {
@@ -28081,7 +29142,7 @@
                 };
               })())(i2)(component17))();
               return unDriverStateX(function(st) {
-                return pure23({
+                return pure24({
                   query: evalDriver(disposed)(st.selfRef),
                   messages: sio.emitter,
                   dispose: dispose(disposed)(lchs)(dsx)
@@ -28093,6 +29154,64 @@
       };
     };
   };
+
+  // output/Web.DOM.Node/foreign.js
+  var getEffProp3 = function(name16) {
+    return function(node) {
+      return function() {
+        return node[name16];
+      };
+    };
+  };
+  var baseURI = getEffProp3("baseURI");
+  var _ownerDocument = getEffProp3("ownerDocument");
+  var _parentNode = getEffProp3("parentNode");
+  var _parentElement = getEffProp3("parentElement");
+  var childNodes = getEffProp3("childNodes");
+  var _firstChild = getEffProp3("firstChild");
+  var _lastChild = getEffProp3("lastChild");
+  var _previousSibling = getEffProp3("previousSibling");
+  var _nextSibling = getEffProp3("nextSibling");
+  var _nodeValue = getEffProp3("nodeValue");
+  var textContent = getEffProp3("textContent");
+  function insertBefore(node1) {
+    return function(node2) {
+      return function(parent2) {
+        return function() {
+          parent2.insertBefore(node1, node2);
+        };
+      };
+    };
+  }
+  function appendChild(node) {
+    return function(parent2) {
+      return function() {
+        parent2.appendChild(node);
+      };
+    };
+  }
+  function removeChild2(node) {
+    return function(parent2) {
+      return function() {
+        parent2.removeChild(node);
+      };
+    };
+  }
+
+  // output/Web.DOM.Node/index.js
+  var map57 = /* @__PURE__ */ map(functorEffect);
+  var parentNode2 = /* @__PURE__ */ (function() {
+    var $6 = map57(toMaybe);
+    return function($7) {
+      return $6(_parentNode($7));
+    };
+  })();
+  var nextSibling = /* @__PURE__ */ (function() {
+    var $15 = map57(toMaybe);
+    return function($16) {
+      return $15(_nextSibling($16));
+    };
+  })();
 
   // output/Halogen.VDom.Driver/index.js
   var $runtime_lazy10 = function(name16, moduleName, init3) {
@@ -28107,37 +29226,37 @@
       return val;
     };
   };
-  var $$void9 = /* @__PURE__ */ $$void(functorEffect);
-  var pure24 = /* @__PURE__ */ pure(applicativeEffect);
+  var $$void10 = /* @__PURE__ */ $$void(functorEffect);
+  var pure25 = /* @__PURE__ */ pure(applicativeEffect);
   var traverse_7 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableMaybe);
   var unwrap6 = /* @__PURE__ */ unwrap();
-  var when4 = /* @__PURE__ */ when(applicativeEffect);
+  var when5 = /* @__PURE__ */ when(applicativeEffect);
   var not3 = /* @__PURE__ */ not(/* @__PURE__ */ heytingAlgebraFunction(/* @__PURE__ */ heytingAlgebraFunction(heytingAlgebraBoolean)));
-  var identity10 = /* @__PURE__ */ identity(categoryFn);
-  var bind117 = /* @__PURE__ */ bind(bindAff);
+  var identity13 = /* @__PURE__ */ identity(categoryFn);
+  var bind118 = /* @__PURE__ */ bind(bindAff);
   var liftEffect6 = /* @__PURE__ */ liftEffect(monadEffectAff);
-  var map54 = /* @__PURE__ */ map(functorEffect);
+  var map58 = /* @__PURE__ */ map(functorEffect);
   var bindFlipped8 = /* @__PURE__ */ bindFlipped(bindEffect);
   var substInParent = function(v) {
     return function(v1) {
       return function(v2) {
         if (v1 instanceof Just && v2 instanceof Just) {
-          return $$void9(insertBefore(v)(v1.value0)(v2.value0));
+          return $$void10(insertBefore(v)(v1.value0)(v2.value0));
         }
         ;
         if (v1 instanceof Nothing && v2 instanceof Just) {
-          return $$void9(appendChild(v)(v2.value0));
+          return $$void10(appendChild(v)(v2.value0));
         }
         ;
-        return pure24(unit);
+        return pure25(unit);
       };
     };
   };
   var removeChild3 = function(v) {
     return function __do4() {
-      var npn = parentNode(v.node)();
+      var npn = parentNode2(v.node)();
       return traverse_7(function(pn) {
-        return removeChild(v.node)(pn);
+        return removeChild2(v.node)(pn);
       })(npn)();
     };
   };
@@ -28223,7 +29342,7 @@
                   var spec = mkSpec(handler3)(renderChildRef)(document3);
                   var machine = buildVDom(spec)(v);
                   var node = extract2(machine);
-                  $$void9(appendChild(node)(toNode2(container)))();
+                  $$void10(appendChild(node)(toNode(container)))();
                   return {
                     machine,
                     node,
@@ -28235,11 +29354,11 @@
               if (v1 instanceof Just) {
                 return function __do4() {
                   write(child)(v1.value0.renderChildRef)();
-                  var parent2 = parentNode(v1.value0.node)();
+                  var parent2 = parentNode2(v1.value0.node)();
                   var nextSib = nextSibling(v1.value0.node)();
                   var machine$prime = step2(v1.value0.machine, v);
                   var newNode = extract2(machine$prime);
-                  when4(not3(unsafeRefEq)(v1.value0.node)(newNode))(substInParent(newNode)(nextSib)(parent2))();
+                  when5(not3(unsafeRefEq)(v1.value0.node)(newNode))(substInParent(newNode)(nextSib)(parent2))();
                   return {
                     machine: machine$prime,
                     node: newNode,
@@ -28255,7 +29374,7 @@
       };
       return {
         render: render18,
-        renderChild: identity10,
+        renderChild: identity13,
         removeChild: removeChild3,
         dispose: removeChild3
       };
@@ -28264,7 +29383,7 @@
   var runUI2 = function(component17) {
     return function(i2) {
       return function(element3) {
-        return bind117(liftEffect6(map54(toDocument)(bindFlipped8(document2)(windowImpl))))(function(document3) {
+        return bind118(liftEffect6(map58(toDocument)(bindFlipped8(document2)(windowImpl))))(function(document3) {
           return runUI(renderSpec(document3)(element3))(component17)(i2);
         });
       };
@@ -28272,7 +29391,7 @@
   };
 
   // output/Gallery.Main/index.js
-  var bind26 = /* @__PURE__ */ bind(bindAff);
+  var bind27 = /* @__PURE__ */ bind(bindAff);
   var liftEffect7 = /* @__PURE__ */ liftEffect(monadEffectAff);
   var component16 = /* @__PURE__ */ component2(monadAffAff);
   var component1 = /* @__PURE__ */ component(monadAffAff);
@@ -28282,8 +29401,8 @@
   var component52 = /* @__PURE__ */ component3(monadAffAff);
   var main2 = function __do3() {
     onHashChange(reloadPage(unit))();
-    return runHalogenAff(bind26(awaitBody)(function(body2) {
-      return bind26(liftEffect7(getLocationHash))(function(hash2) {
+    return runHalogenAff(bind27(awaitBody)(function(body2) {
+      return bind27(liftEffect7(getLocationHash))(function(hash2) {
         if (hash2 === "#hierarchy") {
           return runUI2(component16)(unit)(body2);
         }
