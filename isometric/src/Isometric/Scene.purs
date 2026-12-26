@@ -138,7 +138,7 @@ picture camera scene =
             elem Path [ thunkedStr "d" (linePath link) ] []
         ]
     , elem Group [ F.class_ "marks" ]
-        [ inPaintersOrder "marks" Group camera
+        [ inPaintersOrder "marks" camera
             { footprint: \mark -> Circle { centre: mark.centre, radius: mark.radius }
             , key: _.key
             , template: markTree
