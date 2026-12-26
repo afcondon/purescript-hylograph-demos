@@ -187,7 +187,7 @@ sankeyTree input =
         linkFlats
     )
 
-  linksLayer = HATS.forEach "links" E.Path linkFlats (\l -> l.sourceName <> "→" <> l.targetName) \link ->
+  linksLayer = HATS.forEach "links" linkFlats (\l -> l.sourceName <> "→" <> l.targetName) \link ->
     let
       linkId = link.sourceName <> "→" <> link.targetName
       linkIdx = fromMaybe 0
@@ -214,7 +214,7 @@ sankeyTree input =
           ]
           []
 
-  nodesLayer = HATS.forEach "nodes" E.Rect nodeFlats _.name \node ->
+  nodesLayer = HATS.forEach "nodes" nodeFlats _.name \node ->
     HATS.withBehaviors
       [ HATS.onClick (input.notify (clickEvent node.name node.state))
       , HATS.onCoordinatedHighlight
@@ -237,7 +237,7 @@ sankeyTree input =
         ]
         []
 
-  labelsLayer = HATS.forEach "labels" E.Text nodeFlats _.name \node ->
+  labelsLayer = HATS.forEach "labels" nodeFlats _.name \node ->
     let
       onRight = node.x0 > input.width * 0.6
     in
@@ -263,7 +263,7 @@ sankeyTree input =
           []
 
   shelfLayer =
-    HATS.forEach "shelf-chips" E.Rect shelfCells _.name
+    HATS.forEach "shelf-chips" shelfCells _.name
       ( \cell ->
           HATS.withBehaviors
             [ HATS.onClick (input.notify (clickEvent cell.name cell.state))
@@ -286,7 +286,7 @@ sankeyTree input =
               ]
               []
       )
-      <> HATS.forEach "shelf-labels" E.Text shelfCells _.name
+      <> HATS.forEach "shelf-labels" shelfCells _.name
         ( \cell ->
             HATS.withBehaviors
               [ HATS.onClick (input.notify (clickEvent cell.name cell.state))

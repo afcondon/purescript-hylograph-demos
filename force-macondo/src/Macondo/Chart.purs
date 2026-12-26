@@ -34,19 +34,19 @@ chart :: Geography -> Story -> Mode -> Set Int -> Set Int -> Array Body -> Tree
 chart atlas story mode seen arrived bodies =
   elem SVG [ F.viewBox 0.0 0.0 stage.width stage.height, F.class_ (modeClass mode) ]
     [ elem Group [ F.class_ "lands" ]
-        [ forEach "discs" Circle discs _.name \land ->
+        [ forEach "discs" discs _.name \land ->
             elem Circle [ F.cx land.x, F.cy land.y, F.r land.radius, F.class_ "land" ] []
-        , forEach "boxes" Rect boxes _.name \land ->
+        , forEach "boxes" boxes _.name \land ->
             elem Rect [ F.x land.x0, F.y land.y0, F.width (land.x1 - land.x0), F.height (land.y1 - land.y0), F.class_ "land" ] []
-        , forEach "captions" Text lands _.name \land ->
+        , forEach "captions" lands _.name \land ->
             elem Text [ F.x land.caption.x, F.y land.caption.y, F.class_ "land-name", staticStr "textContent" land.name ] []
         ]
     , elem Group [ F.class_ "ties" ]
-        [ forEach "ties" Line treeTies _.key \tie ->
+        [ forEach "ties" treeTies _.key \tie ->
             elem Line [ F.x1 tie.from.x, F.y1 tie.from.y, F.x2 tie.to.x, F.y2 tie.to.y, F.class_ tie.kind ] []
         ]
     , elem Group [ F.class_ "meetings" ]
-        [ forEach "meetings" Line meetings _.key \meeting ->
+        [ forEach "meetings" meetings _.key \meeting ->
             elem Line
               [ F.x1 meeting.from.x
               , F.y1 meeting.from.y
@@ -58,7 +58,7 @@ chart atlas story mode seen arrived bodies =
               []
         ]
     , elem Group [ F.class_ "people" ]
-        [ forEach "people" Circle bodies (_.id <<< _.person) \body ->
+        [ forEach "people" bodies (_.id <<< _.person) \body ->
             elem Circle
               [ F.cx body.x
               , F.cy body.y
@@ -70,7 +70,7 @@ chart atlas story mode seen arrived bodies =
               [ elem Title [ staticStr "textContent" (body.person.name <> " · " <> show body.person.appearances <> " passages") ] [] ]
         ]
     , elem Group [ F.class_ "names" ]
-        [ forEach "names" Text (Array.filter isNamed bodies) (_.id <<< _.person) \body ->
+        [ forEach "names" (Array.filter isNamed bodies) (_.id <<< _.person) \body ->
             elem Text [ F.x (body.x + body.radius + 3.0), F.y (body.y + 4.0), staticStr "textContent" body.person.name ] []
         ]
     ]
@@ -144,7 +144,7 @@ modeClass = case _ of
 controls :: (Mode -> Effect Unit) -> Effect Unit -> Mode -> Tree
 controls choose replay current =
   elem Div [ F.class_ "buttons" ]
-    [ forEach "modes" Button allModes label \mode ->
+    [ forEach "modes" allModes label \mode ->
         withBehaviors [ onClick (choose mode) ] $
           elem Button
             [ F.class_ (if mode == current then "button current" else "button")

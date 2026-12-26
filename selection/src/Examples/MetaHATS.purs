@@ -20,8 +20,8 @@ import Data.Array as Array
 import Data.Int as Int
 import Data.Maybe (Maybe(..))
 import Hylograph.HATS.Friendly as F
-import Hylograph.HATS (Tree(..), Attr(..), Enumeration(..), Assembly(..), runSomeFold, elem, staticStr, staticNum)
-import Hylograph.Internal.Element.Types (ElementType(..))
+import Hylograph.HATS (Tree(..), runLazy, Attr(..), Provenance(..), Enumeration(..), runSomeFold, elem, staticStr, staticNum)
+import Hylograph.Element.Types (ElementType(..))
 
 -- =============================================================================
 -- Configuration
@@ -58,9 +58,17 @@ newtype Layout = Layout
   , childLayouts :: Array Layout
   }
 
+asGroup :: Array Tree -> Tree
+asGroup trees = Elem { elemType: Group, attrs: [], children: trees, behaviors: [] }
+
 -- | Compute layout for a HATS tree
 computeLayout :: MetaConfig -> Tree -> Layout
 computeLayout cfg = case _ of
+  -- A fragment is drawn in this diagram as the group it used to be.
+  Fragment trees -> computeLayout cfg (asGroup trees)
+
+  MkLazy someLazy -> computeLayout cfg (runLazy someLazy)
+
   Empty ->
     Layout { width: 0.0, height: 0.0, childLayouts: [] }
 
@@ -83,9 +91,6 @@ computeLayout cfg = case _ of
         mTemplateLayout = case spec.enumerate of
           FromArray arr -> case Array.head arr of
             Just sample -> Just (computeLayout cfg (spec.template sample))
-            Nothing -> Nothing
-          WithContext arr -> case Array.head arr of
-            Just sample -> Just (computeLayout cfg (spec.template sample.datum))
             Nothing -> Nothing
           FromTree _ -> Nothing  -- Can't easily get sample from tree
 
@@ -150,6 +155,10 @@ renderTree cfg x y tree layout = renderTreeWithRepetition cfg x y tree layout No
 -- | Internal: render with optional repetition context
 renderTreeWithRepetition :: MetaConfig -> Number -> Number -> Tree -> Layout -> Maybe Int -> Tree
 renderTreeWithRepetition cfg x y tree (Layout layout) mRepetition = case tree of
+  Fragment trees -> renderTreeWithRepetition cfg x y (asGroup trees) (Layout layout) mRepetition
+
+  MkLazy someLazy -> renderTreeWithRepetition cfg x y (runLazy someLazy) (Layout layout) mRepetition
+
   Empty ->
     elem Group [] []
 
@@ -174,7 +183,7 @@ renderTreeWithRepetition cfg x y tree (Layout layout) mRepetition = case tree of
       let
         nodeY = y - cfg.foldHeight / 2.0
         enumStr = showEnumeration spec.enumerate
-        assemblyStr = showAssembly spec.assemble
+        assemblyStr = "Siblings"
         innerCount = enumerationCount spec.enumerate
         templateX = x + cfg.nodeWidth + cfg.horizontalGap
 
@@ -188,7 +197,6 @@ renderTreeWithRepetition cfg x y tree (Layout layout) mRepetition = case tree of
         -- Try to get template tree by applying to sample datum
         mTemplateTree = case spec.enumerate of
           FromArray arr -> map spec.template (head arr)
-          WithContext arr -> map (\s -> spec.template s.datum) (head arr)
           FromTree _ -> Nothing
 
         -- Get template layout from childLayouts (computed earlier)
@@ -583,7 +591,7 @@ showElementType = case _ of
   SVG -> "SVG"
   Defs -> "Defs"
   LinearGradient -> "Gradient"
-  RadialGradient -> "RadialGradient"
+  RadialGradient -> "Gradient"
   Stop -> "Stop"
   PatternFill -> "Pattern"
   Title -> "Title"
@@ -621,19 +629,12 @@ showEnumeration :: forall a. Enumeration a -> String
 showEnumeration = case _ of
   FromArray _ -> "Array"
   FromTree _ -> "Tree"
-  WithContext _ -> "Context"
 
 -- | Get count from enumeration (if available)
 enumerationCount :: forall a. Enumeration a -> Maybe Int
 enumerationCount = case _ of
   FromArray arr -> Just (length arr)
   FromTree _ -> Nothing  -- Can't easily count tree nodes
-  WithContext arr -> Just (length arr)
-
-showAssembly :: Assembly -> String
-showAssembly = case _ of
-  Siblings -> "Siblings"
-  Nested -> "Nested"
 
 -- | Extract a semantic label from attributes.
 -- | Prefers "data-label", falls back to "class", then Nothing.
@@ -643,10 +644,10 @@ extractLabel attrs =
     findAttr :: String -> Array Attr -> Maybe String
     findAttr name arr = case Array.uncons arr of
       Nothing -> Nothing
-      Just { head: StaticAttr n v, tail }
+      Just { head: Attr Constant n v, tail }
         | n == name -> Just v
         | otherwise -> findAttr name tail
-      Just { tail } -> findAttr name tail  -- Skip ThunkedAttr
+      Just { tail } -> findAttr name tail  -- Skip attributes from the datum
   in
     case findAttr "data-label" attrs of
       Just label -> Just label
@@ -658,8 +659,8 @@ type AttrCounts = { static :: Int, thunked :: Int }
 countAttrs :: Array Attr -> AttrCounts
 countAttrs = foldl go { static: 0, thunked: 0 }
   where
-  go acc (StaticAttr _ _) = acc { static = acc.static + 1 }
-  go acc (ThunkedAttr _ _) = acc { thunked = acc.thunked + 1 }
+  go acc (Attr Constant _ _) = acc { static = acc.static + 1 }
+  go acc (Attr FromDatum _ _) = acc { thunked = acc.thunked + 1 }
 
 -- | Format attribute counts as compact string
 -- | e.g., "4s 2λ" for 4 static, 2 thunked

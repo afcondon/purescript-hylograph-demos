@@ -146,7 +146,7 @@ wireReplay ticker buttonId containerId tree =
 
 paintOn :: String -> Number -> Blob -> Tree
 paintOn color staggerMs blob =
-  forEachWithGUP "wash" Path (indexedVariants blob.variants) variantKey
+  forEachWithGUP "wash" (indexedVariants blob.variants) variantKey
     (\v ->
        elem Path
          [ F.d (pathDataClosed v.poly)
@@ -207,7 +207,7 @@ wetOnWet colorA colorB staggerMs baseA baseB =
                 (\a b -> [ { c: colorA, poly: a }, { c: colorB, poly: b } ])
                 variantsA variantsB
       keyed = Array.mapWithIndex (\i p -> { idx: i, c: p.c, poly: p.poly }) pairs
-  in forEachWithGUP "wet" Path keyed (\p -> show p.idx)
+  in forEachWithGUP "wet" keyed (\p -> show p.idx)
        (\p ->
           elem Path
             [ F.d (pathDataClosed p.poly)
@@ -354,7 +354,7 @@ recipe5 ticker = do
 -- | one container without sharing a selection.
 paintOnNamed :: String -> String -> Number -> Blob -> Tree
 paintOnNamed name color staggerMs blob =
-  forEachWithGUP name Path (indexedVariants blob.variants) variantKey
+  forEachWithGUP name (indexedVariants blob.variants) variantKey
     (\v ->
        elem Path
          [ F.d (pathDataClosed v.poly)
@@ -413,7 +413,7 @@ codeSamples :: Array { id :: String, code :: String }
 codeSamples =
   [ { id: "code-r1"
     , code: """paintOn color staggerMs blob =
-  forEachWithGUP "wash" Path (indexedVariants blob.variants) variantKey
+  forEachWithGUP "wash" (indexedVariants blob.variants) variantKey
     (\\v -> elem Path [ F.d (pathDataClosed v.poly)
                      , F.fill color
                      , F.fillOpacity (show blob.opacity) ] [])   -- the TO

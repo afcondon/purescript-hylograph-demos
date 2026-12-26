@@ -136,7 +136,7 @@ tick slug options s = do
 
 linksTree :: forall r. (Int -> Maybe DefaultNode) -> Array { source :: Int, target :: Int, weight :: Number | r } -> Tree
 linksTree at links =
-  forEach "links" Line links (\l -> show l.source <> "-" <> show l.target) \link ->
+  forEach "links" links (\l -> show l.source <> "-" <> show l.target) \link ->
     case at link.source, at link.target of
       Just from, Just to ->
         elem Line
@@ -152,7 +152,7 @@ linksTree at links =
 -- | cannot show; draw it as a small ring on the node.
 loopsTree :: forall r. (Int -> Maybe DefaultNode) -> Array { source :: Int | r } -> Tree
 loopsTree at loops =
-  forEach "loops" Circle loops (show <<< _.source) \loop ->
+  forEach "loops" loops (show <<< _.source) \loop ->
     case at loop.source of
       Just node ->
         elem Circle
@@ -166,7 +166,7 @@ loopsTree at loops =
 -- | id gives two nodes the same `key`, and both must be drawn.
 nodesTree :: Array Mark -> Array DefaultNode -> Tree
 nodesTree looks nodes =
-  forEach "nodes" Circle nodes (show <<< _.id) \node ->
+  forEach "nodes" nodes (show <<< _.id) \node ->
     let
       look = fromMaybe { fill: ink, stroke: plate } (Array.index looks node.id)
     in
@@ -181,7 +181,7 @@ nodesTree looks nodes =
 
 labelsTree :: Array DefaultNode -> Tree
 labelsTree nodes =
-  forEach "labels" Text nodes (show <<< _.id) \node ->
+  forEach "labels" nodes (show <<< _.id) \node ->
     elem Text
       [ thunkedNum "x" node.x
       , thunkedNum "y" (node.y - 12.0)

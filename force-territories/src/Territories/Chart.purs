@@ -32,7 +32,7 @@ nodesChart :: Geography -> Story -> Mode -> Array Body -> Tree
 nodesChart geography story mode bodies =
   elem SVG [ F.viewBox 0.0 0.0 stage.width stage.height, F.class_ (modeClass mode) ]
     [ elem Group [ F.class_ "lands" ]
-        [ forEach "territories" Circle geography.territories (show <<< _.index) \land ->
+        [ forEach "territories" geography.territories (show <<< _.index) \land ->
             elem Circle
               [ F.cx land.x
               , F.cy land.y
@@ -42,11 +42,11 @@ nodesChart geography story mode bodies =
               , F.attr "data-index" (show land.index)
               ]
               []
-        , forEach "plazas" Circle geography.crossings (name <<< _.character) \crossing ->
+        , forEach "plazas" geography.crossings (name <<< _.character) \crossing ->
             elem Circle [ F.cx crossing.x, F.cy crossing.y, F.r crossing.plaza, F.class_ "plaza" ] []
         ]
     , elem Group [ F.class_ "meetings" ]
-        [ forEach "meetings" Line meetings _.key \meeting ->
+        [ forEach "meetings" meetings _.key \meeting ->
             elem Line
               [ F.x1 meeting.from.x
               , F.y1 meeting.from.y
@@ -57,7 +57,7 @@ nodesChart geography story mode bodies =
               []
         ]
     , elem Group [ F.class_ "characters" ]
-        [ forEach "characters" Circle bodies (name <<< _.character) \body ->
+        [ forEach "characters" bodies (name <<< _.character) \body ->
             elem Circle
               [ F.cx body.x
               , F.cy body.y
@@ -69,7 +69,7 @@ nodesChart geography story mode bodies =
               [ elem Title [ staticStr "textContent" (name body.character) ] [] ]
         ]
     , elem Group [ F.class_ "names" ]
-        [ forEach "names" Text (Array.filter (isJust <<< _.post) bodies) (name <<< _.character) \body ->
+        [ forEach "names" (Array.filter (isJust <<< _.post) bodies) (name <<< _.character) \body ->
             elem Text [ F.x (body.x + body.radius + 4.0), F.y (body.y - body.radius - 2.0), staticStr "textContent" (name body.character) ] []
         ]
     ]
@@ -126,7 +126,7 @@ palette =
 controls :: (Mode -> Effect Unit) -> Mode -> Tree
 controls choose current =
   elem Div [ F.class_ "buttons" ]
-    [ forEach "modes" Button allModes label \mode ->
+    [ forEach "modes" allModes label \mode ->
         withBehaviors [ onClick (choose mode) ] $
           elem Button
             [ F.class_ (if mode == current then "button current" else "button")

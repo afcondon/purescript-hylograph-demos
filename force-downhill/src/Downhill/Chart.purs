@@ -29,9 +29,9 @@ nodesChart :: Graph -> (Int -> Effect Unit) -> { bodies :: Array Body, pinned ::
 nodesChart graph press picture =
   elem SVG [ F.viewBox 0.0 0.0 stage.width stage.height ]
     [ elem Group [ F.class_ "ghost" ]
-        [ forEach "ghost-imports" Line (linesBetween ghostPlaces) _.key \line ->
+        [ forEach "ghost-imports" (linesBetween ghostPlaces) _.key \line ->
             elem Line [ F.x1 line.from.x, F.y1 line.from.y, F.x2 line.to.x, F.y2 line.to.y ] []
-        , forEach "ghost-modules" Rect ghosts _.name \ghost ->
+        , forEach "ghost-modules" ghosts _.name \ghost ->
             elem Rect
               [ F.x (ghost.x - ghost.halfWidth)
               , F.y (ghost.y - ghost.halfHeight)
@@ -44,11 +44,11 @@ nodesChart graph press picture =
               []
         ]
     , elem Group [ F.class_ "imports" ]
-        [ forEach "imports" Line (linesBetween (picture.bodies <#> \body -> { x: body.x, y: body.y })) _.key \line ->
+        [ forEach "imports" (linesBetween (picture.bodies <#> \body -> { x: body.x, y: body.y })) _.key \line ->
             elem Line [ F.x1 line.from.x, F.y1 line.from.y, F.x2 line.to.x, F.y2 line.to.y ] []
         ]
     , elem Group [ F.class_ "modules" ]
-        [ forEach "modules" Rect picture.bodies _.name \body ->
+        [ forEach "modules" picture.bodies _.name \body ->
             withBehaviors [ onClick (press body.id) ] $
               elem Rect
                 [ F.x (body.x - body.halfWidth)
@@ -62,7 +62,7 @@ nodesChart graph press picture =
                 , F.attr "data-y" (show body.y)
                 ]
                 [ elem Title [ staticStr "textContent" body.name ] [] ]
-        , forEach "names" Text picture.bodies _.name \body ->
+        , forEach "names" picture.bodies _.name \body ->
             elem Text [ F.x body.x, F.y body.y, F.class_ (if Array.elem body.id picture.pinned then "pinned" else "free"), staticStr "textContent" body.label ] []
         ]
     ]

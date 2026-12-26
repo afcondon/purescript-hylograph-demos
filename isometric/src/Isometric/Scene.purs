@@ -126,7 +126,7 @@ picture camera scene =
     , F.preserveAspectRatio "xMidYMid meet"
     ]
     [ elem Group [ F.class_ "rings" ]
-        [ forEach "rings" Path rings show \depth ->
+        [ forEach "rings" rings show \depth ->
             elem Path
               [ thunkedStr "d" (pathData (ring (scene.floorRadius * Int.toNumber depth / 4.0)))
               , F.class_ (if depth == 4 then "ring edge" else "ring")
@@ -134,7 +134,7 @@ picture camera scene =
               []
         ]
     , elem Group [ F.class_ "links" ]
-        [ forEach "links" Path scene.links _.key \link ->
+        [ forEach "links" scene.links _.key \link ->
             elem Path [ thunkedStr "d" (linePath link) ] []
         ]
     , elem Group [ F.class_ "marks" ]
@@ -146,7 +146,7 @@ picture camera scene =
             scene.marks
         ]
     , elem Group [ F.class_ "labels" ]
-        [ forEach "labels" Text labelled _.key \mark ->
+        [ forEach "labels" labelled _.key \mark ->
             let at = project camera { x: mark.centre.x, y: mark.centre.y, z: discHeight + spikeHeight mark + 6.0 }
             in elem Text [ thunkedStr "x" (show at.x), thunkedStr "y" (show at.y), staticStr "textContent" mark.name ] []
         ]

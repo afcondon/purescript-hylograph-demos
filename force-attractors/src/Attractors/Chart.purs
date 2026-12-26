@@ -47,19 +47,19 @@ nodesChart :: Arrangement -> Array Body -> Tree
 nodesChart arrangement bodies =
   elem SVG [ F.viewBox 0.0 0.0 stage.width stage.height ]
     [ elem Group [ F.class_ "guides" ]
-        [ forEach "rings" Circle rings _.key \{ shape } ->
+        [ forEach "rings" rings _.key \{ shape } ->
             elem Circle [ F.cx shape.x, F.cy shape.y, F.r shape.radius ] []
-        , forEach "boxes" Rect boxes _.key \{ shape } ->
+        , forEach "boxes" boxes _.key \{ shape } ->
             elem Rect [ F.x shape.x, F.y shape.y, F.width shape.width, F.height shape.height ] []
-        , forEach "outlines" Path outlines _.key \{ shape } ->
+        , forEach "outlines" outlines _.key \{ shape } ->
             elem Path [ F.d shape.path, F.transform (translate shape.at) ] []
         ]
     , elem Group [ F.class_ "links" ]
-        [ forEach "links" Line links _.key \link ->
+        [ forEach "links" links _.key \link ->
             elem Line [ F.x1 link.from.x, F.y1 link.from.y, F.x2 link.to.x, F.y2 link.to.y ] []
         ]
     , elem Group [ F.class_ "nodes" ]
-        [ forEach "nodes" Circle bodies pathOf \body ->
+        [ forEach "nodes" bodies pathOf \body ->
             elem Circle
               [ F.cx body.x
               , F.cy body.y
@@ -130,7 +130,7 @@ palette =
 controls :: (Layout -> Effect Unit) -> Layout -> Tree
 controls choose current =
   elem Div [ F.class_ "buttons" ]
-    [ forEach "layouts" Button allLayouts label \layout ->
+    [ forEach "layouts" allLayouts label \layout ->
         withBehaviors [ onClick (choose layout) ] $
           elem Button
             [ F.class_ (if layout == current then "button current" else "button")

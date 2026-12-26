@@ -58,7 +58,7 @@ import Hylograph.HATS (Tree, elem, forEach, staticStr, withBehaviors, onCoordina
 import Hylograph.HATS.Friendly as F
 import Hylograph.HATS.InterpreterTick as HATSInterp
 import Hylograph.Internal.Element.Types (ElementType(..))
-import Hylograph.Transform (clearContainer)
+import Hylograph.HATS.InterpreterTick (clearContainer)
 
 import Data.Array (catMaybes) as Array
 import DataViz.Layout.Sankey.Types (LinkCSVRow, NodeValueStrategy, RibbonLayout(..), SankeyLink, SankeyNode, classifyLayout, defaultSankeyConfig)
@@ -230,7 +230,7 @@ buildTreeHorizontal offsetX offsetY color nodes links =
     ]
   where
   -- Links with coordinated highlighting
-  linksLayer = HATS.forEach "links" Path links _.targetPath \link ->
+  linksLayer = HATS.forEach "links" links _.targetPath \link ->
     let pathD = Link.linkBezierHorizontal link.sourceY link.sourceX link.targetY link.targetX
     in HATS.withBehaviors
          [ HATS.onCoordinatedHighlight
@@ -245,7 +245,7 @@ buildTreeHorizontal offsetX offsetY color nodes links =
            , F.class_ "link"
            ] []
 
-  nodesLayer = HATS.forEach "nodes" Group nodes _.path \node ->
+  nodesLayer = HATS.forEach "nodes" nodes _.path \node ->
     let nodeRadius = if node.height == 0 then 4.0 else 6.0
     in HATS.withBehaviors
          [ HATS.onCoordinatedHighlight
@@ -291,7 +291,7 @@ buildTreeVertical offsetX offsetY color nodes links =
         [ linksLayer <> nodesLayer ]
     ]
   where
-  linksLayer = HATS.forEach "links" Path links _.targetPath \link ->
+  linksLayer = HATS.forEach "links" links _.targetPath \link ->
     let pathD = Link.linkBezierVertical link.sourceX link.sourceY link.targetX link.targetY
     in HATS.withBehaviors
          [ HATS.onCoordinatedHighlight
@@ -306,7 +306,7 @@ buildTreeVertical offsetX offsetY color nodes links =
            , F.class_ "link"
            ] []
 
-  nodesLayer = HATS.forEach "nodes" Group nodes _.path \node ->
+  nodesLayer = HATS.forEach "nodes" nodes _.path \node ->
     let nodeRadius = if node.height == 0 then 4.0 else 6.0
     in HATS.withBehaviors
          [ HATS.onCoordinatedHighlight
@@ -351,7 +351,7 @@ buildTreeRadial color nodes links =
         [ linksLayer <> nodesLayer ]
     ]
   where
-  linksLayer = HATS.forEach "links" Path links _.targetPath \link ->
+  linksLayer = HATS.forEach "links" links _.targetPath \link ->
     let
       sourcePos = polarToCartesian link.sourceX link.sourceY
       targetPos = polarToCartesian link.targetX link.targetY
@@ -369,7 +369,7 @@ buildTreeRadial color nodes links =
            , F.class_ "link"
            ] []
 
-  nodesLayer = HATS.forEach "nodes" Circle nodes _.path \node ->
+  nodesLayer = HATS.forEach "nodes" nodes _.path \node ->
     let
       pos = polarToCartesian node.x node.y
       nodeRadius = if node.height == 0 then 4.0 else 6.0
@@ -466,7 +466,7 @@ buildPack nodes =
   HATS.elem SVG
     [ F.viewBox 0.0 0.0 400.0 400.0, F.preserveAspectRatio "xMidYMid meet" ]
     [ HATS.elem Group [ F.transform "translate(10,10)" ]
-        [ HATS.forEach "circles" Circle nodes _.path \node ->
+        [ HATS.forEach "circles" nodes _.path \node ->
             let
               fillColor = packColor node.depth
               fillOpacityVal = if node.isLeaf then "0.7" else "0.1"
@@ -524,7 +524,7 @@ buildSunburst radius nodes =
   HATS.elem SVG
     [ F.viewBox 0.0 0.0 400.0 400.0, F.preserveAspectRatio "xMidYMid meet" ]
     [ HATS.elem Group [ F.transform "translate(200,200)" ]
-        [ HATS.forEach "arcs" Path nodes _.path \node ->
+        [ HATS.forEach "arcs" nodes _.path \node ->
             let
               fillColor = sunburstColor node.depth
               arcPath = Partition.sunburstArcPath node.x0 node.y0 node.x1 node.y1 radius
@@ -571,7 +571,7 @@ buildIcicle nodes =
   HATS.elem SVG
     [ F.viewBox 0.0 0.0 400.0 400.0, F.preserveAspectRatio "xMidYMid meet" ]
     [ HATS.elem Group [ F.transform "translate(10,10)" ]
-        [ HATS.forEach "rects" Rect nodes _.path \node ->
+        [ HATS.forEach "rects" nodes _.path \node ->
             let
               fillColor = icicleColor node.depth
               w = node.x1 - node.x0
@@ -654,7 +654,7 @@ buildTreemap nodes =
   HATS.elem SVG
     [ F.viewBox 0.0 0.0 400.0 400.0, F.preserveAspectRatio "xMidYMid meet" ]
     [ HATS.elem Group [ F.transform "translate(10,10)" ]
-        [ HATS.forEach "rects" Rect nodes _.path \node ->
+        [ HATS.forEach "rects" nodes _.path \node ->
             let
               fillColor = treemapColor node.depth
               w = node.x1 - node.x0
@@ -916,7 +916,7 @@ cssMask dir =
 -- | Reusable links layer with coordinated highlighting
 sankeyLinksLayer :: String -> Array SankeyLinkFlat -> HATS.Tree
 sankeyLinksLayer groupName links =
-  HATS.forEach groupName Path links (\l -> l.sourceName <> "-" <> l.targetName) \link ->
+  HATS.forEach groupName links (\l -> l.sourceName <> "-" <> l.targetName) \link ->
     let linkIdentity = link.sourceName <> "-" <> link.targetName
     in HATS.withBehaviors
          [ HATS.onCoordinatedHighlight
@@ -938,7 +938,7 @@ sankeyLinksLayer groupName links =
 -- | Reusable nodes layer with coordinated highlighting
 sankeyNodesLayer :: String -> Array SankeyNodeFlat -> HATS.Tree
 sankeyNodesLayer groupName nodes =
-  HATS.forEach groupName Rect nodes _.name \node ->
+  HATS.forEach groupName nodes _.name \node ->
     let
       nodeW = node.x1 - node.x0
       nodeH = node.y1 - node.y0
@@ -961,7 +961,7 @@ sankeyNodesLayer groupName nodes =
 cycleLinksLayer :: String -> Array SankeyLinkFlat -> HATS.Tree
 cycleLinksLayer groupName edges =
   if Array.null edges then HATS.elem Group [] []
-  else HATS.forEach groupName Path edges
+  else HATS.forEach groupName edges
          (\l -> groupName <> "-" <> l.sourceName <> "-" <> l.targetName) \link ->
          let linkId = groupName <> "-" <> link.sourceName <> "-" <> link.targetName
          in HATS.withBehaviors
@@ -990,7 +990,7 @@ buildSankey nodes links =
     ]
   where
   -- Links with coordinated highlighting - highlight when source or target is hovered
-  linksLayer = HATS.forEach "sankey-links" Path links (\l -> l.sourceName <> "-" <> l.targetName) \link ->
+  linksLayer = HATS.forEach "sankey-links" links (\l -> l.sourceName <> "-" <> l.targetName) \link ->
     let
       linkIdentity = link.sourceName <> "-" <> link.targetName
     in HATS.withBehaviors
@@ -1009,7 +1009,7 @@ buildSankey nodes links =
            , F.class_ "sankey-link"
            ] []
 
-  nodesLayer = HATS.forEach "sankey-nodes" Rect nodes _.name \node ->
+  nodesLayer = HATS.forEach "sankey-nodes" nodes _.name \node ->
     let
       w = node.x1 - node.x0
       nodeH = node.y1 - node.y0
@@ -1151,7 +1151,7 @@ buildAbacusTree extent units wires labels returns =
   h = extent.y1 - extent.y0 + 2.0 * margin
 
   -- a wire says only that two nodes are joined; one that turns back is dashed
-  wiresLayer = HATS.forEach "abacus-wires" Path wires (\wire -> wire.sourceName <> "-" <> wire.targetName) \wire ->
+  wiresLayer = HATS.forEach "abacus-wires" wires (\wire -> wire.sourceName <> "-" <> wire.targetName) \wire ->
     let wireIdentity = wire.sourceName <> "-" <> wire.targetName
     in HATS.withBehaviors
          [ HATS.onCoordinatedHighlight
@@ -1173,7 +1173,7 @@ buildAbacusTree extent units wires labels returns =
            ] []
 
   -- hovering a node lights its own units and, wherever they went, the units that came from it
-  unitsLayer = HATS.forEach "abacus-units" Rect units _.key \unit ->
+  unitsLayer = HATS.forEach "abacus-units" units _.key \unit ->
     HATS.withBehaviors
       [ HATS.onCoordinatedHighlight
           { identify: unit.nodeName
@@ -1194,7 +1194,7 @@ buildAbacusTree extent units wires labels returns =
         , F.class_ "abacus-unit"
         ] []
 
-  returnsLayer = HATS.forEach "abacus-returns" Path returns _.name \mark ->
+  returnsLayer = HATS.forEach "abacus-returns" returns _.name \mark ->
     HATS.elem Path
       [ F.d mark.pathD
       , F.fill "none"
@@ -1203,7 +1203,7 @@ buildAbacusTree extent units wires labels returns =
       , F.class_ "abacus-return"
       ] []
 
-  labelsLayer = HATS.forEach "abacus-labels" Text labels _.name \label ->
+  labelsLayer = HATS.forEach "abacus-labels" labels _.name \label ->
     HATS.withBehaviors
       [ HATS.onCoordinatedHighlight
           { identify: label.name
@@ -1293,7 +1293,7 @@ buildChord arcs ribbons =
     ]
   where
   -- Ribbons with coordinated highlighting
-  ribbonsLayer = HATS.forEach "chord-ribbons" Path ribbons (\r -> r.sourceName <> "-" <> r.targetName) \ribbon ->
+  ribbonsLayer = HATS.forEach "chord-ribbons" ribbons (\r -> r.sourceName <> "-" <> r.targetName) \ribbon ->
     let ribbonId = ribbon.sourceName <> "-" <> ribbon.targetName
     in HATS.withBehaviors
          [ HATS.onCoordinatedHighlight
@@ -1311,7 +1311,7 @@ buildChord arcs ribbons =
            , F.class_ "chord-ribbon"
            ] []
 
-  arcsLayer = HATS.forEach "chord-arcs" Path arcs _.name \arc ->
+  arcsLayer = HATS.forEach "chord-arcs" arcs _.name \arc ->
     HATS.withBehaviors
       [ HATS.onCoordinatedHighlight
           { identify: arc.name
@@ -1355,7 +1355,7 @@ buildEdgeBundle nodes links =
     ]
   where
   -- Links with coordinated highlighting
-  linksLayer = HATS.forEach "bundle-links" Path links (\l -> l.source <> "-" <> l.target) \link ->
+  linksLayer = HATS.forEach "bundle-links" links (\l -> l.source <> "-" <> l.target) \link ->
     let linkId = link.source <> "-" <> link.target
     in HATS.withBehaviors
          [ HATS.onCoordinatedHighlight
@@ -1374,7 +1374,7 @@ buildEdgeBundle nodes links =
            , F.class_ "bundle-link"
            ] []
 
-  nodesLayer = HATS.forEach "bundle-nodes" Circle nodes _.fullName \node ->
+  nodesLayer = HATS.forEach "bundle-nodes" nodes _.fullName \node ->
     HATS.withBehaviors
       [ HATS.onCoordinatedHighlight
           { identify: node.fullName
@@ -1425,7 +1425,7 @@ buildAdjacency scale cells rowLabels colLabels =
         [ cellsLayer <> rowLabelsLayer <> colLabelsLayer ]
     ]
   where
-  cellsLayer = HATS.forEach "adj-cells" Rect cells (\c -> c.rowName <> "-" <> c.colName) \cell ->
+  cellsLayer = HATS.forEach "adj-cells" cells (\c -> c.rowName <> "-" <> c.colName) \cell ->
     let
       intensity = min 1.0 (cell.value / 50.0)
       fillOpacityVal = if cell.value > 0.0 then fmt (0.2 + intensity * 0.8) else "0"
@@ -1448,7 +1448,7 @@ buildAdjacency scale cells rowLabels colLabels =
            ] []
 
   -- Row labels with coordinated highlighting
-  rowLabelsLayer = HATS.forEach "row-labels" Text rowLabels _.name \label ->
+  rowLabelsLayer = HATS.forEach "row-labels" rowLabels _.name \label ->
     let
       txform = if label.rotation /= 0.0
         then "rotate(" <> fmt label.rotation <> " " <> fmt label.x <> " " <> fmt label.y <> ")"
@@ -1469,7 +1469,7 @@ buildAdjacency scale cells rowLabels colLabels =
            ] []
 
   -- Column labels with coordinated highlighting
-  colLabelsLayer = HATS.forEach "col-labels" Text colLabels _.name \label ->
+  colLabelsLayer = HATS.forEach "col-labels" colLabels _.name \label ->
     let
       txform = if label.rotation /= 0.0
         then "rotate(" <> fmt label.rotation <> " " <> fmt label.x <> " " <> fmt label.y <> ")"

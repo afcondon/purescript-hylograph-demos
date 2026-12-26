@@ -54,7 +54,7 @@ renderMark cfg seed =
 -- | Render a row of marks into a container.
 renderRow :: String -> Array { key :: String, tree :: HATS.Tree } -> Effect Unit
 renderRow containerId marks = do
-  let tree = HATS.forEach "marks" SVG marks _.key \m ->
+  let tree = HATS.forEach "marks" marks _.key \m ->
         HATS.elem SVG
           [ F.viewBox 0.0 0.0 cellW cellW
           , F.width cellW

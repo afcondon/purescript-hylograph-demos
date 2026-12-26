@@ -39,7 +39,7 @@ import Halogen.Svg.Attributes as SA
 import Halogen.Svg.Attributes.Path as SP
 import Halogen.Svg.Elements as SE
 import Data.Number (cos, pi, sin, sqrt)
-import Hylograph.Transform (clearContainer)
+import Hylograph.HATS.InterpreterTick (clearContainer)
 import ForcePlayground.Model (NetworkModel, fromGeneratedGraph)
 import ForcePlayground.Simple as Simple
 import ForcePlayground.Simple (ForceId(..), NetworkSimulationHandle, ExitingNode, renderSVGContainer, renderScene, buildSceneData)

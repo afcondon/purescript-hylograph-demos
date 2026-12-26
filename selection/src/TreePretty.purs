@@ -10,8 +10,8 @@ import Data.Foldable (foldMap)
 import Data.Maybe (Maybe(..), fromMaybe)
 import Data.String.CodeUnits as SCU
 import Data.String.Common (toUpper)
-import Hylograph.HATS (Tree(..), Attr(..), Enumeration(..), Assembly(..), runSomeFold)
-import Hylograph.Internal.Element.Types (ElementType(..))
+import Hylograph.HATS (Tree(..), runLazy, Attr(..), Provenance(..), Enumeration(..), runSomeFold)
+import Hylograph.Element.Types (ElementType(..))
 
 -- | Pretty-print a Tree as HATS pseudo-code
 prettyTree :: Tree -> String
@@ -19,6 +19,8 @@ prettyTree = go 0
   where
   go :: Int -> Tree -> String
   go _ Empty = ""
+  go indent (Fragment trees) = foldMap (go indent) trees
+  go indent (MkLazy someLazy) = go indent (runLazy someLazy)
 
   go indent (Elem node) =
     let
@@ -44,13 +46,11 @@ prettyTree = go 0
     runSomeFold someFold \spec ->
       let
         ind = indentStr indent
-        elemType = showElemType spec.elementType
         countStr = case spec.enumerate of
           FromArray arr -> show (length arr)
-          WithContext arr -> show (length arr)
           FromTree _ -> "n"
       in
-        ind <> "forEach \"" <> spec.name <> "\" " <> elemType <> " data  -- ×" <> countStr <> "\n" <>
+        ind <> "forEach \"" <> spec.name <> "\" data  -- ×" <> countStr <> "\n" <>
         ind <> "  \\datum -> ... -- template\n"
 
   indentStr :: Int -> String
@@ -138,13 +138,13 @@ joinWith sep arr =
     Just h, Just t -> h <> foldMap (\s -> sep <> s) t
 
 showAttr :: Attr -> String
-showAttr (StaticAttr name val) =
+showAttr (Attr Constant name val) =
   case friendlyName name of
     Just fn | isNumeric val -> "F." <> fn <> " " <> val
     Just fn -> "F." <> fn <> " " <> show val
     Nothing | isNumeric val -> "staticNum \"" <> name <> "\" " <> val
     Nothing -> "staticStr \"" <> name <> "\" " <> show val
-showAttr (ThunkedAttr name _) =
+showAttr (Attr FromDatum name _) =
   case friendlyName name of
     Just fn -> "thunked" <> titleCase fn <> " datum." <> name
     Nothing -> "thunked \"" <> name <> "\" datum." <> name
@@ -201,12 +201,6 @@ showEnum :: forall a. Enumeration a -> String
 showEnum = case _ of
   FromArray _ -> "Array"
   FromTree _ -> "Tree"
-  WithContext _ -> "Context"
-
--- | Show assembly type
-showAssembly :: Assembly -> String
-showAssembly Siblings = "Siblings"
-showAssembly Nested = "Nested"
 
 -- | Trim leading whitespace (no stdlib equivalent)
 foreign import trimStart :: String -> String

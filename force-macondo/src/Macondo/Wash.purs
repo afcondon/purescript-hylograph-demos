@@ -64,7 +64,7 @@ wash atlas mode =
 -- | `perLayer` after the last, and the whole wash waits its generation's turn.
 paintOn :: String -> String -> Number -> Blob -> Tree
 paintOn name colour start blob =
-  forEachWithGUP name Path (indexedVariants blob.variants) variantKey
+  forEachWithGUP name (indexedVariants blob.variants) variantKey
     ( \layer -> elem Path
         [ F.d (pathDataClosed layer.poly)
         , F.fill colour

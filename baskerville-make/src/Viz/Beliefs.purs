@@ -217,7 +217,7 @@ beliefsTree input =
           )
       ]
 
-  wiresLayer = HATS.forEach "wires" E.Line wires (\w -> show w.from <> "-" <> show w.to) \w ->
+  wiresLayer = HATS.forEach "wires" wires (\w -> show w.from <> "-" <> show w.to) \w ->
     HATS.withBehaviors
       [ HATS.onCoordinatedHighlight
           { identify: "w" <> show w.from <> "-" <> show w.to
@@ -238,7 +238,7 @@ beliefsTree input =
         ]
         []
 
-  chipsLayer = HATS.forEach "chips" E.Rect chips (show <<< _.id) \chip ->
+  chipsLayer = HATS.forEach "chips" chips (show <<< _.id) \chip ->
     HATS.withBehaviors
       ( clickFor chip <>
           [ HATS.onCoordinatedHighlight
@@ -263,7 +263,7 @@ beliefsTree input =
         ]
         []
 
-  chipLabels = HATS.forEach "chip-labels" E.Text chips (show <<< _.id) \chip ->
+  chipLabels = HATS.forEach "chip-labels" chips (show <<< _.id) \chip ->
     HATS.withBehaviors
       [ HATS.onCoordinatedHighlight
           { identify: "f" <> show chip.id

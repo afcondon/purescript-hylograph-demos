@@ -37,7 +37,7 @@ main = launchAff_ do
 panelsTree :: Array Panel -> Tree
 panelsTree panels =
   elem Div [ F.class_ "panels" ]
-    [ forEach "panels" Section panels _.input.slug panelTree ]
+    [ forEach "panels" panels _.input.slug panelTree ]
 
 panelTree :: Panel -> Tree
 panelTree { input, reading } =

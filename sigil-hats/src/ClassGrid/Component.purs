@@ -142,7 +142,7 @@ renderContainer = do
 -- | Static group labels at each cell center.
 groupLabels :: HATS.Tree
 groupLabels =
-  HATS.forEach "labels" Text (0 .. 7) show \g ->
+  HATS.forEach "labels" (0 .. 7) show \g ->
     HATS.elem Text
       [ F.attr "textContent" (groupLabel g)
       , F.x (groupCenterX g)
@@ -228,7 +228,7 @@ renderGrid :: Array ClassNode -> Effect Unit
 renderGrid nodes = do
   -- Edges
   let edges = enrichEdges nodes
-      edgesTree = HATS.forEach "edges" Line edges _.key \e ->
+      edgesTree = HATS.forEach "edges" edges _.key \e ->
         HATS.elem Line
           [ F.x1 e.sx, F.y1 e.sy
           , F.x2 e.tx, F.y2 e.ty
@@ -241,7 +241,7 @@ renderGrid nodes = do
 
   -- Nodes
   let enriched = enrichNodes nodes
-      nodesTree = HATS.forEach "nodes" Group enriched nodeKey \en ->
+      nodesTree = HATS.forEach "nodes" enriched nodeKey \en ->
         let cw = en.info.width + cardPad * 2.0
             ch = en.info.height + cardPad * 2.0
         in HATS.withBehaviors

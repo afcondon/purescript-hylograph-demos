@@ -399,7 +399,7 @@ nodeRadius node =
 -- | Create nodes tree with transition-aware visual properties and drag behavior
 createNodesTree :: SceneData -> HTree.Tree
 createNodesTree scene =
-  HATS.forEach "nodes" Circle scene.nodes nodeKey \rn ->
+  HATS.forEach "nodes" scene.nodes nodeKey \rn ->
     HATS.withBehaviors
       [ HATS.onDrag (simulationDragNested simulationId) ]
     $ HATS.elem Circle
@@ -420,7 +420,7 @@ createNodesTree scene =
 -- | Create links tree with rich visual encoding
 createLinksTree :: SceneData -> HTree.Tree
 createLinksTree scene =
-  HATS.forEach "links" Line scene.links linkKey \lnk ->
+  HATS.forEach "links" scene.links linkKey \lnk ->
     HATS.elem Line
       [ F.x1 lnk.source.x
       , F.y1 lnk.source.y
