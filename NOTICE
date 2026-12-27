@@ -1,0 +1,29 @@
+NOTICE
+
+The LICENSE file in this repository (MIT) covers the work of the copyright
+holder named there. It does not cover the following material, which is
+included from other sources and stays under its own terms. Copies of these
+files under docs/ are the same material.
+
+- miserables.json (force-territories, graph-decomposition, graph-json):
+  Donald Knuth's character co-occurrence data for Les Misérables, as the D3
+  examples carry it.
+
+- flare-2.json (force-attractors, isometric, layout) and layout's energy.csv:
+  example datasets. Their source is not recorded in this repository; they
+  appear to be the files of those names in the D3 examples.
+
+- force-labels/public/data/nations.json: Gapminder series, as D3's "The
+  Wealth & Health of Nations" example carries them.
+
+- force-macondo/public/colombia.svg: drawn from Natural Earth 1:10m data,
+  which is in the public domain.
+
+- force-macondo/public/fonts/: the Fell types (fell-english, italic and
+  small capitals).
+
+- force-macondo quotes briefly from Gabriel García Márquez, Cien años de
+  soledad; the words are his.
+
+- The committed bundles compile in third-party packages, each under its own
+  licence.
