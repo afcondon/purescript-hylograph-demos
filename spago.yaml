@@ -4,3 +4,4 @@ workspace:
   extraPackages:
     baskerville-sudoku:
       path: ../../purescript-baskerville/examples/sudoku
+    hylograph-components: "0.1.5"
